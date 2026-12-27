@@ -4,9 +4,9 @@ App de treino, dieta e progresso para um casal, em uma única página HTML.
 
 **Abrir:** https://eusouleoandrade.github.io/train-smart/
 
-- Passo a passo na primeira vez, para cada um definir seus dados
+- Passo a passo opcional para cada um definir seus dados, lembrado ao começar o treino ou a corrida
 - Sem dia marcado: a sequência avança quando cada um marca o que fez, em telas separadas
-- Ele: cinco treinos com halteres, modelo 3D animado e troca de exercício com prévia
+- Ele: cinco treinos com halteres, modelo 3D animado e troca de exercício com prévia e troca do cardio
 - Ela: planilha de corrida em 12 blocos, com meta de distância e tempo à escolha e registro de cada corrida
 - Mesmo cardápio para os dois, em porções diferentes, com calorias e a quantidade de água de cada um
 - Descanso opcional, que entra no histórico sem mudar a sequência
