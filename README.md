@@ -1,14 +1,15 @@
 # TrainSmart
 
-App de treino, dieta e projeção para um casal, em uma única página HTML.
+App de treino, dieta e progresso para um casal, em uma única página HTML.
 
 **Abrir:** https://eusouleoandrade.github.io/train-smart/
 
+- Passo a passo na primeira vez, para cada um definir seus dados
 - Sem dia marcado: a sequência avança quando cada um marca o que fez, em telas separadas
-- Ele: cinco treinos com halteres, modelo 3D animado e troca por exercícios equivalentes
-- Ela: planilha de 12 blocos para correr 10 km em 1 hora
+- Ele: cinco treinos com halteres, modelo 3D animado e troca de exercício com prévia
+- Ela: planilha de corrida em 12 blocos, com meta de distância e tempo à escolha e registro de cada corrida
 - Mesmo cardápio para os dois, em porções diferentes, com calorias
-- Evolução de carga, anotações, cronômetro e histórico
+- Progresso reúne gráficos, histórico, cargas e estimativas
 
 Os dados ficam salvos só no navegador do aparelho (localStorage).
 
