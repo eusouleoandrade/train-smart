@@ -8,7 +8,7 @@
   <img src="docs/exercicio.jpg" width="19%" alt="Exercício com modelo 3D animado">
   <img src="docs/corrida.jpg" width="19%" alt="Tela inicial do plano Corrida">
   <img src="docs/dieta.jpg" width="19%" alt="Dieta com calorias e água">
-  <img src="docs/progresso.jpg" width="19%" alt="Progresso da corrida por bloco">
+  <img src="docs/progresso.jpg" width="19%" alt="Resumo da semana e calendário de constância">
 </p>
 
 As imagens usam dados fictícios.
@@ -19,12 +19,14 @@ As imagens usam dados fictícios.
 - Cinco treinos com halteres e banco, cada um com cardio, dois exercícios de força e escada.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
 - Troca de exercício por outro com a mesma função, com prévia do movimento. O cardio também pode ser trocado.
+- Cardio de 30 minutos, com corrida como padrão e caminhada como opção. Você anota a distância e o tempo, e o app recalcula as calorias.
 - Abdômen opcional no fim de cada treino, com três exercícios.
 - Cronômetro de descanso e registro das repetições de cada série.
 - Sugestão de carga: 12 ou mais em todas as séries sugere subir o peso. Duas séries com 7 ou menos sugerem baixar.
 
 ### Corrida
 - Planilha de 12 blocos para 5, 10, 15 ou 21 km, com o tempo de meta que você escolher.
+- O volume parte dos km que você já corre por semana e sobe aos poucos até o plano completo.
 - Todos os ritmos saem do seu ritmo leve.
 - Corridas leves, treino forte, regenerativa e longa. O treino forte pode virar corrida direta ou progressiva.
 - Registro de distância, tempo, esforço e anotações.
@@ -33,7 +35,7 @@ As imagens usam dados fictícios.
 - **Sem dia marcado:** a sequência só avança quando você marca o que fez.
 - **Descanso opcional,** com sugestão nos dias em que faz mais sentido.
 - **Dieta** com opções simples, porções, calorias, proteína e água.
-- **Progresso** com peso, cargas, quilômetros, etapas e histórico. Dá para corrigir ou apagar qualquer registro.
+- **Progresso** com resumo da semana, calendário de constância, ritmo das corridas leves, peso, cargas, etapas e histórico. Dá para corrigir ou apagar qualquer registro.
 - **Uma ou duas pessoas:** os planos podem dividir os mesmos dados do corpo ou ter dados separados.
 - Tema claro e escuro.
 
@@ -56,7 +58,8 @@ Abra uma vez com internet. Depois disso, o app funciona sem conexão. Só os ví
 | Conta | Como é feita |
 | --- | --- |
 | Gasto do corpo | Fórmula de Mifflin-St Jeor, com uma rotina de pouco movimento |
-| Calorias do exercício | Valores de MET do Compêndio de Atividades Físicas, pelo peso |
+| Calorias do exercício | Valores de MET do Compêndio de Atividades Físicas, pelo peso. No cardio, pela velocidade que você anotar |
+| Volume da corrida | Bloco 1 até cerca de 10% acima do que você já corre, e teto 10% maior a cada bloco. Nos volumes muito baixos, vale um mínimo de cerca de 10 km |
 | Projeção de peso | 7.700 kcal por quilo e no máximo 1% do peso por semana |
 | Tempo por distância | Fórmula de Riegel, a partir do ritmo leve |
 | Água | 35 ml por kg até 70 kg e 15 ml por kg acima disso, mais 500 ml por hora de treino |
