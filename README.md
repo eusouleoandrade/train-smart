@@ -4,9 +4,9 @@ App de treino, dieta e projeção para um casal, em uma única página HTML.
 
 **Abrir:** https://eusouleoandrade.github.io/train-smart/
 
-- Agenda por dia dos dois, com fila de treinos que anda sozinha
+- Sem dia marcado: a sequência avança quando cada um marca o que fez, em telas separadas
 - Ele: cinco treinos com halteres, modelo 3D animado e troca por exercícios equivalentes
-- Ela: planilha de 12 semanas para correr 10 km em 1 hora
+- Ela: planilha de 12 blocos para correr 10 km em 1 hora
 - Mesmo cardápio para os dois, em porções diferentes, com calorias
 - Evolução de carga, anotações, cronômetro e histórico
 
