@@ -8,7 +8,7 @@ App de treino, dieta e progresso para um casal, em uma única página HTML.
 - Sem dia marcado: a sequência avança quando cada um marca o que fez, em telas separadas
 - Ele: cinco treinos com halteres, modelo 3D animado e troca de exercício com prévia
 - Ela: planilha de corrida em 12 blocos, com meta de distância e tempo à escolha e registro de cada corrida
-- Mesmo cardápio para os dois, em porções diferentes, com calorias
+- Mesmo cardápio para os dois, em porções diferentes, com calorias e a quantidade de água de cada um
 - Progresso reúne gráficos, histórico, cargas e estimativas
 
 Os dados ficam salvos só no navegador do aparelho (localStorage).
