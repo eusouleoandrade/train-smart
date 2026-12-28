@@ -11,7 +11,7 @@ O [pipeline](../.github/workflows/pipeline.yml) roda tudo em cada pull request e
 | `vazamento/` | Nenhuma chave secreta ou dado pessoal | `python3 testes/vazamento/verifica.py` |
 
 ## Preparar
-- Python 3, Node 22 e `pip install playwright==1.63.0 && playwright install chromium`.
+- Python 3, Node 22 e `pip install -r testes/requisitos.txt && playwright install chromium`.
 - Motor do Safari: `bash testes/navegador/instala-webkit.sh`.
 - Conta: Java 25 e `npm install --global firebase-tools@16.0.1`. Se `unpkg.com` estiver bloqueado, `MDC=` indica a pasta do pacote `material-components-web@10`.
 
