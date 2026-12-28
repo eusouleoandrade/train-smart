@@ -17,14 +17,17 @@ As imagens usam dados fictícios.
 
 ### Treino
 - Cinco treinos com halteres e banco, cada um com cardio, dois exercícios de força, escada e abdômen.
-- Uma etapa por vez: o botão do rodapé sempre mostra o próximo passo, ao alcance do polegar.
+- Uma etapa por vez: o botão do rodapé sempre mostra o próximo passo, ao alcance do polegar. **Voltar** e **Avançar** deixam ver as outras etapas sem concluir nada.
+- Movimento, vídeo, passo a passo e peso em abas fixas no rodapé, sem precisar rolar a tela.
 - Menu do treino para ir direto a uma etapa, sair e continuar depois ou zerar o treino.
 - Concluir ou pular em cada etapa. O que for pulado não entra no tempo nem nas calorias.
 - Resumo no fim, para conferir e corrigir antes de finalizar.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
 - Troca de exercício por outro com a mesma função, com prévia do movimento. O cardio também pode ser trocado.
 - Cardio de 30 minutos, com corrida como padrão e caminhada como opção. Você anota a distância e o tempo, e o app recalcula as calorias.
-- Cronômetro de descanso e registro das repetições de cada série.
+- Descanso entre as séries como etapa: você escolhe de 1 a 5 minutos e só então a contagem começa.
+- Registro das repetições de cada série, que pode ser corrigido depois.
+- Vídeos do YouTube tocam dentro do app.
 - Sugestão de carga: 12 ou mais em todas as séries sugere subir o peso. Duas séries com 7 ou menos sugerem baixar.
 
 ### Corrida
@@ -39,7 +42,8 @@ As imagens usam dados fictícios.
 - **Descanso opcional,** com sugestão nos dias em que faz mais sentido.
 - **Dieta** com opções simples, porções, calorias, proteína e água.
 - **Progresso** com resumo da semana, calendário de constância, ritmo das corridas leves, peso, cargas, etapas e histórico. Dá para corrigir ou apagar qualquer registro.
-- **Uma ou duas pessoas:** os planos podem dividir os mesmos dados do corpo ou ter dados separados.
+- **Uma pessoa por aparelho:** nome, peso, altura, idade e descanso valem para os dois planos. Outra pessoa usa o app no aparelho dela.
+- **Lembretes semanais** de pesagem e de backup, com a opção de lembrar depois.
 - Tema claro e escuro.
 - Aba **Sobre**, com a versão, a data e os links do projeto.
 
@@ -53,7 +57,7 @@ Abra uma vez com internet. Depois disso, o app funciona sem conexão. Só os ví
 
 ## Seus dados
 
-- Tudo fica salvo no próprio aparelho, no `localStorage` do navegador. Nada é enviado para um servidor.
+- Tudo fica salvo no próprio aparelho, no `localStorage` do navegador. Nada é enviado para um servidor. Os vídeos são carregados do YouTube só quando você abre a aba Vídeo.
 - Outro celular ou outro navegador começa vazio.
 - Limpar os dados do navegador apaga o histórico. Por isso, em **Ajustes** há backup em arquivo, restauração e a opção de apagar tudo. O app lembra do backup toda semana.
 
