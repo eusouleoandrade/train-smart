@@ -38,6 +38,7 @@ FICTICIOS={
  'peso':{'','60','62','80','88','95','96','100'},'meta':{'75','80','84'},
  'altura':{'160','165','170','178','180'},'idade':{'29','30','33','35'},
 }
+for c,v in {'peso':'50 84 84,6 89 140 160 170','meta':'50 52 60 78 85 100 110','altura':'150 190 200','idade':'18 20 90 100'}.items():FICTICIOS[c]|=set(v.split()) # extremos, para os limites das contas
 CAMPO={'_nome':'nome','nome':'nome','_peso':'peso','_meta':'meta','_alt':'altura','alt':'altura','_id':'idade','id':'idade'}
 PERFIL=re.compile(r'''(?<![\w#.$-])["']?(_nome|nome|_peso|_meta|_alt|alt|_id|id)["']?\s*:\s*(["'])([^"'\\{}]*)\2''')
 MOMENTO=re.compile(r'\b1[6-9]\d{11}\b') # data exata, em milissegundos: sinal de registro copiado de um aparelho

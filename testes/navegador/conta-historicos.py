@@ -65,8 +65,8 @@ with app(8212,boneco=False) as (b,pg,ok,er):
     J("(()=>{const n=JSON.parse(localStorage.nv);n.docs={};localStorage.nv=JSON.stringify(n);window.FALHA={sair:'x'};dispatchEvent(new Event('online'))})()");g.wait_for_timeout(400);ok('excluída em outro aparelho: sai e guarda a cópia',J("!localStorage.trainsmart1c") and N()==1)
 
     # ---- sem conta: convite, "já tenho conta", Sobre
-    g=pg(semente=False,antes=nuvem(),init=perfil('Alex',[(40,0),(1,1)])+PL)
+    g=pg(semente=False,antes=nuvem(),init=perfil('Alex',[(2,0),(1,1)])+PL)
     t('#lemc #cen');ok('convite abre a conta',tit()=='Sua conta');t('#jx');t('#cna');ok('agora não',g.locator('#lemc').count()==0)
     J("location.hash='sobre'");g.wait_for_timeout(300);ok('Sobre, sem conta','Se você criar uma conta' in J("document.querySelector('#app').textContent"))
-    g=pg(semente=False,antes=nuvem(),init=PL+"window.FALHA={abre:'x'}");t('#cja');ok('já tenho conta',tit()=='Entrar');t('#jx');erro('Não deu certo' if False else 'Sem internet')
+    g=pg(semente=False,antes=nuvem(),init=PL+"window.FALHA={abre:'x'}");t('#cja');ok('já tenho conta',tit()=='Entrar');t('#jx');erro('Sem internet')
     print('ERROS',er)
