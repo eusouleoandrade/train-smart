@@ -47,6 +47,7 @@ As imagens usam dados fictícios.
 - **Uma pessoa por aparelho:** nome, peso, altura, idade e descanso valem para os dois planos. Outra pessoa usa o app no aparelho dela.
 - **Lembretes semanais** de pesagem e de backup, com a opção de lembrar depois.
 - **Abertura animada** com o boneco 3D, que alterna entre a corredora e o treino com halteres. Um toque pula.
+- **Conta opcional** para ter o histórico em mais de um aparelho.
 - Tema claro e escuro.
 - Aba **Sobre**, com a versão, a data e os links do projeto.
 
@@ -60,9 +61,12 @@ Abra uma vez com internet. Depois disso, o app funciona sem conexão. Só os ví
 
 ## Seus dados
 
-- Tudo fica salvo no próprio aparelho, no `localStorage` do navegador. Nada é enviado para um servidor. Os vídeos são carregados do YouTube só quando você abre a aba Vídeo.
-- Outro celular ou outro navegador começa vazio.
-- Limpar os dados do navegador apaga o histórico. Por isso, em **Ajustes** há backup em arquivo, restauração e a opção de apagar tudo. O app lembra do backup toda semana.
+- **Sem conta,** tudo fica no próprio aparelho, no `localStorage` do navegador, e nada é enviado para um servidor. Outro celular ou outro navegador começa vazio.
+- **Com conta,** o histórico também vai para o Firebase, do Google, e aparece em qualquer aparelho em que você entrar. Dá para entrar com e-mail e senha ou com o Google. O app continua funcionando sem internet e envia o que faltou quando ela volta.
+- Nada sobe antes de você autorizar. Cada conta só abre os próprios dados, e excluir a conta apaga o login e o que está na nuvem.
+- As estatísticas de uso (Google Analytics) são opcionais, não incluem peso, treinos, nome nem e-mail, e podem ser desligadas em **Ajustes**.
+- Os vídeos são carregados do YouTube só quando você abre a aba Vídeo.
+- Limpar os dados do navegador apaga o histórico de quem não tem conta. Por isso, em **Ajustes** há backup em arquivo, restauração e a opção de apagar tudo. O app lembra do backup toda semana.
 
 ## De onde vêm as contas
 
@@ -85,6 +89,8 @@ São estimativas. O corpo de cada pessoa responde de um jeito.
 index.html              o app inteiro: telas, estilos e lógica
 sw.js                   guarda os arquivos para abrir sem internet
 three.min.js            Three.js r128, usado no boneco 3D
+nuvem.js                login e sincronização com o Firebase, carregado só quando precisa
+medida.js               Google Analytics, carregado só com autorização
 fontes/                 Barlow e Barlow Condensed
 versao.json             número e data da versão publicada
 manifest.webmanifest    nome, cores e ícones do app instalado
@@ -113,6 +119,7 @@ As orientações são gerais e não substituem um profissional de educação fí
 ## Créditos
 
 - [Three.js](https://threejs.org), licença MIT.
+- [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), licença Apache 2.0.
 - [Barlow](https://github.com/jpt/barlow), licença SIL Open Font 1.1, em `fontes/LICENSE.txt`.
 
 Feito por [Leandro Andrade](https://github.com/eusouleoandrade).
