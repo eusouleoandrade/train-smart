@@ -21,7 +21,10 @@ def fonte(r):
 def nctx(b,**k):
     for c in b.contexts:c.close()
     k.setdefault('locale','pt-BR') # sem isto, o navegador de teste abre em inglês, e o app também
-    c=nc(b,**k);c.route(__import__('re').compile(r'^https://fonts\.(googleapis|gstatic)\.com/'),fonte);return c
+    c=nc(b,**k)
+    # com "reduzir movimento", 8 quadros por segundo bastam: o 3D sem placa de vídeo tomava quase todo o processador
+    if k.get('reduced_motion')=='reduce':c.add_init_script("window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),120);window.cancelAnimationFrame=clearTimeout")
+    c.route(__import__('re').compile(r'^https://fonts\.(googleapis|gstatic)\.com/'),fonte);return c
 Browser.new_context=nctx
 PEDE=1;AUTO=os.path.basename(sys.argv[1]) not in('confirmacoes.py',)
 def w(n):
