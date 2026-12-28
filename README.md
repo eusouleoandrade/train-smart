@@ -16,11 +16,12 @@ As imagens usam dados fictícios.
 ## O que ele faz
 
 ### Treino
-- Cinco treinos com halteres e banco, cada um com cardio, dois exercícios de força e escada.
+- Cinco treinos com halteres e banco, cada um com cardio, dois exercícios de força, escada e abdômen.
+- Concluir ou pular em cada etapa. O que for pulado não entra no tempo nem nas calorias.
+- Resumo no fim, para conferir e corrigir antes de finalizar.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
 - Troca de exercício por outro com a mesma função, com prévia do movimento. O cardio também pode ser trocado.
 - Cardio de 30 minutos, com corrida como padrão e caminhada como opção. Você anota a distância e o tempo, e o app recalcula as calorias.
-- Abdômen opcional no fim de cada treino, com três exercícios.
 - Cronômetro de descanso e registro das repetições de cada série.
 - Sugestão de carga: 12 ou mais em todas as séries sugere subir o peso. Duas séries com 7 ou menos sugerem baixar.
 
