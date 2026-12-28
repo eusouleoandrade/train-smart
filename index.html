@@ -162,6 +162,9 @@ textarea{width:100%;font:500 17px/1.45 Barlow,sans-serif;border:2px solid var(--
 .rop .mn.opx{color:var(--op);font-size:16px}
 .log li>.hb{text-align:left}
 @media(max-height:600px){.tb button{min-height:46px;font-size:12.500px}.act.dk .go{min-height:52px}.hero .cue p{font-size:15px}}
+#tabs i{width:calc((100% - 12px)/5)}[data-view=sobre] #tabs i{transform:translateX(400%)}#tabs button{padding-inline:0;font-size:13px}@media(max-width:374px){#tabs button{font-size:12px}}
+.sbr{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}.sbr .mrk{width:84px;height:84px;display:block}.sbr .mrk>rect{fill:var(--deep)!important}.sbr p{font-size:16px}.ver{margin-top:10px;font-weight:700;line-height:1.3}.ver span{font-weight:400}
+.lks{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--ink);text-decoration:none;border-radius:22px;padding:14px 16px;margin-top:10px;min-height:72px}.lks>i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--pale);color:var(--txt);flex:none}.lks svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;flex:none}.lks span{flex:1}.lks b,.lks small{display:block}.lks b{font-size:18px}.lks small{color:var(--mut);font-size:15px;overflow-wrap:anywhere;line-height:1.3}.lks .sai{color:var(--mut)}
 
 </style></head><body>
 <script>try{const u=k=>JSON.parse(localStorage.getItem('trainsmart1'+k));document.documentElement.dataset.mode=u('th')==='dark'?'dark':'light';document.documentElement.dataset.p=u('p')==='ela'?'ela':'ele'}catch{document.documentElement.dataset.mode='light';document.documentElement.dataset.p='ele'}</script>
@@ -173,7 +176,8 @@ textarea{width:100%;font:500 17px/1.45 Barlow,sans-serif;border:2px solid var(--
 <button data-tab=""><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg>Início</button>
 <button data-tab="dieta"><svg viewBox="0 0 24 24"><path d="M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 12.500V21M17 21v-7h-3c0-6 1-9.500 3-11v18"/><path d="M4.500 3v6"/></svg>Dieta</button>
 <button data-tab="progresso"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M7 15l4-5 3.500 3L20 6"/></svg>Progresso</button>
-<button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg>Ajustes</button></nav>
+<button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg>Ajustes</button>
+<button data-tab="sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.2"/></svg>Sobre</button></nav>
 <div id="rest" hidden><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle id="arc" cx="30" cy="30" r="26"/></svg><div><b id="clock"></b><p id="what" role="status"></p></div><button id="more">+15 s</button><button id="stop">Pular</button><div id="rq" hidden><p id="rqt" role="status"></p><div class="rqs"><button data-rp="6">até 6</button><button data-rp="7">7</button><button data-rp="8">8</button><button data-rp="9">9</button><button data-rp="10">10</button><button data-rp="11">11</button><button data-rp="12">12</button><button data-rp="13">13+</button></div></div></div>
 <div id="swap" role="dialog" aria-modal="true" aria-labelledby="swh" hidden><div class="sheet"><h2 id="swh">Trocar exercício</h2><p class="mut">Toque para ver o movimento. Todos treinam a mesma região.</p><div id="swp1"></div><div id="swi" aria-live="polite"></div><div id="swt"></div><div class="nav"><button id="swc">Cancelar</button><button class="go" id="swu"></button></div></div></div>
 <div id="call" role="dialog" aria-modal="true" aria-labelledby="callh" hidden><div class="sheet" id="callb"></div></div>
@@ -387,9 +391,9 @@ const sw=b=>TROCA[b]?.includes(S.sw[b])?S.sw[b]:b,nser=()=>+S.kg._ns===3?3:4;
 const nf=v=>Math.round(v).toLocaleString('pt-BR'),f1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
 // ---------- rota ----------
 const route=()=>{const m=/^#treino-([1-5])$/.exec(location.hash);return m?+m[1]-1:-1};
-const tab=()=>location.hash==='#dieta'?'dieta':/^#(progresso|projecao)$/.test(location.hash)?'progresso':location.hash==='#ajustes'?'ajustes':'';
+const tab=()=>location.hash==='#dieta'?'dieta':/^#(progresso|projecao)$/.test(location.hash)?'progresso':location.hash==='#ajustes'?'ajustes':location.hash==='#sobre'?'sobre':'';
 // navegação em níveis: aba > treino ou corrida > execução. O gesto de voltar do celular segue o mesmo caminho dos botões
-const nivel=()=>history.state?.n||0,ABAS=['','dieta','progresso','ajustes'],pos={};
+const nivel=()=>history.state?.n||0,ABAS=['','dieta','progresso','ajustes','sobre'],pos={};
 const poeH=(h,n,troca)=>{try{history[troca?'replaceState':'pushState']({n},'',h?'#'+h:location.pathname+location.search)}catch{location.hash=h}};
 const go=h=>{const a=location.hash.slice(1);if(a!==h){const aba=ABAS.includes(h);poeH(h,aba?0:nivel()+1,aba&&a!=='')}clk=0;view(true);scrollTo(0,0)};
 // volta para a tela do treino e tira da pilha o que ficou no meio
@@ -998,13 +1002,21 @@ const ligaDados=()=>{ligaB(()=>{const y=scrollY;view();scrollTo(0,y);$('salvo').
 // a página abre sem perguntar nada; ao começar, pede de novo o que falta
 const chama=ir=>faltaD().length?guia(ir):ir();
 // abre sozinho na primeira vez de cada um, depois que os dados salvos carregam
+// ---------- sobre ----------
+// a versão e a data entram na hora de publicar
+const VERSAO='1.0.0',VDATA='27 de dez. de 2026';
+const lkS=(u,t,p,i)=>`<a class="lks" href="${u}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg></i><span><b>${t}</b><small>${p}</small></span><svg class="sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9.500 7H17v7.500"/></svg></a>`;
+const sobreV=()=>{cur=null;app.innerHTML=`<section class="hero sbr">${document.querySelector('.mrk').outerHTML}<div><h1>TrainSmart</h1><p>Treino, corrida, dieta e progresso.</p><p class="ver">Versão ${VERSAO}<br><span>Publicada em ${VDATA}</span></p></div></section>
+  <section class="s"><h2>Quem desenvolveu</h2><div class="box"><p><b>Leandro Andrade</b></p><p class="mut">Projeto pessoal, com o código aberto para qualquer pessoa ver.</p></div></section>
+  <section class="s"><h2>Links</h2>${lkS('https://eusouleoandrade.github.io/train-smart/','Abrir o site do app','eusouleoandrade.github.io/train-smart','M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c5 5.500 5 11.500 0 17M12 3.500c-5 5.500-5 11.500 0 17')}${lkS('https://github.com/eusouleoandrade/train-smart','Repositório público','github.com/eusouleoandrade/train-smart','M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5')}</section>
+  <section class="s"><h2>Bom saber</h2>${fold('Onde ficam os seus dados',`<p>${window.claude?'Nesta versão, na sua conta do Claude. No site, ficam só no aparelho.':'Só neste aparelho. Nada é enviado para um servidor.'} Em Ajustes dá para fazer backup.</p>`)}${fold('Orientação de saúde','<p>As orientações são gerais e não substituem um profissional de educação física, um nutricionista ou um médico. Pare se sentir dor no peito, tontura ou falta de ar fora do normal, e procure atendimento.</p>')}${fold('Créditos','<p>Boneco 3D com Three.js, licença MIT. Fontes Barlow e Barlow Condensed, licença SIL Open Font 1.1.</p>')}</section>`};
 // ---------- telas ----------
 const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';
 const chrome=()=>{root.dataset.p=W0;root.dataset.mode=dark?'dark':'light';qa('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===W0));$('mode').innerHTML=dark?SUN:MOON;$('mode').setAttribute('aria-label',dark?'Usar tema claro':'Usar tema escuro')};
 const ajusta=()=>{const h=app.querySelector('.hero'),g=h?.querySelector('.stage');if(!g)return;const d=app.querySelector('.act')||$('tabs'),teto=innerHeight*(root.hasAttribute('data-ex')?.46:.25),liv=innerHeight-d.offsetHeight-24-(h.getBoundingClientRect().top+scrollY)-(h.offsetHeight-g.getBoundingClientRect().height);g.style.height=Math.round(Math.max(innerHeight<600?120:140,Math.min(360,teto,liv)))+'px'};
 let larg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larg){larg=innerWidth;ajusta();paint()}});document.fonts?.ready.then(()=>{ajusta();paint()});
 const view=anim=>{if(pv)fecha();$('topo').replaceChildren();pintaDk=null;document.body.append($('rest'));let t=route();const rc=rotaC(),rv=rotaV();if(rc&&W0==='ele'){W0='ela';put(LS+'p',W0)}if((t>=0||rv>=0)&&W0==='ela'){W0='ele';put(LS+'p',W0)}const b=tab();vb=null;foc=-1;PR=null;root.dataset.view=t>=0||rc||rv>=0?'play':b||'treino';root.toggleAttribute('data-ex',t>=0);chrome();qa('[data-tab]').forEach(q=>q.dataset.tab===b&&t<0?q.setAttribute('aria-current','page'):q.removeAttribute('aria-current'));
-  if(t>=0)player(t);else if(rc){quiet();corridaV(rc)}else if(rv>=0){quiet();verT(rv)}else{quiet();({'':[homeEle,homeEla],dieta:[dietV,dietV],progresso:[projEle,projEla],ajustes:[ajEle,ajEla]})[b][W0==='ela'?1:0]()}awake(t>=0);
+  if(t>=0)player(t);else if(rc){quiet();corridaV(rc)}else if(rv>=0){quiet();verT(rv)}else{quiet();({'':[homeEle,homeEla],dieta:[dietV,dietV],progresso:[projEle,projEla],ajustes:[ajEle,ajEla],sobre:[sobreV,sobreV]})[b][W0==='ela'?1:0]()}awake(t>=0);
   app.classList.remove('in');const pt=app.querySelector('.ptop');$('topo').replaceChildren(...(pt?[pt]:[]));if($('sem')){pintaS();pintaM();pintaR2()}qa('[data-h]',app).forEach(b=>b.onclick=()=>{const[q,a]=b.dataset.h.split(':');edita(q,+a)});telaH=location.hash;ajusta();if(anim){void app.offsetWidth;app.classList.add('in')}paint()};
 qa('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const troca=w=>{if(W0===w)return;W0=w;sel=null;put(LS+'p',W0);clk=0;if(route()>=0||rotaC()||rotaV()>=0)casa();else{view(true);scrollTo(0,0)}};

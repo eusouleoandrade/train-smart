@@ -41,6 +41,7 @@ As imagens usam dados fictícios.
 - **Progresso** com resumo da semana, calendário de constância, ritmo das corridas leves, peso, cargas, etapas e histórico. Dá para corrigir ou apagar qualquer registro.
 - **Uma ou duas pessoas:** os planos podem dividir os mesmos dados do corpo ou ter dados separados.
 - Tema claro e escuro.
+- Aba **Sobre**, com a versão, a data e os links do projeto.
 
 ## Como instalar no celular
 
@@ -78,6 +79,7 @@ index.html              o app inteiro: telas, estilos e lógica
 sw.js                   guarda os arquivos para abrir sem internet
 three.min.js            Three.js r128, usado no boneco 3D
 fontes/                 Barlow e Barlow Condensed
+versao.json             número e data da versão publicada
 manifest.webmanifest    nome, cores e ícones do app instalado
 favicon.svg, *.png      logo e ícones
 docs/                   imagens deste README
@@ -94,6 +96,8 @@ python3 -m http.server 8000
 Depois, abra `http://localhost:8000`.
 
 Ao mudar algum arquivo, troque também o nome em `V`, na segunda linha do `sw.js`. É isso que faz os celulares baixarem a versão nova.
+
+A versão segue o formato `1.0.0`: o último número sobe a cada publicação, o do meio em novidades maiores e o primeiro em mudanças grandes.
 
 ## Aviso
 

@@ -1,5 +1,6 @@
+// TrainSmart 1.0.0
 // Guarda o app no aparelho para abrir sem internet. A versão muda sozinha a cada publicação.
-const V='trainsmart-1ee7b00a6d',ARQ=["./", "three.min.js", "manifest.webmanifest", "favicon.svg", "favicon-32.png", "icon-180.png", "icon-192.png", "icon-512.png", "fontes/barlow-condensed-latin-600-normal.woff2", "fontes/barlow-condensed-latin-700-normal.woff2", "fontes/barlow-latin-400-normal.woff2", "fontes/barlow-latin-500-normal.woff2", "fontes/barlow-latin-600-normal.woff2", "fontes/barlow-latin-700-normal.woff2"];
+const V='trainsmart-41ae10768e',ARQ=["./", "three.min.js", "manifest.webmanifest", "favicon.svg", "favicon-32.png", "icon-180.png", "icon-192.png", "icon-512.png", "fontes/barlow-condensed-latin-600-normal.woff2", "fontes/barlow-condensed-latin-700-normal.woff2", "fontes/barlow-latin-400-normal.woff2", "fontes/barlow-latin-500-normal.woff2", "fontes/barlow-latin-600-normal.woff2", "fontes/barlow-latin-700-normal.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('trainsmart-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
