@@ -25,7 +25,7 @@ As imagens usam dados fictícios.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
 - Troca de exercício por outro com a mesma função, com prévia do movimento. O cardio também pode ser trocado.
 - Cardio de 30 minutos, com corrida como padrão e caminhada como opção. Você anota a distância e o tempo, e o app recalcula as calorias.
-- Descanso entre as séries como etapa: você escolhe de 1 a 5 minutos e só então a contagem começa.
+- Descanso entre as séries como etapa: você escolhe de 1 a 5 minutos e só então a contagem começa. Um som avisa quando o tempo acaba, e o Android também vibra. Em **Ajustes** dá para ouvir o som antes ou desligar.
 - Registro das repetições de cada série, que pode ser corrigido depois.
 - Vídeos do YouTube tocam dentro do app.
 - Sugestão de carga: 12 ou mais em todas as séries sugere subir o peso. Duas séries com 7 ou menos sugerem baixar.
@@ -44,6 +44,7 @@ As imagens usam dados fictícios.
 - **Progresso** com resumo da semana, calendário de constância, ritmo das corridas leves, peso, cargas, etapas e histórico. Dá para corrigir ou apagar qualquer registro.
 - **Uma pessoa por aparelho:** nome, peso, altura, idade e descanso valem para os dois planos. Outra pessoa usa o app no aparelho dela.
 - **Lembretes semanais** de pesagem e de backup, com a opção de lembrar depois.
+- **Abertura animada** com o boneco 3D, que alterna entre a corredora e o treino com halteres. Um toque pula.
 - Tema claro e escuro.
 - Aba **Sobre**, com a versão, a data e os links do projeto.
 
