@@ -70,6 +70,7 @@
 - **Sem dia marcado:** a sequência só avança quando você marca o que fez.
 - **Sem internet:** depois da primeira abertura, só os vídeos e a conta precisam de conexão.
 - **Conta opcional:** serve para ter o histórico em mais de um aparelho.
+- **Em português ou inglês:** com kg ou lb e km ou milhas, escolhidos à parte em Ajustes.
 - **Do seu jeito:** tema claro ou escuro, lembretes semanais de peso e de backup.
 
 ## Telas
