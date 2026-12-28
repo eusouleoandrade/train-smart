@@ -7,8 +7,8 @@ def mede(g):
     try:s=g.context.new_cdp_session(g);s.send('Profiler.enable');s.send('Profiler.startPreciseCoverage',{'callCount':True,'detailed':True});abertas[g]=s
     except Exception as e:
         if 'CDP' not in str(e):raise # no WebKit não há o que medir
-def grava(g):
-    s=abertas.pop(g,None)
+def grava(g,fim=True):
+    s=(abertas.pop if fim else abertas.get)(g,None)
     if not s:return
     try:r=s.send('Profiler.takePreciseCoverage')['result']
     except Exception:return # a página já tinha fechado
@@ -24,6 +24,9 @@ def liga():
     def fecha(g,**k):grava(g);return fp(g,**k)
     def fechac(c,**k):[grava(g) for g in list(c.pages)];return fc(c,**k)
     def fechab(b,**k):[grava(g) for c in b.contexts for g in list(c.pages)];return fb(b,**k)
+    # recarregar ou mudar de página joga fora a medida do que já rodou: grava antes
+    def antes(f):return lambda g,*a,**k:(grava(g,False),f(g,*a,**k))[1]
+    for n in('reload','goto','go_back','go_forward'):setattr(Page,n,antes(getattr(Page,n)))
     BrowserContext.new_page,Page.close,BrowserContext.close,Browser.close=nova,fecha,fechac,fechab
     # muitos testes terminam sem fechar o navegador: grava na saída do "with sync_playwright()"
     from playwright.sync_api._context_manager import PlaywrightContextManager as M

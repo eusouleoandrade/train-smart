@@ -24,6 +24,7 @@ def nuvem(**cfg):
     c={k:v for k,v in {**CFG,**cfg}.items() if v}
     def antes(g):
         g.route('**/index.html',lambda r:r.fulfill(body=open('index.html').read().replace('/*FIREBASE*/null/*FIM*/',json.dumps(c)),content_type='text/html; charset=utf-8'))
-        for n,t in(('nuvem',NUVEM),('medida',MEDIDA)):g.route(f'**/{n}.js',lambda r,t=t:r.fulfill(body=t,content_type='text/javascript'))
+        modulo=lambda t:lambda r:r.fulfill(body=t,content_type='text/javascript')
+        g.route('**/nuvem.js',modulo(NUVEM));g.route('**/medida.js',modulo(MEDIDA))
     return antes
 def falha(g,**k):g.evaluate('f=>{window.FALHA=f}',k)
