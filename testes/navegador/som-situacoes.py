@@ -22,9 +22,10 @@ with app(8221,boneco=False) as (b,pg,ok,er):
     # ---- som recusado: tenta a reserva
     for q in('NotAllowedError','antes','AbortError'):
         descanso();J(f"quebra='{q}'");t('[data-rm="1"]');g.wait_for_timeout(50);acaba(.3);g.wait_for_timeout(700);ok(f'aviso com {q} não para o treino','Pronto' in g.locator('#what').inner_text())
-    AC="const A0=window.AudioContext;window.webkitAudioContext=class extends A0{resume(){return window.semvolta?Promise.reject(new Error('x')):super.resume()}suspend(){return Promise.reject(new Error('x'))}get state(){return window.parado?'suspended':super.state}};window.AudioContext=undefined;"
+    AC="const A0=window.AudioContext;window.webkitAudioContext=class extends A0{resume(){return window.lento?new Promise(r=>setTimeout(r,1700)):window.semvolta?Promise.reject(new Error('x')):super.resume()}suspend(){return Promise.reject(new Error('x'))}get state(){return window.parado?'suspended':super.state}};window.AudioContext=undefined;"
     descanso(init=AC);J("semvolta=true;parado=true;quebra='NotAllowedError'");t('[data-rm="1"]');acaba();g.wait_for_timeout(3800);ok('sem áudio nenhum, a tela ainda avisa','Pronto' in g.locator('#what').inner_text());J("location.hash='ajustes'");g.wait_for_timeout(200);t('[data-som="0"]')
     descanso(init=AC);J("parado=true;quebra='NotAllowedError'");t('[data-rm="1"]');acaba();g.wait_for_timeout(700)
+    descanso(init=AC);J("parado=true;lento=true;quebra='NotAllowedError'");t('[data-rm="1"]');acaba();g.wait_for_timeout(3600);ok('áudio que demora não toca atrasado','Pronto' in g.locator('#what').inner_text())
     # ---- outro descanso começa logo depois do aviso: não solta o áudio
     descanso();t('[data-rm="1"]');acaba();g.wait_for_timeout(400);t('[data-rm="2"]');g.wait_for_timeout(2900);ok('descanso novo segue',g.locator('#more').is_visible())
     # ---- tela que apaga: pede para ficar ligada, e pede de novo na volta
@@ -33,5 +34,5 @@ with app(8221,boneco=False) as (b,pg,ok,er):
     olha=lambda h:J(f"(()=>{{Object.defineProperty(document,'hidden',{{value:{'true' if h else 'false'},configurable:true}});document.dispatchEvent(new Event('visibilitychange'))}})()")
     n=J('pedidos');J("trava.release()");olha(True);olha(False);g.wait_for_timeout(100);ok('e na volta para o app',J('pedidos')>n);J("trava.release()");J('jaSolto=true');olha(False);g.wait_for_timeout(100);J('jaSolto=false')
     # duas travas em seguida: soltar a antiga não derruba a nova
-    J("(async()=>{window.velha=trava})()");g.locator('.rst h1').click();g.wait_for_timeout(100);J("velha.dispatchEvent(new Event('release'))");J("location.hash=''");g.wait_for_timeout(200);olha(False);ok('fora do treino, não pede',True)
+    olha(False);g.wait_for_timeout(100);J("window.velha=trava");J("void velha.release()");g.locator('.rst h1').click();g.wait_for_timeout(100);J("velha.dispatchEvent(new Event('release'))");J("location.hash=''");g.wait_for_timeout(200);olha(False);ok('fora do treino, não pede',True)
     print('ERROS',er)
