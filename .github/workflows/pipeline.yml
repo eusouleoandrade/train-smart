@@ -1,0 +1,235 @@
+# Testes a cada pull request e a cada mudança na main. O site só é publicado se todos passarem.
+#
+# Segurança
+# - permissions vazio no topo: cada job recebe só o que precisa.
+# - actions de terceiros presas pelo commit, e não pela versão, que pode ser trocada.
+# - credencial nova vai em Settings > Secrets and variables > Actions e entra só no env do passo que a usa.
+#   Pull request vindo de um fork nunca recebe segredos. Não usar pull_request_target aqui.
+name: Pipeline
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  PLAYWRIGHT: 1.63.0
+
+jobs:
+  vazamento:
+    name: Vazamento de dados
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: A verificação reconhece o que deve recusar
+        run: python3 testes/vazamento/teste-verifica.py
+      - name: Arquivos e cada commit novo
+        env:
+          DADOS_PESSOAIS: ${{ secrets.DADOS_PESSOAIS }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 testes/vazamento/verifica.py
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then python3 testes/vazamento/verifica.py --desde "$BASE"; fi
+
+  site:
+    name: Site igual à fonte
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: python3 testes/site/confere.py
+
+  unitarios:
+    name: Testes unitários
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --test --test-reporter=spec testes/unitarios/*.test.mjs
+        env:
+          COBERTURA: ${{ runner.temp }}/cobertura
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cobertura-unitarios
+          path: ${{ runner.temp }}/cobertura
+          retention-days: 7
+
+  navegador:
+    name: Navegador ${{ matrix.parte }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1/4, 2/4, 3/4, 4/4, safari]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ env.PLAYWRIGHT }}-${{ matrix.parte == 'safari' && 'safari' || 'chromium' }}
+      - run: pip install --quiet "playwright==$PLAYWRIGHT"
+      - name: Instalar o navegador
+        run: ${{ matrix.parte == 'safari' && 'playwright install --with-deps chromium webkit' || 'playwright install --only-shell chromium' }}
+      - run: python3 testes/navegador/roda.py --parte ${{ matrix.parte }} --cobertura "$RUNNER_TEMP/cobertura"
+      - id: nome
+        if: ${{ !cancelled() }}
+        run: echo "parte=$(echo '${{ matrix.parte }}' | tr / -)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: cobertura-navegador-${{ steps.nome.outputs.parte }}
+          path: ${{ runner.temp }}/cobertura
+          retention-days: 7
+      - name: Guardar as fotos e o texto dos testes, se algum falhou
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ failure() }}
+        with:
+          name: saida-navegador-${{ steps.nome.outputs.parte }}
+          path: testes/navegador/saida
+          retention-days: 7
+
+  conta:
+    name: Conta e sincronização
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/firebase/emulators
+            ~/.npm
+          key: conta-playwright-${{ env.PLAYWRIGHT }}-firebase-16.0.1
+      - run: |
+          pip install --quiet "playwright==$PLAYWRIGHT"
+          playwright install --only-shell chromium
+          npm install --global --silent firebase-tools@16.0.1
+      # projeto de demonstração, no emulador: não usa nenhuma credencial
+      - run: bash testes/conta/roda.sh
+        env:
+          COBERTURA: ${{ runner.temp }}/cobertura
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cobertura-conta
+          path: ${{ runner.temp }}/cobertura
+          retention-days: 7
+
+  cobertura:
+    name: Cobertura
+    needs: [unitarios, navegador, conta]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: cobertura-*
+          path: ${{ runner.temp }}/cobertura
+      - run: node testes/cobertura/relatorio.mjs "$RUNNER_TEMP/cobertura" --exige
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: fora-dos-testes
+          path: ${{ runner.temp }}/cobertura/faltas.txt
+          retention-days: 30
+
+  # Só publica depois de tudo acima, na main, e com o repositório configurado para isso:
+  # Settings > Pages > Source > GitHub Actions. Sem essa configuração, o GitHub publica a main direto, sem esperar os testes.
+  prepara-site:
+    name: Preparar o site
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    needs: [vazamento, site, unitarios, navegador, conta, cobertura]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publica: ${{ steps.modo.outputs.publica }}
+    steps:
+      - id: modo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          modo=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$modo" = workflow ]; then echo "publica=sim" >> "$GITHUB_OUTPUT"; else echo "::notice::O GitHub ainda publica a main sem esperar os testes. Para mudar: Settings > Pages > Source > GitHub Actions."; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Separar só o que é do site
+        run: mkdir _site && cp -r index.html sw.js manifest.webmanifest versao.json assets docs _site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  publica:
+    name: Publicar o site
+    if: ${{ needs.prepara-site.outputs.publica == 'sim' }}
+    needs: prepara-site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
