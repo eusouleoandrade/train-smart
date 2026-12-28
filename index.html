@@ -3,10 +3,10 @@
 <title>TrainSmart</title>
 
 <meta name="description" content="Treino com halteres, corrida, dieta e progresso em um app que funciona sem internet.">
-<meta property="og:title" content="TrainSmart"><meta property="og:description" content="Treino com halteres, corrida, dieta e progresso."><meta property="og:type" content="website"><meta property="og:url" content="https://eusouleoandrade.github.io/train-smart/"><meta property="og:image" content="https://eusouleoandrade.github.io/train-smart/icon-512.png">
-<link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainSmart"><meta name="theme-color" content="#d93f1d">
+<meta property="og:title" content="TrainSmart"><meta property="og:description" content="Treino com halteres, corrida, dieta e progresso."><meta property="og:type" content="website"><meta property="og:url" content="https://eusouleoandrade.github.io/train-smart/"><meta property="og:image" content="https://eusouleoandrade.github.io/train-smart/assets/icones/icon-512.png">
+<link rel="icon" href="assets/icones/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icones/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainSmart"><meta name="theme-color" content="#d93f1d">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fontes/barlow-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fontes/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fontes/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fontes/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fontes/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fontes/barlow-condensed-latin-700-normal.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(assets/fontes/barlow-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(assets/fontes/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(assets/fontes/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(assets/fontes/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-700-normal.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#131010);--ink:light-dark(#1b1412,#f7efec);--mut:light-dark(#6b5f5b,#b9aca7);--line:light-dark(#eadfdb,#352b28);--card:light-dark(#fbf3f0,#1f1917);--acc:light-dark(#d93f1d,#b8321a);--deep:light-dark(#a82a10,#83200c);--far:#a42b14;--txt:light-dark(#b5300f,#ff9d84);--pale:light-dark(#ffe0d6,#46231a);--sky:#a9ecff;--dock:light-dark(#1b1412,#2d2623);--ez:cubic-bezier(.2,.8,.2,1)}
 :root[data-p=ela]{--mut:light-dark(#5c6070,#aeb3c4);--line:light-dark(#dfe3f0,#2b2f3f);--card:light-dark(#f2f5fd,#191b24);--acc:light-dark(#2548d4,#1f3aa8);--deep:light-dark(#17319f,#142871);--far:#1a359f;--txt:light-dark(#2142c4,#a3b6ff);--pale:light-dark(#dbe4ff,#22305f);--bg:light-dark(#fff,#101116);--dock:light-dark(#14172a,#262a3a)}
@@ -654,7 +654,7 @@ const cena=(a,ela,espera=false)=>{
 // depois da tela de entrada toca a cena que não apareceu na abertura. Não mexe na alternância da próxima abertura. Sem 3D ou com "reduzir movimento", passa direto
 const passagem=espera=>{const a=window.abreE;if(still||!G3||!cur||!a||a.isConnected)return()=>{};const ela=window.abreC!=='ela';
   a.dataset.cena=ela?'ela':'ele';a.style.background='';a.firstElementChild.style.removeProperty('--r');a.hidden=false;window.fimAbre=()=>{a.remove();window.fimAbre=null};document.body.prepend(a);return cena(a,ela,espera)};
-const load3=()=>{const e=document.createElement('script');e.src='three.min.js';e.onload=()=>{try{G3=make3D(window.THREE);if($('stage'))view()}catch{G3=null}abertura()};e.onerror=()=>window.fimAbre?.();document.head.append(e)};
+const load3=()=>{const e=document.createElement('script');e.src='assets/js/three.min.js';e.onload=()=>{try{G3=make3D(window.THREE);if($('stage'))view()}catch{G3=null}abertura()};e.onerror=()=>window.fimAbre?.();document.head.append(e)};
 // ---------- cronômetro ----------
 let end=0,total=1,ac=null,after='';
 // sons: valem para o aparelho, como o tema. acorda() precisa rodar dentro de um toque, senão o celular não deixa tocar
@@ -1198,14 +1198,14 @@ const MSG={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-p
 const erroC=e=>MSG[e?.code]??(navigator.onLine===false?MSG.unavailable:'Não deu certo agora. Tente de novo em instantes.');
 const falha=c=>Object.assign(new Error(c),{code:c});
 // a biblioteca do Firebase só é baixada quando há conta ou quando a janela de entrar abre
-const abreN=()=>nuv?Promise.resolve(nuv):abrindo||(abrindo=(window.SIMULA?window.SIMULA():import('./nuvem.js').then(m=>m.abre(FB))).then(n=>nuv=n).finally(()=>{abrindo=null}));
+const abreN=()=>nuv?Promise.resolve(nuv):abrindo||(abrindo=(window.SIMULA?window.SIMULA():import('./assets/js/nuvem.js').then(m=>m.abre(FB))).then(n=>nuv=n).finally(()=>{abrindo=null}));
 const statusC=()=>!C?'':C.erro==='entrar'?'Entre de novo para continuar salvando na conta':C.erro==='versao'?'Atualize o app para continuar salvando na conta':C.erro==='tamanho'?'O histórico passou do tamanho que a conta aceita':rodando&&navigator.onLine!==false?'Salvando na conta':pendente()?'Salvo neste aparelho. Vai para a conta quando houver internet':'Tudo salvo na conta';
 // ---------- estatísticas de uso (Google Analytics) ----------
 // Desligadas até a pessoa ligar. Só vão o nome da tela e a forma de entrar: nada de peso, treinos, nome ou e-mail
 const temMed=!!window.SIMULA||!!(FB?.measurementId&&!window.claude);let med=null,telaM='';
 const mede=(n,p)=>{try{if(med&&get(LS+'an')===true)med.evento(n,p)}catch{}};
 const medeTela=()=>{if(!med)return;const t=route()>=0?'treino':rotaC()?'corrida':tab()||'inicio';if(t!==telaM){telaM=t;mede('screen_view',{firebase_screen:t,firebase_screen_class:'app'})}};
-const abreMed=async()=>{if(!temMed||window.SIMULA||get(LS+'an')!==true)return;try{if(!med)med=await(await import('./medida.js')).abre(FB);med?.liga(true);telaM='';medeTela()}catch{}};
+const abreMed=async()=>{if(!temMed||window.SIMULA||get(LS+'an')!==true)return;try{if(!med)med=await(await import('./assets/js/medida.js')).abre(FB);med?.liga(true);telaM='';medeTela()}catch{}};
 addEventListener('hashchange',()=>setTimeout(medeTela,100));document.addEventListener('click',()=>setTimeout(medeTela,100));
 const poeMed=v=>{if(v===get(LS+'an'))return;put(LS+'an',v);if(v)abreMed();else med?.liga(false)};
 const medF=()=>`<div class="fld" style="margin-top:0"><span>Estatísticas de uso<small>Quais telas são abertas. Não inclui peso, treinos, nem quem você é</small></span><div class="seg" role="group" aria-label="Estatísticas de uso"><button data-an="0" aria-pressed="${get(LS+'an')!==true}">Não</button><button data-an="1" aria-pressed="${get(LS+'an')===true}">Sim</button></div></div>`;
@@ -1332,7 +1332,7 @@ const abreConta=()=>{C=temConta?get(LS+'c'):null;if(C)sincroniza().then(async()=
 
 // ---------- sobre ----------
 // a versão e a data entram na hora de publicar
-const VERSAO='1.4.1',VDATA='28 de dez. de 2026';
+const VERSAO='1.4.2',VDATA='28 de dez. de 2026';
 const lkS=(u,t,p,i)=>`<a class="lks" href="${u}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg></i><span><b>${t}</b><small>${p}</small></span><svg class="sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9.500 7H17v7.500"/></svg></a>`;
 const sobreV=()=>{cur=null;app.innerHTML=`<section class="hero sbr">${document.querySelector('.mrk').outerHTML}<div><h1>TrainSmart</h1><p>Treino, corrida, dieta e progresso.</p><p class="ver">Versão ${VERSAO}<br><span>Publicada em ${VDATA}</span></p></div></section>
   <section class="s"><h2>Quem desenvolveu</h2><div class="box"><p><b>Leandro Andrade</b></p><p class="mut">Projeto pessoal, com o código aberto para qualquer pessoa ver.</p></div></section>
