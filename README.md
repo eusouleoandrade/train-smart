@@ -17,6 +17,8 @@ As imagens usam dados fictícios.
 
 ### Treino
 - Cinco treinos com halteres e banco, cada um com cardio, dois exercícios de força, escada e abdômen.
+- Uma etapa por vez: o botão do rodapé sempre mostra o próximo passo, ao alcance do polegar.
+- Menu do treino para ir direto a uma etapa, sair e continuar depois ou zerar o treino.
 - Concluir ou pular em cada etapa. O que for pulado não entra no tempo nem nas calorias.
 - Resumo no fim, para conferir e corrigir antes de finalizar.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
