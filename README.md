@@ -28,7 +28,7 @@
         <li>Boneco 3D que gira com o dedo e mostra os músculos trabalhados</li>
         <li>Vídeo, passo a passo e peso a um toque</li>
         <li>Troca de exercício por outro com a mesma função</li>
-        <li>Descanso de 1 a 5 minutos, com som no fim</li>
+        <li>Descanso de 1 a 5 minutos, com som no fim, também com o celular bloqueado (opcional, em Ajustes)</li>
         <li>Sugestão de quando subir ou baixar a carga</li>
       </ul>
     </td>
