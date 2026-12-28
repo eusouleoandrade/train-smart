@@ -1171,7 +1171,7 @@ const chama=ir=>faltaD().length?guia(ir):ir();
 // O aparelho continua sendo a base: tudo é gravado aqui primeiro e sobe quando há internet.
 // Chaves do aparelho: c = conta em uso; cb = cópia do que está na nuvem; cd = de qual conta são os dados daqui;
 // cg_<conta> = dados de outra conta guardados neste aparelho; cn = "Agora não" do convite; pl = escolheu continuar sem conta.
-const FB={"apiKey": "AIzaSyBawOtz26XFx1SRwc_gWoRuCn2ygbJfjiU", "authDomain": "app-trainsmart.firebaseapp.com", "projectId": "app-trainsmart", "storageBucket": "app-trainsmart.firebasestorage.app", "messagingSenderId": "291146536156", "appId": "1:291146536156:web:1090e52d1e22e8bdd39019", "measurementId": "G-LCDCWCRELS"},CONTATO='apptrainsmart@gmail.com',temConta=!!window.SIMULA||!!(FB&&!window.claude),ESQ=1;
+const FB={"apiKey": "AIzaSyBawOtz26XFx1SRwc_gWoRuCn2ygbJfjiU", "authDomain": "app-trainsmart.firebaseapp.com", "projectId": "app-trainsmart", "storageBucket": "app-trainsmart.firebasestorage.app", "messagingSenderId": "291146536156", "appId": "1:291146536156:web:1090e52d1e22e8bdd39019", "measurementId": "G-LCDCWCRELS", "recaptcha": "6LeNTVMuAAAAAJoOlxsSj8n5rUxbtgxAvAyqRhkl"},CONTATO='apptrainsmart@gmail.com',temConta=!!window.SIMULA||!!(FB&&!window.claude),ESQ=1;
 let C=null,nuv=null,abrindo=null,rodando=null,denovo=false,espC=0,ultS=0;
 const copia=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const ordena=x=>Array.isArray(x)?x.map(ordena):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,ordena(x[k])])):x;
@@ -1332,7 +1332,7 @@ const abreConta=()=>{C=temConta?get(LS+'c'):null;if(C)sincroniza().then(async()=
 
 // ---------- sobre ----------
 // a versão e a data entram na hora de publicar
-const VERSAO='1.4.0',VDATA='28 de dez. de 2026';
+const VERSAO='1.4.1',VDATA='28 de dez. de 2026';
 const lkS=(u,t,p,i)=>`<a class="lks" href="${u}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg></i><span><b>${t}</b><small>${p}</small></span><svg class="sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9.500 7H17v7.500"/></svg></a>`;
 const sobreV=()=>{cur=null;app.innerHTML=`<section class="hero sbr">${document.querySelector('.mrk').outerHTML}<div><h1>TrainSmart</h1><p>Treino, corrida, dieta e progresso.</p><p class="ver">Versão ${VERSAO}<br><span>Publicada em ${VDATA}</span></p></div></section>
   <section class="s"><h2>Quem desenvolveu</h2><div class="box"><p><b>Leandro Andrade</b></p><p class="mut">Projeto pessoal, com o código aberto para qualquer pessoa ver.</p></div></section>

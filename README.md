@@ -64,6 +64,7 @@ Abra uma vez com internet. Depois disso, o app funciona sem conexão. Só os ví
 - **Sem conta,** tudo fica no próprio aparelho, no `localStorage` do navegador, e nada é enviado para um servidor. Outro celular ou outro navegador começa vazio.
 - **Com conta,** o histórico também vai para o Firebase, do Google, e aparece em qualquer aparelho em que você entrar. Dá para entrar com e-mail e senha ou com o Google. O app continua funcionando sem internet e envia o que faltou quando ela volta.
 - Nada sobe antes de você autorizar. Cada conta só abre os próprios dados, e excluir a conta apaga o login e o que está na nuvem.
+- O reCAPTCHA, do Google, protege o login e o banco contra robôs. Ele só é carregado junto com o login.
 - As estatísticas de uso (Google Analytics) são opcionais, não incluem peso, treinos, nome nem e-mail, e podem ser desligadas em **Ajustes**.
 - Os vídeos são carregados do YouTube só quando você abre a aba Vídeo.
 - Limpar os dados do navegador apaga o histórico de quem não tem conta. Por isso, em **Ajustes** há backup em arquivo, restauração e a opção de apagar tudo. O app lembra do backup toda semana.
