@@ -902,10 +902,10 @@ const player=t=>{useT(t);if(!U.st)U.st=Date.now();const st=stepsOf(t);if(U.s>=st
   let leC=()=>true;if($('kg-cdk')){const K=$('kg-cdk'),Q=$('kg-cdt'),I=$('kg-cdi'),c0=cdDe(t),kc0=c=>Math.round(cKg(x.q,c?.km,c?.min,x.es,c?.inc)*(peso()||80)/5)*5;if(c0){poeK(K,+c0.km);Q.value=c0.min?hms(+c0.min):'';if(I)I.value=c0.inc?f1(+c0.inc):''}
     const le=()=>leCd(K,Q.value,I?I.value:c0?.inc?f1(+c0.inc):''),mostra=()=>{const c=le();$('cdr').textContent=c.e||(c.v?`${$t(833,c.v.km&&c.v.min?`${$t(830,pc1(c.v.min/c.v.km),UD)} `:'',kc0(c.v),c.v.km&&c.v.min?'':c.v.km?$t(831):$t(832))}`:`${$t(834,kc0())}`);$('cdr').classList.toggle('err',!!c.e);return c};
     leC=()=>{const c=mostra();if(c.e)return false;if(c.v)U.cd=c.v;else delete U.cd;keep();const y=stepsOf(t)[0];qa('.tit p',app)[0].textContent=`${y.m}, ${kcal(y)} kcal`;return true};K.oninput=Q.oninput=mostra;K.onchange=Q.onchange=leC;if(I){I.oninput=mostra;I.onchange=leC}mostra()}
-  // em branco, pergunta na hora, perto do polegar
-  const pedeC=()=>{janela($t(835),$t(836),`<div class="ed"><label for="c2k"><span>${$t(571,UD)}</span><input id="c2k" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="${$t(772,mi()?3:4)}"></label><label for="c2t"><span>${$t(572)}</span><input id="c2t" ${modo('text')} autocomplete="off" placeholder="30:00"></label>${x.es?campoJ('c2i',$('kg-cdi').value):''}</div>`,`<button id="jx">${$t(837)}</button><button class="go" id="jok">${$t(810)}</button>`);
-    $('jx').onclick=()=>{fechaC();fim(1,1)};$('jok').onclick=()=>{const c=leCd($('c2k').value,$('c2t').value,$('c2i')?.value);if(c.e){$('callm').textContent=c.e;return}$('kg-cdk').value=$('c2k').value;$('kg-cdt').value=$('c2t').value;if($('c2i'))$('kg-cdi').value=$('c2i').value;fechaC();fim(1,1)}};
-  const fim=(k,ja)=>{if(k&&!ja&&$('kg-cdk')&&!$('kg-cdk').value.trim()&&!$('kg-cdt').value.trim())return pedeC();if(!leC()){poeAba('anota');return}if(k){U.ok[U.s]=1;delete U.pl[U.s];keep()}goS(prox())};
+  // pergunta sempre ao concluir, perto do polegar, já com o que foi anotado; só não abre para quem acabou de preencher a aba Anotar
+  const pedeC=()=>{const tem=!!($('kg-cdk').value.trim()||$('kg-cdt').value.trim());janela($t(835),$t(836),`<div class="ed"><label for="c2k"><span>${$t(571,UD)}</span><input id="c2k" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="${$t(772,mi()?3:4)}"></label><label for="c2t"><span>${$t(572)}</span><input id="c2t" ${modo('text')} autocomplete="off" placeholder="30:00"></label>${x.es?campoJ('c2i',$('kg-cdi').value):''}</div>`,tem?`<button id="jx">${$t(581)}</button><button class="go" id="jok">${$t(810)}</button>`:`<button id="jx">${$t(837)}</button><button class="go" id="jok">${$t(810)}</button>`);
+    $('c2k').value=$('kg-cdk').value;$('c2t').value=$('kg-cdt').value;$('jx').onclick=()=>{fechaC();if(!tem)fim(1,1)};$('jok').onclick=()=>{const c=leCd($('c2k').value,$('c2t').value,$('c2i')?.value);if(c.e){$('callm').textContent=c.e;return}$('kg-cdk').value=$('c2k').value;$('kg-cdt').value=$('c2t').value;if($('c2i'))$('kg-cdi').value=$('c2i').value;fechaC();fim(1,1)}};
+  const fim=(k,ja)=>{if(!leC()){poeAba('anota');return}if(k&&!ja&&$('kg-cdk')&&(ABT!=='anota'||!$('kg-cdk').value.trim()&&!$('kg-cdt').value.trim()))return pedeC();if(k){U.ok[U.s]=1;delete U.pl[U.s];keep()}goS(prox())};
   $('nx').onclick=()=>{if(U.de){if(n()>=sets){saiD();return fim(1)}return saiD()}if(feito())return fim();if(mv)return fim(1);const a=n();if(x.still&&end)return abreD(a-1);if(a>=sets)return fim(1);
     U.ticks[U.s]=a+1;keep();if(x.still){$('more').hidden=true;timer(30,$t(838),()=>abreD(a));pintaDk()}else abreD(a)};
   if($('cx'))$('cx').onclick=()=>fim(1);
@@ -1381,7 +1381,7 @@ const abreConta=()=>{C=temConta?get(LS+'c'):null;if(C)sincroniza().then(async()=
 
 // ---------- sobre ----------
 // a versão e a data entram na hora de publicar
-const VERSAO='1.6.1',VDATA='28 de dez. de 2026';
+const VERSAO='1.6.2',VDATA='28 de dez. de 2026';
 // o publica.py grava a data em português; em inglês, "28 de dez. de 2026" vira Dec 28, 2026
 const dataV=()=>{const m=LG==='en'&&/^(\d+) de ([a-z]{3})[a-z]*\.? de (\d+)$/.exec(VDATA);return m?`${{jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'}[m[2]]} ${m[1]}, ${m[3]}`:VDATA};
 const lkS=(u,t,p,i)=>`<a class="lks" href="${u}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg></i><span><b>${t}</b><small>${p}</small></span><svg class="sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9.500 7H17v7.500"/></svg></a>`;
