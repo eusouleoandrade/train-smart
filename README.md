@@ -25,6 +25,7 @@ As imagens usam dados fictícios.
 - Boneco 3D animado, que gira com o dedo e mostra os músculos trabalhados e os pontos de atenção.
 - Troca de exercício por outro com a mesma função, com prévia do movimento. O cardio também pode ser trocado.
 - Cardio de 30 minutos, com corrida como padrão e caminhada como opção. Você anota a distância e o tempo, e o app recalcula as calorias.
+- Ao ar livre ou na esteira, com a troca no botão Trocar e prévia do movimento. Na esteira, a conta de calorias considera a inclinação.
 - Descanso entre as séries como etapa: você escolhe de 1 a 5 minutos e só então a contagem começa. Um som avisa quando o tempo acaba, e o Android também vibra. Em **Ajustes** dá para ouvir o som antes ou desligar.
 - Registro das repetições de cada série, que pode ser corrigido depois.
 - Vídeos do YouTube tocam dentro do app.
@@ -35,6 +36,7 @@ As imagens usam dados fictícios.
 - O volume parte dos km que você já corre por semana e sobe aos poucos até o plano completo.
 - Todos os ritmos saem do seu ritmo leve.
 - Corridas leves, treino forte, regenerativa e longa. O treino forte pode virar corrida direta ou progressiva.
+- Qualquer corrida pode ser feita na esteira, com os ritmos em km/h.
 - Registro de distância, tempo, esforço e anotações.
 
 ### Nos dois
