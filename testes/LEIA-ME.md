@@ -29,6 +29,14 @@ node testes/cobertura/relatorio.mjs /tmp/cob --faltas
 ```
 Conta funções, ramos (cada lado de uma decisão) e instruções. Não conta por linha, porque o app tem linhas com dezenas de instruções, e uma executada contaria a linha inteira. Bibliotecas de terceiros ficam de fora. Os mínimos estão em `cobertura/minimos.json`: abaixo deles, o pipeline falha.
 
+### O que fica fora no navegador
+Nada é excluído da conta. O que falta é código que nenhum uso alcança na versão 1.6.2:
+
+- **Sobras de versões antigas, que podem sair:** `S.um` é sempre verdadeiro depois de `clean()`, então nunca rodam os outros lados em `feitos`, `pintaS`, `pintaM` e `espelha`. `homeEle` procura um botão `ja` e `setF` procura botões `data-f` que não existem mais.
+- **Proteções contra algo que o próprio app já evita:** registro que sumiu da lista em `edita` e `projEle`, janela sem o botão ou o texto esperado em `ocupa`, `erroEntrar`, `ligaB` e `avisa`, gráfico sem dados em `chart` e `pintaR2`, exercício sem vídeo em `videoH`, dieta sem o dia em `dietV`, som depois do fim da faixa em `onda`, boneco antes do primeiro desenho em `make3D`, conta excluída durante a entrada em `entrou`, contato vazio em `privacidade`.
+
+Ficam fora do percentual, e são testados em outro lugar: `sw.js`, no `sem-internet`, e `nuvem.mjs`, em `testes/conta`. `medida.mjs`, que só repassa eventos ao Google Analytics, não tem teste automático.
+
 ## Segredos e dados pessoais
 - O app não usa nenhuma credencial secreta. O que está em `fonte/src/firebase.json` é público por definição do Firebase.
 - Se um dia for preciso: Settings > Secrets and variables > Actions > New repository secret. No pipeline, o segredo entra só no `env` do passo que o usa, nunca no topo do arquivo, e nunca em `pull_request_target`. Pull request de fork não recebe segredos.

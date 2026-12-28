@@ -26,7 +26,16 @@ def nctx(b,**k):
     if k.get('reduced_motion')=='reduce':c.add_init_script("window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),120);window.cancelAnimationFrame=clearTimeout")
     c.route(__import__('re').compile(r'^https://fonts\.(googleapis|gstatic)\.com/'),fonte);return c
 Browser.new_context=nctx
-PEDE=1;AUTO=os.path.basename(sys.argv[1]) not in('confirmacoes.py',)
+# FOLGA=3 triplica o tempo que cada ação pode levar, para máquinas lentas. É só um limite: não acrescenta espera a quem responde logo
+from playwright.sync_api import Page
+FOLGA=float(os.environ.get('FOLGA',1))
+def folga(c,n):
+    o=getattr(c,n)
+    setattr(c,n,lambda s,*a,**k:o(s,*a,**({**k,'timeout':k['timeout']*FOLGA} if k.get('timeout') else k)))
+if FOLGA!=1:
+    limite=Page.set_default_timeout;Page.set_default_timeout=lambda s,t:limite(s,t*FOLGA)
+    for c,n in((Page,'wait_for_function'),(Page,'wait_for_selector'),(Locator,'wait_for'),(Locator,'click')):folga(c,n)
+AUTO=os.path.basename(sys.argv[1]) not in('confirmacoes.py',)
 def w(n):
     o=getattr(Locator,n)
     def f(s,*a,**k):

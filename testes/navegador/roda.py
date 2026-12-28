@@ -3,17 +3,17 @@
 
   python3 testes/navegador/roda.py                    todos
   python3 testes/navegador/roda.py esteira lembretes  só esses (bom para repetir os que falharam)
-  python3 testes/navegador/roda.py --parte 2/4        a segunda de quatro partes, para dividir entre máquinas. Só os testes do Chromium
+  python3 testes/navegador/roda.py --parte 2/5        a segunda de cinco partes, para dividir entre máquinas. Só os testes do Chromium
   python3 testes/navegador/roda.py --parte safari     os testes que abrem o motor do Safari
   python3 testes/navegador/roda.py --cobertura PASTA  grava ali o que cada teste executou do app
   python3 testes/navegador/roda.py --webkit           no motor do Safari, no lugar do Chromium
 
-JUNTOS=3 muda quantos rodam ao mesmo tempo. Termina com código 1 se algum falhar.
+JUNTOS=3 muda quantos rodam ao mesmo tempo. FOLGA=3 triplica o limite de tempo de cada ação, para máquinas lentas. Termina com código 1 se algum falhar.
 O texto e as fotos de cada teste ficam em testes/navegador/saida/<teste>/."""
 import argparse,concurrent.futures as F,os,pathlib,re,shutil,subprocess,sys,tempfile,time
 AQUI=pathlib.Path(__file__).resolve().parent;RAIZ=AQUI.parents[1];SAIDA=AQUI/'saida'
-# segundos de cada um, medidos com 6 ao mesmo tempo: os demorados saem na frente, e as partes ficam com tempos parecidos
-TESTES={'treino-etapas':115,'cardio-e-volume':110,'fluxo-treinos-rua':106,'fluxo-treinos-esteira':106,'treino-abas':86,'cardio-campos-ingles':78,'cardio-campos':74,'som-do-descanso':73,'esteira':70,'computador':58,'configuracao-guiada':56,'descanso-da-serie':53,'abdomen-repeticoes-e-carga':51,'backup-e-zerar':51,'confirmacoes':46,'configuracao-convite':36,'texto-neutro':35,'ingles-e-unidades':35,'corrida-registro':33,'lembretes':30,'descanso-do-dia':28,'progresso':28,'safari-iphone':27,'fluxo-corrida-rua':26,'fluxo-corrida-esteira':25,'sem-internet':25,'ajustes-e-pesagem':24,'conta-telas':25,'conta-historicos':30,'historico':25,'progresso-situacoes':35,'ajustes-campos':25,'backup-e-lembretes':20,'artefato':15,'treino-detalhes':45,'sem-boneco':30,'animacoes':50,'som-situacoes':35,'ingles-corridas':20,'conta-avisos':25,'esteira-no-meio':20,'casos-raros':30,'treino-navegacao':22,'nome':21,'configuracao-teclado':6,'sobre':6,'dieta-agua':5,'campos-de-tempo':5,'dieta-jantar':4}
+# segundos de cada um, medidos no pipeline: os demorados saem na frente, e as partes ficam com tempos parecidos
+TESTES={'treino-etapas':204,'treino-abas':181,'cardio-e-volume':180,'som-do-descanso':176,'treino-detalhes':168,'abdomen-repeticoes-e-carga':161,'descanso-da-serie':161,'cardio-campos':146,'esteira':144,'cardio-campos-ingles':130,'confirmacoes':126,'configuracao-convite':125,'configuracao-guiada':123,'texto-neutro':105,'backup-e-zerar':98,'fluxo-treinos-rua':98,'fluxo-treinos-esteira':93,'animacoes':90,'ingles-e-unidades':83,'sem-internet':82,'corrida-registro':79,'lembretes':65,'nome':62,'descanso-do-dia':60,'computador':60,'som-situacoes':43,'casos-raros':43,'ajustes-e-pesagem':42,'sem-boneco':39,'progresso-situacoes':39,'progresso':39,'safari-iphone':30,'conta-historicos':29,'fluxo-corrida-esteira':25,'fluxo-corrida-rua':23,'conta-avisos':21,'treino-navegacao':20,'ajustes-campos':20,'ingles-corridas':17,'backup-e-lembretes':17,'esteira-no-meio':17,'artefato':15,'conta-telas':14,'historico':9,'sobre':7,'configuracao-teclado':6,'dieta-agua':6,'campos-de-tempo':5,'dieta-jantar':4}
 SAFARI={'safari-iphone','computador'}
 def reparte(nomes,n):
     partes=[[] for _ in range(n)]
@@ -29,7 +29,7 @@ def um(t,base,env):
     for f in w.glob('*.png'):shutil.copy(f,d)
     shutil.rmtree(w,ignore_errors=True);bom=c==0 and 'FALHOU' not in o and re.search(r'^ERROS \[\]$',o,re.M);s=round(time.time()-i)
     if bom:print(f'ok     {t} ({s} s)',flush=True)
-    else:print(f'FALHOU {t} ({s} s, código {c})\n       '+'\n       '.join([l[:300] for l in o.split('\n') if re.search('FALHOU|Error|ERROS',l)][-6:]),flush=True)
+    else:print(f'FALHOU {t} ({s} s, código {c})\n       '+'\n       '.join([l[:300] for l in o.split('\n') if re.search('FALHOU|Error|ERROS|waiting for|navegador/'+t,l)][-8:]),flush=True)
     return bool(bom)
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);a.add_argument('testes',nargs='*');a.add_argument('--parte');a.add_argument('--cobertura');a.add_argument('--webkit',action='store_true');a=a.parse_args()

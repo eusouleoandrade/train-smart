@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [1/4, 2/4, 3/4, 4/4, safari]
+        parte: [1/5, 2/5, 3/5, 4/5, 5/5, safari]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -103,6 +103,9 @@ jobs:
       - name: Instalar o navegador
         run: ${{ matrix.parte == 'safari' && 'playwright install --with-deps chromium webkit' || 'playwright install --only-shell chromium' }}
       - run: python3 testes/navegador/roda.py --parte ${{ matrix.parte }} --cobertura "$RUNNER_TEMP/cobertura"
+        env: # 4 processadores e nenhuma placa de vídeo: menos testes ao mesmo tempo, e mais tempo para cada ação
+          JUNTOS: 4
+          FOLGA: 3
       - id: nome
         if: ${{ !cancelled() }}
         run: echo "parte=$(echo '${{ matrix.parte }}' | tr / -)" >> "$GITHUB_OUTPUT"
