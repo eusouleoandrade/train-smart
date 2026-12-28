@@ -1,0 +1,4 @@
+// só na prévia: troca de celular e liga ou desliga a internet
+qa('[data-ap]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.ap;if(n===PREVIA.ap)return;clearTimeout(espC);qa('#prev button').forEach(x=>x.disabled=true);if(rodando)await rodando;clearTimeout(espC);if(pendente())await sincroniza();clearTimeout(espC);keep();fechaC();PREVIA.ap=n;S=clean(get(LS));UA=obj(get(LS+'ua'));for(const t in UA)UA[t]=cleanU({...UA[t],t:+t});U=cleanU(get(LS+'u'));sel=null;iniLg();
+  qa('#prev button').forEach(x=>x.disabled=false);qa('[data-ap]').forEach(x=>x.setAttribute('aria-pressed',x===b));abreConta();casa()});
+$('pnet').onclick=()=>{PREVIA.rede=!PREVIA.rede;$('pnet').setAttribute('aria-pressed',!PREVIA.rede);$('pnet').textContent=PREVIA.rede?'Tirar internet':'Voltar internet';if(PREVIA.rede)sincroniza();else pintaC()};
