@@ -499,7 +499,8 @@ let pintaDk=null;const quiet=()=>{if(end)solta();end=0;dorme();$('rest').hidden=
 const timer=(s,m,a)=>{total=s;end=Date.now()+s*1000;after=a;$('what').textContent=m;acorda();$('rest').hidden=false;tick()};
 const tick=()=>{if(!end)return;const l=(end-Date.now())/1000,s=Math.ceil(l);$('arc').style.strokeDashoffset=163.4*(1-Math.max(0,Math.min(1,l/total)));if(s<=0){const ja=soou();end=0;$('clock').textContent='0:00';beep(ja);if(typeof after==='function')after();else $('what').textContent=after;pintaDk?.()}else $('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const rel=()=>{const e=$('el');if(!e)return;if(!U.st){e.textContent='';return}const s=Math.floor((Date.now()-U.st)/1000),h=Math.floor(s/3600);e.textContent=(h?h+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')};
-setInterval(()=>{tick();rel()},250);$('more').onclick=()=>{if(end){end+=15000;total=Math.max(total,(end-Date.now())/1000);if(U.de){U.de.e=end;keep()}tick()}};
+setInterval(()=>{tick();rel()},250);// o botão só aparece com o descanso contando
+$('more').onclick=()=>{end+=15000;total=Math.max(total,(end-Date.now())/1000);U.de.e=end;keep();tick()};
 // um pedido por vez; se o celular negar (pouca bateria), o próximo toque durante o descanso tenta de novo
 let lock=null,quer=false,pede=false;const awake=async on=>{quer=on;if(pede)return;pede=true;try{if(quer&&!lock){const l=await navigator.wakeLock.request('screen');if(!l.released){lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}}if(!quer&&lock)await lock.release()}catch{}pede=false};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(route()>=0)awake(true);if(end)acorda()});

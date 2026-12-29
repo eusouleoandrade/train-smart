@@ -75,7 +75,7 @@ const marcas=()=>temD()||(S.kg._w||[]).length>0;
 const contas=()=>`${qt(S.log.length,'treino','treinos')} e ${qt(S.ela.log.length,'corrida','corridas')}`;
 // decide o que fazer com o que já está no aparelho. Nada é apagado sem a pessoa pedir
 const entrou=async q=>{
-  const dono=get(LS+'cd'),conta={uid:q.uid,email:q.email||'',g:!!q.google,ok:!!q.ok,...(q.aceite?{aceite:q.aceite}:{})},vai=async nuvem=>{C=conta;guardaC();if(q.aceite)change(s=>{s.kg._nome=q.nome});const solta=passagem(true);try{const e=await sincroniza(nuvem);if(e&&!C)return erroEntrar(MSG.unavailable);fimE(e)}finally{solta()}};
+  const dono=get(LS+'cd'),conta={uid:q.uid,email:q.email||'',g:!!q.google,ok:!!q.ok,...(q.aceite?{aceite:q.aceite}:{})},vai=async nuvem=>{C=conta;guardaC();if(q.aceite)change(s=>{s.kg._nome=q.nome});const solta=passagem(true);try{const e=await sincroniza(nuvem);fimE(e)}finally{solta()}};
   const kg='cg_'+q.uid,g=get(LS+kg);
   if(dono===q.uid)return vai(false);
   // conta nova: nada sobe antes da autorização

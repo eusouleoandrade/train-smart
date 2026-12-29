@@ -27,7 +27,7 @@ COBERTURA=/tmp/cob node --test testes/unitarios/*.test.mjs
 python3 testes/navegador/roda.py --cobertura /tmp/cob
 node testes/cobertura/relatorio.mjs /tmp/cob --faltas
 ```
-Conta funções, ramos (cada lado de uma decisão) e instruções. Não conta por linha, porque o app tem linhas com dezenas de instruções, e uma executada contaria a linha inteira. Bibliotecas de terceiros ficam de fora. Os mínimos estão em `cobertura/minimos.json`: abaixo deles, o pipeline falha.
+Conta funções, ramos (cada lado de uma decisão) e instruções. Não conta por linha, porque o app tem linhas com dezenas de instruções, e uma executada contaria a linha inteira. Bibliotecas de terceiros ficam de fora. Os mínimos estão em `cobertura/minimos.json`: são 100%, e o pipeline falha abaixo disso. Código novo entra com o seu teste.
 
 ### O que fica fora no navegador
 Ficam fora do percentual, e são testados em outro lugar: `sw.js`, no `sem-internet`, e `nuvem.mjs`, em `testes/conta`. `medida.mjs`, que só repassa eventos ao Google Analytics, não tem teste automático.
