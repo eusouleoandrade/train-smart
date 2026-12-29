@@ -19,7 +19,7 @@ with app(8212,boneco=False) as (b,pg,ok,er):
     def pronto():g.locator('#callh:has-text("Pronto"),#callh:has-text("Você entrou")').wait_for();x=g.locator('#callb').inner_text();t('#jx');return x
     # ---- os dois têm histórico: cancelar, juntar
     g=pg(semente=False,antes=nuvem(),init=perfil('Alex',[(3,0),(2,1)])+contas(bia=doc([(1,0),(2,1),(3,2)])))
-    ok('entrada cita o histórico','2 treinos e 0 corridas' in g.locator('#porta').inner_text());entrar('bia');espera('Juntar os históricos');ok('conta os dois','3 treinos' in g.locator('#callb').inner_text());falha(g,sair='codigo-novo');t('#jx');ok('cancelar não mexe em nada',N()==2 and J("!localStorage.trainsmart1c"));falha(g)
+    ok('entrada cita o histórico','2 treinos e 0 corridas' in g.locator('#porta').inner_text());entrar('bia');espera('Juntar os históricos');ok('conta os dois','3 treinos' in g.locator('#callb').inner_text());falha(g,sair='codigo-novo');t('#jx');g.wait_for_timeout(200);ok('cancelar não mexe em nada',N()==2 and J("!localStorage.trainsmart1c"));falha(g)
     entrar('bia');espera('Juntar');t('#jok');pronto();ok('juntou',N()==5 and J("JSON.parse(localStorage.trainsmart1).kg._nome")=='Bia')
     # ---- usar só o da conta, com backup antes
     g=pg(semente=False,antes=nuvem(),init=perfil('Alex',[(3,0),(2,1)])+contas(bia=doc([(1,0)])))
