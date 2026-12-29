@@ -1,5 +1,7 @@
 # login no projeto de verdade: duas contas de teste, dois celulares e as regras. Apaga as contas no fim, mesmo se falhar.
 # Não testa o Google (precisa de uma conta real) e não manda e-mail. Uso: python3 projeto-real.py
+# O reCAPTCHA recusa o navegador automático. Com TOKEN_APP_CHECK, um token de depuração do App Check, o SDK usa o token no lugar dele.
+# O token é secreto: vem só do ambiente, nunca é escrito na saída, e este teste não grava fotos nem o tráfego.
 from playwright.sync_api import sync_playwright as P
 import signal,subprocess,time,json,os,secrets,sys,urllib.request as R,urllib.error
 A=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../fonte'));cfg=json.load(open(A+'/src/firebase.json'));K=cfg['apiKey'];O='https://eusouleoandrade.github.io/train-smart';NOAR='NOAR' in os.environ # a chave só vale no endereço do site: sem NOAR=1, os arquivos daqui são servidos nesse endereço, dentro do navegador de teste
@@ -10,6 +12,11 @@ def http(m,u,d=None,tok=None,ac=True):
     try:
         with R.urlopen(q,timeout=30) as r:return r.status,json.loads(r.read() or b'{}')
     except urllib.error.HTTPError as e:return e.code,json.loads(e.read() or b'{}')
+TD=os.environ.get('TOKEN_APP_CHECK','').strip()
+if TD: # confere o token antes de criar qualquer conta. A autorização que ele dá também serve para as conferências das regras
+    s,r=http('POST',f"https://content-firebaseappcheck.googleapis.com/v1/projects/{cfg['projectId']}/apps/{cfg['appId']}:exchangeDebugToken?key={K}",{'debug_token':TD})
+    if s!=200:sys.exit(f'::error::O Firebase não aceitou o token de depuração (resposta {s}). Gere outro em App Check > Apps > Gerenciar tokens de depuração e troque o segredo APP_CHECK_DEBUG_TOKEN.')
+    AC=r['token'];print('token de depuração aceito',flush=True)
 signal.signal(signal.SIGTERM,lambda *a:sys.exit('interrompido')) # se passar do tempo, ainda apaga as contas de teste
 falhou=[];RC=os.environ.get('RECAPTCHA','') # bloqueado ou lento (nunca responde): o login precisa funcionar assim mesmo
 def ok(n,c,x=''):
@@ -25,8 +32,9 @@ try:
     def cel(s=None):
         c=b.new_context(locale='pt-BR',viewport={'width':390,'height':760},has_touch=True,is_mobile=True,reduced_motion='reduce');g=c.new_page();g.set_default_timeout(25000);g.on('pageerror',lambda e:er.append(str(e)));g.on('requestfailed',lambda r:'googleapis' in r.url and 'Oob' not in r.url and print('  rede:',r.url[:90],r.failure))
         if not NOAR:c.route(O+'/**',lambda r:r.fulfill(path=A+r.request.url.split('?')[0][len(O):],content_type='text/html' if r.request.url.endswith('html') else 'text/javascript') if os.path.exists(A+r.request.url.split('?')[0][len(O):]) else r.fulfill(status=404))
-        c.on('response',lambda x:'exchangeRecaptcha' in x.url and (print('  App Check:',x.status,flush=True),x.ok and vistos.append(x)))
+        c.on('response',lambda x:':exchange' in x.url and (print('  App Check:',x.status,flush=True),x.ok and vistos.append(x)))
         c.route('**/three.min.js',lambda r:r.fulfill(path=A+'/../assets/js/three.min.js',content_type='text/javascript'));c.route('**/fonts.g*/**',lambda r:r.abort());RC=='bloqueado' and c.route('**/recaptcha/**',lambda r:r.abort());RC=='lento' and c.route('**/recaptcha/**',lambda r:None);c.route('**/accounts:sendOobCode*',lambda r:r.abort())
+        if TD:g.add_init_script(f"if(self===top&&location.href.startsWith('{O}/'))self.FIREBASE_APPCHECK_DEBUG_TOKEN={json.dumps(TD)}") # só na página do app, nunca nas janelas internas do Google
         if s:g.add_init_script(f"if(!localStorage.semeado){{localStorage.semeado=1;localStorage.trainsmart1={json.dumps(s)}}}")
         g.goto(O+'/index.html',wait_until='domcontentloaded');g.locator('#porta').wait_for();return g
     S=lambda g:json.loads(g.evaluate("localStorage.trainsmart1||'{}'"));n=lambda g:sorted(l['t'] for l in S(g)['log']);C=lambda g:g.evaluate("JSON.parse(localStorage.trainsmart1c||'null')")
@@ -45,7 +53,7 @@ try:
         g.locator('[data-tab=""]').click();g.locator(f'[data-m1="{t}"]').click();g.wait_for_timeout(300)
         if g.locator('#done').is_visible():g.locator('#dc').click()
         if g.locator('#call').is_visible() and g.locator('#jx').count():g.locator('#jx').click()
-    a=cel(SEM);conta(a,EA,True);AC=vistos[-1].json()['token'] if vistos else '';ok('conta criada, histórico enviado',C(a) and not C(a).get('erro') and espera(a,salvo),C(a))
+    a=cel(SEM);conta(a,EA,True);AC=vistos[-1].json()['token'] if vistos else AC;ok('conta criada, histórico enviado',C(a) and not C(a).get('erro') and espera(a,salvo),C(a))
     c=cel();conta(c,EA,False);ok('segundo celular recebe o histórico',n(c)==[0,1],n(c))
     marca(c,2);ok('mudança sobe',espera(c,salvo));a.reload(wait_until='domcontentloaded');ok('e aparece no primeiro',espera(a,"JSON.parse(localStorage.trainsmart1).log.length===3"),n(a))
     a.context.set_offline(True);marca(a,3);a.wait_for_timeout(2500);marca(c,4);espera(c,salvo);a.context.set_offline(False);ok('sem internet nos dois lados, junta tudo',espera(a,"JSON.parse(localStorage.trainsmart1).log.length===5") and espera(a,salvo),n(a))
@@ -63,4 +71,5 @@ finally:
         s,r=entra(m)
         if s==200:print('apagando',m,http('DELETE',FS+'/usuarios/'+r['localId'],tok=r['idToken'])[0],http('POST',AU+'delete?key='+K,{'idToken':r['idToken']})[0])
         s,r=entra(m);print('resta login de',m+':',s==200,r.get('error',{}).get('message',''))
+        if s==200:falhou.append('apagar '+m)
 raise SystemExit(1 if falhou else 0)
