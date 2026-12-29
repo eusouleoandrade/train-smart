@@ -9,8 +9,10 @@ with app(8220) as (b,pg,ok,er):
     g=pg(semente=False,anima=True,antes=nuvem(),init=guarda(Z),w=260,h=360);g.wait_for_function(fim,timeout=25000);c=g.evaluate('window.abreC');ok('abertura tocou e saiu',c in('ele','ela'))
     t('#psem');ok('toca a outra cena',g.locator('#abertura').get_attribute('data-cena')==('ele' if c=='ela' else 'ela'));t('#abertura');g.wait_for_timeout(300);ok('um toque pula a cena',g.evaluate(fim));g.wait_for_timeout(500)
     # as duas cenas inteiras, com a conta demorando: o boneco espera no movimento
+    # cada quadro vale 50 ms, seja qual for a velocidade da máquina: sem isso, em uma lenta a cena não chega ao ponto da espera
+    QUADROS="(()=>{let n=performance.now();window.requestAnimationFrame=f=>setTimeout(()=>f(n+=50),16)})();"
     for primeira in('ele','ela'):
-        g=pg(semente=False,anima=True,antes=nuvem(),init=guarda({'log':[],'kg':{}})+f"localStorage['trainsmart-abertura']='{primeira}';window.DEMORA={{troca:{6000 if primeira=='ele' else 2500}}};",w=220,h=300);g.wait_for_function(fim,timeout=25000)
+        g=pg(semente=False,anima=True,antes=nuvem(),init=guarda({'log':[],'kg':{}})+f"localStorage['trainsmart-abertura']='{primeira}';window.DEMORA={{troca:{6000 if primeira=='ele' else 2500}}};"+QUADROS,w=220,h=300);g.wait_for_function(fim,timeout=25000)
         t('#pnova');g.locator('#cem').fill('ana@example.com');g.locator('#cse').fill('senha1234');t('#ce');g.locator('#cno').fill('Ana');t('#ce');g.locator('#abertura').wait_for(state='attached');g.locator('#callh:has-text("Pronto")').wait_for(timeout=20000,state='attached');g.wait_for_function(fim,timeout=20000);ok('a cena espera a conta e sai',g.locator('#callh').is_visible());ok('abriu com a outra',g.evaluate('window.abreC')!=primeira)
     # planilha completa, sem boneco na tela de trás; toque na cena antes de a conta responder
     P=[{'p':'10','w':w,'r':r,'km':5,'min':40,'at':ha(100-w*4-r)} for w in range(12) for r in range(4)]
