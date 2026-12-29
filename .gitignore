@@ -1,0 +1,12 @@
+# gerados
+fonte/index.html
+fonte/ferramentas/logo.png
+fonte/ferramentas/quad.svg
+testes/navegador/saida/
+testes/cobertura/saida/
+__pycache__/
+node_modules/
+# lista particular de dados que nunca podem subir (ver testes/vazamento/verifica.py)
+.dados-pessoais
+firebase-debug.log
+*-debug.log

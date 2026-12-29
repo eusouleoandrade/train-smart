@@ -1,0 +1,16 @@
+<style>#prev{position:sticky;top:0;z-index:50;background:#ffd84d;color:#1b1412;padding:6px 12px 8px;font:600 14px/1.25 Barlow,sans-serif}#prev p{text-align:center;margin-bottom:5px}#prev div{display:flex;gap:6px;max-width:736px;margin:auto}#prev button{flex:1;min-height:44px;padding:4px;font-size:15px;border-radius:12px;background:#fff8;color:#1b1412}#prev [aria-pressed=true]{background:#1b1412;color:#fff}#bar{top:84px!important}#call{padding-top:84px}#porta{padding-top:84px!important}</style>
+<div id="prev" role="region" aria-label="Controles da prévia"><p>Prévia: conta, Google e nuvem são simulados</p><div><button data-ap="1" aria-pressed="true">Celular 1</button><button data-ap="2" aria-pressed="false">Celular 2</button><button id="pnet" aria-pressed="false">Tirar internet</button></div></div>
+<script>/* servidor de mentira: vive só na memória e some ao recarregar */
+{const D=864e5,agora=Date.now(),log=[[9,0],[7,1],[5,2],[2,3]].map(([d,t])=>({t,at:agora-d*D,d:48})),kg={_nome:'Exemplo',_peso:'79,2',_alt:'175',_id:'35',_meta:'75',_fq:3,_sx:'m',_w:[{at:agora-9*D,kg:80},{at:agora-2*D,kg:79.2}]};
+const caixa={1:{trainsmart1:JSON.stringify({log,kg,bk:{at:agora-2*D}})},2:{}},sessao={1:null,2:null},contas={},nuvens={};let ap=1,rede=true;
+window.PREVIA={getItem:k=>caixa[ap][k]??null,setItem:(k,v)=>{caixa[ap][k]=v},removeItem:k=>{delete caixa[ap][k]},get ap(){return ap},set ap(v){ap=v},get rede(){return rede},set rede(v){rede=v}};
+const erra=c=>{throw Object.assign(new Error(c),{code:c})},esp=async()=>{await new Promise(r=>setTimeout(r,450));if(!rede)erra('auth/network-request-failed')},pub=u=>u&&{uid:u.uid,email:u.email,nome:u.google?'Alex Exemplo':'',google:u.google,ok:u.google};
+const novo=(email,senha,google)=>contas[email]={uid:'u'+(Object.keys(contas).length+1),email,senha,google};
+window.SIMULA=async()=>({quem:async()=>pub(sessao[ap]),
+ entrar:async(m,s)=>{await esp();const u=contas[m];if(!u||u.senha!==s)erra('auth/invalid-credential');return pub(sessao[ap]=u)},
+ criar:async(m,s)=>{await esp();if(contas[m])erra('auth/email-already-in-use');return pub(sessao[ap]=novo(m,s,false))},
+ google:async()=>{await esp();const m='exemplo.google@email.com';return pub(sessao[ap]=contas[m]||novo(m,'',true))},
+ recuperar:esp,sair:async()=>{sessao[ap]=null},confirma:async s=>{await esp();if(s&&sessao[ap].senha!==s)erra('auth/invalid-credential')},
+ excluir:async uid=>{await esp();delete nuvens[uid];for(const m in contas)if(contas[m].uid===uid)delete contas[m];sessao[ap]=null},
+ ler:async uid=>{await esp();return nuvens[uid]||null},troca:async(uid,f)=>{await esp();const a=nuvens[uid]||null,n=f(a);return n?nuvens[uid]={...n,rev:(a?.rev||0)+1}:a}});
+Object.assign(window.SIMULA,{email:'exemplo@email.com',senha:'exemplo123'})}</script>

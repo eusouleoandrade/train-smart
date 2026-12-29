@@ -1,0 +1,3 @@
+#!/bin/sh
+# recusa o commit com chave secreta ou dado pessoal. Para ligar: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/testes/vazamento/verifica.py" --commit

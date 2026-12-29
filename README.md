@@ -120,43 +120,41 @@ São estimativas. O corpo de cada pessoa responde de um jeito.
 
 ## Para quem vai mexer no código
 
-É um site estático: não há nada para instalar nem compilar.
+O site é estático e fica na raiz. O `index.html` é gerado a partir de `fonte/`, então as mudanças são feitas lá.
 
 ```
 train-smart/
-├── index.html              o app inteiro: telas, estilos e lógica
-├── sw.js                   guarda os arquivos para abrir sem internet
-├── manifest.webmanifest    nome, cores e ícones do app instalado
-├── versao.json             número e data da versão publicada
-├── assets/
-│   ├── fontes/             Barlow e Barlow Condensed
-│   ├── icones/             logo e ícones do app
-│   └── js/                 boneco 3D, conta e estatísticas
-└── docs/                   imagens deste README
-    └── telas/              fotos das telas
+├── index.html, sw.js, manifest.webmanifest, versao.json    o site, gerado
+├── assets/          fontes, ícones, boneco 3D, conta e estatísticas
+├── docs/            imagens deste README
+├── fonte/           código do app e os programas que montam e publicam
+├── testes/
+│   ├── unitarios/   cálculos: calorias, ritmos, unidades, junção dos dados
+│   ├── navegador/   telas e fluxos completos, no Chromium e no motor do Safari
+│   ├── conta/       login, sincronização e regras, no emulador do Firebase
+│   ├── site/        o site publicado é o que a fonte gera
+│   ├── cobertura/   quanto do código os testes executam
+│   └── vazamento/   recusa chave secreta e dado pessoal
+└── .github/         pipeline que roda tudo isso
 ```
 
 Os quatro arquivos da raiz precisam ficar nela: o endereço do app, o uso sem internet e a atualização de quem já instalou dependem disso.
 
-Para rodar no computador:
+Para abrir no computador:
 
 ```bash
 git clone https://github.com/eusouleoandrade/train-smart.git
 cd train-smart
+git config core.hooksPath .githooks
 python3 -m http.server 8000
 ```
 
 Depois, abra `http://localhost:8000`. O login só funciona no endereço oficial do app.
 
-**Ao publicar**
-
-- Troque o nome em `V`, no `sw.js`. É isso que faz os celulares baixarem a versão nova.
-- A versão segue o formato `1.0.0`: o último número sobe a cada publicação, o do meio em novidades maiores e o primeiro em mudanças grandes.
-
-**Padrão dos arquivos**
-
-- Nomes em minúsculas, sem acento e com hífen no lugar de espaço.
-- O que o app usa vai em `assets/`, na pasta do seu tipo. O que é só do README vai em `docs/`.
+- **Mudar e publicar:** [`fonte/LEIA-ME.md`](fonte/LEIA-ME.md)
+- **Testar:** [`testes/LEIA-ME.md`](testes/LEIA-ME.md)
+- **Versão:** segue o formato `1.0.0`. O último número sobe a cada publicação, o do meio em novidades maiores e o primeiro em mudanças grandes.
+- **Nomes de arquivos:** minúsculas, sem acento e com hífen no lugar de espaço.
 
 ## Créditos
 
