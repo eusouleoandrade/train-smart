@@ -36,7 +36,7 @@ try:
     open('ruim.json','w').write('{"a":1}');g.locator('#bkr').set_input_files('ruim.json');g.wait_for_timeout(200);print(T('#bke'))
     g.locator('#bkr').set_input_files('bk.json');g.wait_for_timeout(300);print('RESTAURAR',T('#callb'));g.locator('#jok').click();g.wait_for_timeout(400);a1=St();a0.pop('bk');a1.pop('bk');print('igual ao original:',a0==a1,'lembrete',C('#lembk'))
     j=json.load(open('bk.json'));j['S']['kg']['su']='<img src=x onerror=window.pwn=1>';j['S']['ela']['lv']='<i>';json.dump(j,open('mal.json','w'));g.locator('[data-tab=ajustes]').click();g.locator('#bkr').set_input_files('mal.json');g.wait_for_timeout(200);g.locator('#jok').click();g.wait_for_timeout(200);g.evaluate("location.hash='ver-1'");g.wait_for_timeout(300);print('injecao:',g.evaluate('window.pwn'))
-    # dentro do Claude, com downloads e com recusa
+    # como artefato, com downloads e com recusa
     M="window.__s=[];window.claude={use:n=>Promise.resolve(n==='downloads'?{save:o=>window.rec?Promise.reject(1):(window.__s.push(o.filename),Promise.resolve())}:null)};"
     g=pg(A,L,init=M);g.locator('#lpn').click();g.evaluate('window.rec=1');g.locator('#bks').click();g.wait_for_timeout(200);print('recusou:',T('#bke'));g.evaluate('window.rec=0');g.locator('#bks').click();g.wait_for_timeout(200);print('claude:',g.evaluate('__s'),C('#lembk'))
     for n,l in(('6 dias',"{t:0,at:n-6*D}"),('7 dias',"{t:0,at:n-7*D}"),('vazio','')): g=pg(l,'');print(n,C('#lembk'))

@@ -33,7 +33,7 @@ with app(8225,boneco=False) as (b,pg,ok,er):
     H('treino-2');g.wait_for_timeout(100);t('#nx');g.wait_for_timeout(200);t('#nx') if g.locator('#rst').is_visible() else None;g.wait_for_timeout(200);t('#dsf');g.wait_for_timeout(200);ok('série desfeita',U()['ticks'].get('1',0)==0,U())
     # ---- desenho dos exercícios que alternam os braços, no segundo lado
     g=pg(semente=False,anima=True,init=guarda({**B,'sw':{'ab':'pr'}},pl=True));H('ver-4');ok('prancha é por tempo','30 a 45 s' in T());H('treino-4');t('#menu');t('#callb [data-s="2"]');g.wait_for_timeout(200);t('#play') if g.locator('#play').get_attribute('aria-label')=='Rodar' else None;a=g.locator('svg#stage').inner_html();ok('é a rosca que alterna',T('h1')=='Rosca martelo',T('h1'));g.wait_for_timeout(6500);ok('desenho anda',a!=g.locator('svg#stage').inner_html())
-    # ---- guia no artefato: diz que ficou salvo na conta do Claude
+    # ---- guia no artefato: diz que ficou salvo na conta
     g=pg(semente=False,init=MOCK+';'+guarda({'log':[],'kg':ELE,'ela':{**ELA,'log':[]}},p='ela',ud='mi',pl=True));H('ajustes');t('#wzr');milhas=False
     for _ in range(14):
         if g.locator('#wzf').count():break

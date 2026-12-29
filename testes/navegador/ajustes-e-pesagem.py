@@ -1,4 +1,4 @@
-# Ajustes: cadastro, limites dos campos, pesagem e tema, com os dados na conta do Claude
+# Ajustes: cadastro, limites dos campos, pesagem e tema, com os dados no banco do artefato
 from playwright.sync_api import sync_playwright as P
 from apoio.app import ARGS
 from apoio.dados import MOCK,ANTIGO_COMPLETO

@@ -34,7 +34,7 @@ test('gravação no aparelho: ida e volta, e sem travar quando não dá',()=>{
   const{setItem,removeItem}=local;local.setItem=local.removeItem=()=>{throw new Error('cheio')};assert.equal(A.put('k',1),false);A.delK('k');Object.assign(local,{setItem,removeItem})});
 test('trocar de treino guarda o que estava em andamento',()=>{
   poe({},{U:{v:2,t:0,ok:{0:1}}});A.useT(0);assert.equal(A.U.t,0);A.useT(2);assert.equal(A.U.t,2);igual(A.UA[0].ok,{0:1});igual(A.get('trainsmart1ua')[0].ok,{0:1});A.useT(0);igual(A.U.ok,{0:1});assert.equal(A.prog(0),true);assert.equal(A.prog(2),false);assert.equal(A.prog(4),false)});
-test('conta do Claude: grava em fila e avisa quando falha',async()=>{
+test('artefato: grava em fila e avisa quando falha',async()=>{
   poe({kg:{_peso:'80'}});const g=[];A.ref={set:async v=>{g.push(v)}};A.push();await A.chain;assert.equal(g[0].kg._peso,'80');assert.equal(A.cloud,'');A.ref={set:async()=>{throw new Error}};A.push();await A.chain;assert.match(A.cloud,/Não consegui salvar/);A.cloud=''});
 test('backup restaurado: textos sem marcas de HTML, menos as anotações',()=>{
   igual(A.limpa({a:'<b>"x"</b>',nt:'5 < 6 & "ok"',l:['<i>',1,null],'a b':1,o:{z:true,nt:{q:'<b>'}}}),{a:'bx/b',nt:'5 < 6 & "ok"',l:['i',1,null],o:{z:true,nt:{q:'<b>'}}});
