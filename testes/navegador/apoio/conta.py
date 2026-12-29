@@ -3,11 +3,12 @@ O login e a sincronização de verdade ficam em testes/conta.
 
     g=pg(antes=nuvem())                     com estatísticas e reCAPTCHA na configuração, como no site
     falha(g,troca='unavailable')            as próximas chamadas a troca() falham com esse código
+    window.DEMORA={troca:1500}              troca() demora 1500 ms. Com uma promessa, espera por ela
 A nuvem fica em localStorage.nv: {contas, docs, eu}."""
 import json
 CFG={'apiKey':'demo','authDomain':'demo.example.com','projectId':'demo','appId':'x','measurementId':'G-TESTE','recaptcha':'chave-de-teste'}
 NUVEM="""const le=()=>JSON.parse(localStorage.nv||'{"contas":{},"docs":{},"eu":null}'),muda=f=>{const n=le(),r=f(n);localStorage.nv=JSON.stringify(n);return r};
-const vai=async n=>{await new Promise(r=>setTimeout(r,window.DEMORA?.[n]??10));const c=(window.FALHA||{})[n];if(c)throw Object.assign(new Error(c),{code:c})};
+const vai=async n=>{const d=window.DEMORA?.[n]??10;await(d.then?d:new Promise(r=>setTimeout(r,d)));const c=(window.FALHA||{})[n];if(c)throw Object.assign(new Error(c),{code:c})};
 const pub=u=>u&&{uid:u.uid,email:u.email,nome:u.nome||'',google:!!u.google,ok:!!u.ok},entra=(n,m)=>{n.eu=m;return pub(n.contas[m])};
 const nova=(n,m,x)=>n.contas[m]??={uid:'u'+(Object.keys(n.contas).length+1),email:m,...x};
 export const abre=async()=>{await vai('abre');return{
