@@ -28,6 +28,8 @@ with app(8221,boneco=False) as (b,pg,ok,er):
     descanso(init=AC);J("parado=true;lento=true;quebra='NotAllowedError'");t('[data-rm="1"]');acaba();g.wait_for_timeout(3600);ok('áudio que demora não toca atrasado','Pronto' in g.locator('#what').inner_text())
     # ---- outro descanso começa logo depois do aviso: não solta o áudio
     descanso();t('[data-rm="1"]');acaba();g.wait_for_timeout(400);t('[data-rm="2"]');g.wait_for_timeout(2900);ok('descanso novo segue',g.locator('#more').is_visible())
+    # sem som, outro descanso começa logo depois de fechar o primeiro: segue contando
+    descanso(chaves={'som':False});t('[data-rm="1"]');t('#nx');g.wait_for_timeout(200);t('#nx');g.wait_for_timeout(200);t('[data-rm="1"]');g.wait_for_timeout(2900);ok('sem som, o segundo descanso segue',g.locator('#more').is_visible() and J('tocou.length')==0)
     # ---- tela que apaga: pede para ficar ligada, e pede de novo na volta
     W="window.pedidos=0;window.trava=null;Object.defineProperty(navigator,'wakeLock',{value:{request:async()=>{pedidos++;if(window.negado)throw new Error('x');const e=new EventTarget();e.released=!!window.jaSolto;e.release=async()=>{e.released=true;e.dispatchEvent(new Event('release'))};trava=e;return e}}});"
     descanso(init=W);ok('tela ligada no treino',J('pedidos')>=1);n=J('pedidos');J("trava.release()");t('[data-rm="1"]');g.wait_for_timeout(100);ok('pede de novo',J('pedidos')>n)

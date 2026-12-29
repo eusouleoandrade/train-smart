@@ -27,8 +27,7 @@ test('treino em andamento de versão antiga: a escada mudou de lugar',()=>{
 test('treino em andamento: limites e descanso',()=>{
   const u=A.cleanU(null);igual(u,{v:2,t:0,s:0,rp:{},pl:{},ticks:{},st:0,ok:{}});assert.equal(A.cleanU({s:99,v:2}).s,5);assert.equal(A.cleanU({t:9}).t,0);igual(A.cleanU({v:2,de:{a:1.5,s:2,m:'x',e:7}}).de,{a:1,s:2,m:0,e:7});igual(A.cleanU({v:2,de:{a:0}}).de,{a:0,s:0,m:0,e:0});assert.equal('de'in A.cleanU({v:2,de:{a:-1}}),false);igual(A.cleanU({v:2,cd:{km:4}}).cd,{km:4});assert.equal(A.cleanU({st:5}).st,5)});
 test('cadastro igual nos dois planos: mudou em um, muda no outro',()=>{
-  poe();A.espelha(s=>{s.kg._peso='81'})(A.S);assert.equal(A.S.ela.kg,'81');A.espelha(s=>{s.ela.alt='171'})(A.S);assert.equal(A.S.kg._alt,'171');A.espelha(()=>{})(A.S);
-  poe({um:false,kg:{_peso:'80'},ela:{kg:'60'}});A.S.um=false;A.espelha(s=>{s.kg._peso='82'})(A.S);assert.notEqual(A.S.ela.kg,'82')});
+  poe();A.espelha(s=>{s.kg._peso='81'})(A.S);assert.equal(A.S.ela.kg,'81');A.espelha(s=>{s.ela.alt='171'})(A.S);assert.equal(A.S.kg._alt,'171');A.espelha(()=>{})(A.S);});
 test('sexo do cadastro, ou o do plano',()=>{poe({kg:{_sx:'f'}});assert.equal(A.SX(),'f');poe({um:true,ela:{sx:'m'}});assert.equal(A.SX(),'m');poe();assert.equal(A.SX('ela'),'f');assert.equal(A.SX('ele'),'m')});
 test('gravação no aparelho: ida e volta, e sem travar quando não dá',()=>{
   poe();assert.equal(A.put('k',{a:1}),true);igual(A.get('k'),{a:1});A.delK('k');assert.equal(A.get('k'),null);local.setItem('k','{quebrado');assert.equal(A.get('k'),null);

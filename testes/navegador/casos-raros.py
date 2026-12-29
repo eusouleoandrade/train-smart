@@ -39,6 +39,9 @@ with app(8225,boneco=False) as (b,pg,ok,er):
         if g.locator('#wzf').count():break
         milhas|='Quantas milhas' in T('#callb');t('#wzn')
     ok('pergunta em milhas',milhas);ok('salvo na conta','salvo na sua conta' in T('#callb'),T('#callb'))
+    # ---- telefone girado no Progresso antes de haver peso; backup recusado depois de sair da tela
+    g=pg(semente=False,init=guarda({'log':[],'kg':{}},pl=True));H('progresso');g.set_viewport_size({'width':700,'height':390});g.wait_for_timeout(200);ok('girar sem peso não quebra',len(T())>50)
+    g=pg(semente=False,has_touch=True,is_mobile=True,init=guarda({'log':[{'t':0,'at':ha(10)}],'kg':{**ELE,'_w':[{'at':ha(1),'kg':96}]}},pl=True)+"navigator.canShare=()=>true;navigator.share=()=>new Promise((_,n)=>setTimeout(()=>n(new Error('x')),500));");t('#bks');H('dieta');g.wait_for_timeout(700);ok('recusa depois de trocar de tela',g.locator('#call').is_hidden() and 'at' not in S().get('bk',{}))
     # ---- conta: janela fechada antes de a biblioteca falhar; conta sem nome; e-mail apagado ao recuperar a senha; erro desconhecido sem internet
     com=guarda({'log':[{'t':0,'at':ha(1)}],'kg':{'_peso':'80'}},pl=True)+"if(!localStorage.nv)localStorage.nv=JSON.stringify({contas:{'ana@example.com':{uid:'ana',email:'ana@example.com',ok:true}},docs:{ana:{v:1,rev:1,dados:JSON.stringify({log:[],kg:{_peso:'80'}})}},eu:null});"
     def entra():H('ajustes');t('#cin') if g.locator('#cin').count() else t('#app button:has-text("Entrar")')

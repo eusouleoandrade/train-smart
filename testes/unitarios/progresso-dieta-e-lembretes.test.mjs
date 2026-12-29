@@ -28,5 +28,5 @@ test('lembrete de pesagem: 7 dias depois da última ou do primeiro registro',()=
 test('tudo o que foi feito, em ordem, com quilômetros, minutos e calorias',()=>{
   const d={log:[{t:0,at:AGORA-3*DIA,d:50,k:400,c:{km:4}},{t:1,at:AGORA-1*DIA,m:45},{t:2,at:AGORA}],ds:{ele:[AGORA-2*DIA]},ela:{log:[{p:'10',w:0,r:0,km:6,min:45,at:AGORA-4*DIA},{p:'10',w:0,r:1,km:5,at:AGORA-5*DIA}]}};poe(d);
   const f=A.feitos();igual(f.map(x=>x.q),['r','r','t','d','t','t']);igual([f[2].km,f[2].min,f[2].kc],[4,50,400]);assert.equal(f[4].min,45);assert.equal(f[5].min,A.tot(2));perto(f[0].min,5*A.LV());assert.equal(f[1].min,45);assert.match(f[2].n,/^Treino A, /);
-  A.S.um=false;A.S.ds.ela=[AGORA];igual(A.feitos().map(x=>x.q),['t','d','t','t']);A.W0='ela';igual(A.feitos().map(x=>x.q),['r','r','d']);
+  A.S.ds.ela=[AGORA-1];igual(A.feitos().map(x=>x.q),['r','r','t','d','t','d','t']);
   igual(A.comD([{at:AGORA-9*DIA,t:0}]).map(x=>x.ds||0),[0,1])});
