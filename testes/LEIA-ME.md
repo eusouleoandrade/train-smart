@@ -27,14 +27,9 @@ COBERTURA=/tmp/cob node --test testes/unitarios/*.test.mjs
 python3 testes/navegador/roda.py --cobertura /tmp/cob
 node testes/cobertura/relatorio.mjs /tmp/cob --faltas
 ```
-Conta funções, ramos (cada lado de uma decisão) e instruções. Não conta por linha, porque o app tem linhas com dezenas de instruções, e uma executada contaria a linha inteira. Bibliotecas de terceiros ficam de fora. Os mínimos estão em `cobertura/minimos.json`: abaixo deles, o pipeline falha.
+Conta funções, ramos (cada lado de uma decisão) e instruções. Não conta por linha, porque o app tem linhas com dezenas de instruções, e uma executada contaria a linha inteira. Bibliotecas de terceiros ficam de fora. Os mínimos estão em `cobertura/minimos.json`: são 100%, e o pipeline falha abaixo disso. Código novo entra com o seu teste.
 
 ### O que fica fora no navegador
-Nada é excluído da conta. O que falta, 50 de 9.284 pontos na versão 1.6.2, é código que nenhum uso alcança:
-
-- **Sobras de versões antigas, que podem sair:** `S.um` é sempre verdadeiro depois de `clean()`, então nunca rodam os outros lados em `feitos`, `pintaS`, `pintaM` e `espelha`. `homeEle` procura um botão `ja` e `setF` procura botões `data-f` que não existem mais.
-- **Proteções contra algo que o próprio app já evita:** registro que sumiu da lista em `edita` e `projEle`, janela sem o botão ou o texto esperado em `ocupa`, `erroEntrar`, `ligaB` e `avisa`, gráfico sem dados em `chart` e `pintaR2`, exercício sem vídeo em `videoH`, dieta sem o dia em `dietV`, som depois do fim da faixa em `onda`, boneco antes do primeiro desenho em `make3D`, conta excluída durante a entrada em `entrou`, contato vazio em `privacidade`, e o botão de mais 15 segundos, o som e a prévia quando já não há descanso ou janela (`dorme`, `faixaBl`, `paint`). Em `sairV`, sair sem haver conta aberta.
-
 Ficam fora do percentual, e são testados em outro lugar: `sw.js`, no `sem-internet`, e `nuvem.mjs`, em `testes/conta`. `medida.mjs`, que só repassa eventos ao Google Analytics, não tem teste automático.
 
 ## Segredos e dados pessoais

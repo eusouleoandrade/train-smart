@@ -22,7 +22,8 @@ const f=x=>`${String(x.pct).replace('.',',')}% (${x.ok} de ${x.total})`,R=L.map(
 let o='## Cobertura\n\n| | Funções | Ramos | Instruções |\n|---|---|---|---|\n'+R.map(([n,r])=>`| ${n} | ${TIPOS.map(t=>f(r[t])).join(' | ')} |`).join('\n')+'\n';
 const FL=[['unitários',faltas(js,P,un,calc)],['navegador',faltas(js,P,nav)]];
 for(const[n,q]of FL){const por=new Map;for(const x of q)por.set(x.onde,(por.get(x.onde)||0)+1);
-  if(q.length)o+=`\n**Fora dos testes: ${n}** (${q.length} pontos): `+[...por].sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>`\`${k}\` ${v}`).join(', ')+(por.size>25?` e mais ${por.size-25} funções`:'')+'\n'}
+  if(q.length)o+=`\n**Fora dos testes: ${n}** (${q.length} pontos): `+[...por].sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>`\`${k}\` ${v}`).join(', ')+(por.size>25?` e mais ${por.size-25} funções`:'')+'\n'
+  if(q.length&&q.length<=20)o+=q.map(x=>`- \`${x.onde}\`, ${x.tipo}: \`${x.texto.replace(/`/g,"'")}\`\n`).join('')}
 console.log(o);if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,o);
 writeFileSync(join(pasta,'faltas.txt'),FL.map(([n,q])=>`# ${n}\n`+q.map(x=>`${x.onde} (linha ${x.linha}), ${x.tipo}: ${x.texto}`).join('\n')).join('\n\n')+'\n');
 if(op.includes('--faltas'))console.log(readFileSync(join(pasta,'faltas.txt'),'utf8'));

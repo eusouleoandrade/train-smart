@@ -13,9 +13,10 @@ test('uma pessoa por aparelho: o cadastro antigo, separado por plano, se junta',
   igual((s=>[s.kg._peso,s.ela.kg,s.kg._sx,s.ela.nome])(A.clean({kg:{_peso:'80',_nome:'Alex'}})),['80','80','m','Alex']);
   const dois={kg:{_peso:'80'},ela:{kg:'60'}};assert.equal(A.clean(dois).kg._peso,'80');assert.equal(A.clean({...dois,ela:{kg:'60',log:[{w:0,r:0,at:1}]}}).kg._peso,'60'); // vale o plano mais usado
   assert.equal(A.clean({kg:{_peso:'80',_alt:'170'},ela:{log:[{w:0,r:0,at:1}]}}).ela.alt,'170');igual(A.clean({um:true,kg:{_peso:'80'},ela:{kg:'60'}}).ela.kg,'60')});
-// erro conhecido na 1.6.2: o peso da Corrida é copiado para o Treino antes de o sexo ser deduzido, e o resultado sai 'm'.
-// Só atinge dados anteriores à união dos cadastros, sem corrida marcada. Tirar o todo quando o app for corrigido
-test('cadastro antigo só com a Corrida continua como mulher',{todo:'corrigir umaSo() na próxima versão'},()=>{const s=A.clean({ela:{kg:'60'}});igual([s.kg._peso,s.kg._sx],['60','f'])});
+test('cadastro antigo sem o sexo: vale o plano que tinha peso, e o mais usado quando os dois tinham',()=>{
+  const sx=o=>{const s=A.clean(o);return[s.kg._peso,s.kg._sx,s.ela.sx]},cor={w:0,r:0,at:1};
+  igual(sx({ela:{kg:'60'}}),['60','f','f']);igual(sx({ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({kg:{_peso:'80'}}),['80','m','m']);
+  igual(sx({kg:{_peso:'80'},ela:{kg:'60'}}),['80','m','m']);igual(sx({kg:{_peso:'80'},ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({ela:{kg:'60',sx:'m'}}),['60','m','m']);igual(sx({}),[undefined,undefined,undefined])});
 test('descansos dos dois planos se juntam, um por dia',()=>{igual(A.clean({ds:{ele:[AGORA],ela:[AGORA+36e5,AGORA-DIA]}}).ds,{ele:[AGORA-DIA,AGORA],ela:[],no:{}})});
 test('cardápio de versões antigas',()=>{
   poe();igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d',[1,1,2]);igual(A.oldM(),[4,2,0,3]);A.put('trainsmart1d',[1,1,3,2]);igual(A.oldM(),[4,2,3,3]);A.put('trainsmart1d','x');igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d2',[1,2,3,4]);igual(A.oldM(),[1,2,3,4]);A.put('trainsmart1d2',[99,0,0,0]);igual(A.oldM(),[0,0,0,0]);
@@ -26,15 +27,14 @@ test('treino em andamento de versão antiga: a escada mudou de lugar',()=>{
 test('treino em andamento: limites e descanso',()=>{
   const u=A.cleanU(null);igual(u,{v:2,t:0,s:0,rp:{},pl:{},ticks:{},st:0,ok:{}});assert.equal(A.cleanU({s:99,v:2}).s,5);assert.equal(A.cleanU({t:9}).t,0);igual(A.cleanU({v:2,de:{a:1.5,s:2,m:'x',e:7}}).de,{a:1,s:2,m:0,e:7});igual(A.cleanU({v:2,de:{a:0}}).de,{a:0,s:0,m:0,e:0});assert.equal('de'in A.cleanU({v:2,de:{a:-1}}),false);igual(A.cleanU({v:2,cd:{km:4}}).cd,{km:4});assert.equal(A.cleanU({st:5}).st,5)});
 test('cadastro igual nos dois planos: mudou em um, muda no outro',()=>{
-  poe();A.espelha(s=>{s.kg._peso='81'})(A.S);assert.equal(A.S.ela.kg,'81');A.espelha(s=>{s.ela.alt='171'})(A.S);assert.equal(A.S.kg._alt,'171');A.espelha(()=>{})(A.S);
-  poe({um:false,kg:{_peso:'80'},ela:{kg:'60'}});A.S.um=false;A.espelha(s=>{s.kg._peso='82'})(A.S);assert.notEqual(A.S.ela.kg,'82')});
+  poe();A.espelha(s=>{s.kg._peso='81'})(A.S);assert.equal(A.S.ela.kg,'81');A.espelha(s=>{s.ela.alt='171'})(A.S);assert.equal(A.S.kg._alt,'171');A.espelha(()=>{})(A.S);});
 test('sexo do cadastro, ou o do plano',()=>{poe({kg:{_sx:'f'}});assert.equal(A.SX(),'f');poe({um:true,ela:{sx:'m'}});assert.equal(A.SX(),'m');poe();assert.equal(A.SX('ela'),'f');assert.equal(A.SX('ele'),'m')});
 test('gravação no aparelho: ida e volta, e sem travar quando não dá',()=>{
   poe();assert.equal(A.put('k',{a:1}),true);igual(A.get('k'),{a:1});A.delK('k');assert.equal(A.get('k'),null);local.setItem('k','{quebrado');assert.equal(A.get('k'),null);
   const{setItem,removeItem}=local;local.setItem=local.removeItem=()=>{throw new Error('cheio')};assert.equal(A.put('k',1),false);A.delK('k');Object.assign(local,{setItem,removeItem})});
 test('trocar de treino guarda o que estava em andamento',()=>{
   poe({},{U:{v:2,t:0,ok:{0:1}}});A.useT(0);assert.equal(A.U.t,0);A.useT(2);assert.equal(A.U.t,2);igual(A.UA[0].ok,{0:1});igual(A.get('trainsmart1ua')[0].ok,{0:1});A.useT(0);igual(A.U.ok,{0:1});assert.equal(A.prog(0),true);assert.equal(A.prog(2),false);assert.equal(A.prog(4),false)});
-test('conta do Claude: grava em fila e avisa quando falha',async()=>{
+test('artefato: grava em fila e avisa quando falha',async()=>{
   poe({kg:{_peso:'80'}});const g=[];A.ref={set:async v=>{g.push(v)}};A.push();await A.chain;assert.equal(g[0].kg._peso,'80');assert.equal(A.cloud,'');A.ref={set:async()=>{throw new Error}};A.push();await A.chain;assert.match(A.cloud,/Não consegui salvar/);A.cloud=''});
 test('backup restaurado: textos sem marcas de HTML, menos as anotações',()=>{
   igual(A.limpa({a:'<b>"x"</b>',nt:'5 < 6 & "ok"',l:['<i>',1,null],'a b':1,o:{z:true,nt:{q:'<b>'}}}),{a:'bx/b',nt:'5 < 6 & "ok"',l:['i',1,null],o:{z:true,nt:{q:'<b>'}}});

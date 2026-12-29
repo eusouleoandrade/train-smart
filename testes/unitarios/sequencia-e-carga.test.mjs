@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {A,poe,igual,perto,AGORA,DIA} from './apoio/carrega.mjs';
 const log=(...t)=>({log:t.map((x,i)=>({t:x,at:AGORA-(t.length-i)*DIA}))});
 
@@ -9,6 +10,10 @@ test('estado de um treino: etapas que faltam',()=>{
   poe(log(1),{U:{v:2,t:0,ok:{0:1},pl:{3:1}},UA:{2:{v:2,ticks:{1:2}}}});const e=A.estado(0);assert.equal(e.p,true);assert.equal(e.falta,3);assert.equal(e.feito,false);assert.equal(A.estado(1).feito,true);assert.equal(A.estado(1).falta,5);assert.equal(A.estado(2).falta,5);assert.equal(A.tem(null),false);assert.equal(A.tem({}),false);assert.equal(A.tem({pl:{1:1}}),true);
   A.U={t:0,ticks:{1:1}};assert.equal(A.estado(0).falta,5)});
 test('troca de exercício só por um da mesma lista',()=>{poe({sw:{su:'sc',re:'su'}});assert.equal(A.sw('su'),'sc');assert.equal(A.sw('re'),'re');assert.equal(A.sw('inexistente'),'inexistente');for(const b in A.TROCA)for(const k of A.TROCA[b])assert.ok(A.X[k],`${b} oferece ${k}`)});
+test('todo exercício dos treinos e das trocas tem vídeo',()=>{
+  // parte dos vídeos é ligada depois que a página abre, em um passo que não é cálculo: aqui, lida da fonte
+  const depois=new Set([...readFileSync(new URL('../../fonte/src/app.js',import.meta.url),'utf8').match(/^for\(const\[k,v\]of Object\.entries\(.*$/m)[0].matchAll(/'(\w+)':'[\w-]{11}'/g)].map(m=>m[1]));
+  for(const k of[...A.T.flatMap(t=>t.e),...Object.keys(A.TROCA),...Object.values(A.TROCA).flat()])assert.ok(A.X[k].v||depois.has(k),k)});
 test('sugestão de carga: 12 em todas sobe, duas séries com 7 ou menos desce',()=>{
   poe();igual(A.veR({r:[12,12,13],kg:10}),{v:1,kg:12});igual(A.veR({r:[12,12,12],kg:9}),{v:1,kg:10});igual(A.veR({r:[12,12,12]}),{v:1,kg:0});igual(A.veR({r:[12,12],kg:10}),{v:0,kg:10});igual(A.veR({r:[12,12,11],kg:10}),{v:0,kg:10});
   igual(A.veR({r:[7,6,12],kg:10}),{v:-1,kg:8});igual(A.veR({r:[7,6],kg:2}),{v:-1,kg:1});igual(A.veR({r:[7,6],kg:1}),{v:-1,kg:0});igual(A.veR({r:[7,12,12],kg:10}),{v:0,kg:10})});

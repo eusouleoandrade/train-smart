@@ -24,7 +24,7 @@ git config core.hooksPath .githooks
 3. `python3 fonte/publica.py`: sobe o último número da versão e grava na raiz `index.html`, `sw.js`, `manifest.webmanifest` e `versao.json`. Use `--menor` ou `--maior` para subir os outros números. Rode só quando for publicar, sempre logo depois do `monta.py`.
 4. `python3 testes/navegador/roda.py sem-internet`: testa o site gerado, sem internet. `python3 fonte/ferramentas/fotos.py`: refaz as fotos do README, se a aparência mudou.
 5. Pull request para a `main`, com Leandro Andrade como único autor dos commits. O site sai da `main`.
-6. Artifact no Claude: atualizar com `fonte/index.html`, e não com o da raiz.
+6. Artefato: atualizar com `fonte/index.html`, e não com o da raiz.
 
 O `versao.json` guarda a última versão. O `sw.js` muda sozinho e é o que faz os aparelhos receberem a versão nova.
 
@@ -60,7 +60,7 @@ Com a tela bloqueada, o iPhone congela a página, mas deixa seguir um áudio que
 
 ## Conta e sincronização
 - Código: `src/conta.js` (telas e junção dos dados) e `src/nuvem.mjs` (Firebase; `bash nuvem.sh` gera `nuvem.js`).
-- O login só aparece quando existe `src/firebase.json`, com o firebaseConfig do projeto. Sem ele, o app fica como na 1.3.0. No artifact publicado o login não aparece: lá os dados já ficam na conta do Claude.
+- O login só aparece quando existe `src/firebase.json`, com o firebaseConfig do projeto. Sem ele, o app fica como na 1.3.0. No artefato publicado o login não aparece: lá os dados já ficam na conta em que a pessoa abriu o app.
 - `CONTATO`, em `conta.js`, é o e-mail público do aviso de privacidade, criado só para o app.
 - Prévia com servidor simulado: `python3 fonte/monta.py --previa ARQUIVO`. Nunca publicar no site.
 - Regras do banco: `firebase/firestore.rules`. Testes no emulador oficial: `testes/conta/roda.sh`.

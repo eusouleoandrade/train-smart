@@ -2,7 +2,7 @@
 liga() passa a medir cada página aberta e grava o resultado antes de ela fechar."""
 import gzip,itertools,json,os
 from playwright.sync_api import Browser,BrowserContext,Page
-PASTA=os.environ.get('COBERTURA');N=itertools.count(1);abertas={}
+PASTA=os.environ.get('COBERTURA');N=itertools.count(1);abertas={};tamanho={}
 def mede(g):
     try:s=g.context.new_cdp_session(g);s.send('Profiler.enable');s.send('Profiler.startPreciseCoverage',{'callCount':True,'detailed':True});abertas[g]=s
     except Exception as e:
@@ -14,7 +14,8 @@ def grava(g,fim=True):
     except Exception:return # a página já tinha fechado
     # o app é o maior script da página; a mesma página recarregada aparece mais de uma vez
     for x in r:
-        n=x['functions'][0]['ranges'][0]['endOffset'] if x['functions'] else 0
+        # na segunda medida da mesma página vêm só as funções que rodaram de novo: o tamanho do script é o da primeira
+        k=(s,x['scriptId']);todo=[f['ranges'][0]['endOffset'] for f in x['functions'] if f['ranges'][0]['startOffset']==0];n=tamanho[k]=todo[0] if todo else tamanho.get(k,0)
         if n>250000 and 'index.html' in x['url']:
             with gzip.open(f"{PASTA}/{os.environ.get('TESTE','conta')}-{os.getpid()}-{next(N)}.json.gz",'wt',compresslevel=3) as f:json.dump({'len':n,'funcoes':[{'ranges':q['ranges']} for q in x['functions']]},f,separators=(',',':'))
 def liga():
