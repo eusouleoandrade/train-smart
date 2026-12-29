@@ -26,4 +26,6 @@ with app(8224,boneco=False) as (b,pg,ok,er):
     t('[data-aba=reg]');g.locator('#kg-km').fill('6');g.locator('#kg-tp').fill('45:00');g.locator('#kg-ic').fill('2');lugar(0,'#trc');t('[data-aba=reg]');ok('mantém o digitado',g.locator('#kg-km').input_value()=='6' and C('#kg-ic')==0);lugar(1,'#trc');t('[data-aba=reg]');g.locator('#kg-ic').fill('2');t('#salva');W(400);l=S()['ela']['log'][-1];ok('salvou na esteira',l['es']==1 and l['inc']==2 and l['km']==6,l);J("location.reload()");W(500);ok('no histórico depois de reabrir','na esteira' in T())
     # ---- a tela volta para onde estava
     g=pg(semente=False,init=guarda({'log':[],'kg':ELE,'ela':{**ELA,'log':[]}},pl=True));J("scrollTo(0,300)");W();t('[data-t="1"]');W();g.go_back();W(300);ok('volta para a mesma altura',abs(J('scrollY')-300)<60,J('scrollY'))
+    # rolagem que chega no meio da troca de tela não é guardada como posição da tela nova
+    J("scrollTo(0,250)");W();J("(()=>{location.hash='dieta';dispatchEvent(new Event('scroll'))})()");W(300);ok('a tela nova abre no topo',J('scrollY')==0,J('scrollY'))
     print('ERROS',er)
