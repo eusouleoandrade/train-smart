@@ -13,9 +13,10 @@ test('uma pessoa por aparelho: o cadastro antigo, separado por plano, se junta',
   igual((s=>[s.kg._peso,s.ela.kg,s.kg._sx,s.ela.nome])(A.clean({kg:{_peso:'80',_nome:'Alex'}})),['80','80','m','Alex']);
   const dois={kg:{_peso:'80'},ela:{kg:'60'}};assert.equal(A.clean(dois).kg._peso,'80');assert.equal(A.clean({...dois,ela:{kg:'60',log:[{w:0,r:0,at:1}]}}).kg._peso,'60'); // vale o plano mais usado
   assert.equal(A.clean({kg:{_peso:'80',_alt:'170'},ela:{log:[{w:0,r:0,at:1}]}}).ela.alt,'170');igual(A.clean({um:true,kg:{_peso:'80'},ela:{kg:'60'}}).ela.kg,'60')});
-// erro conhecido na 1.6.2: o peso da Corrida é copiado para o Treino antes de o sexo ser deduzido, e o resultado sai 'm'.
-// Só atinge dados anteriores à união dos cadastros, sem corrida marcada. Tirar o todo quando o app for corrigido
-test('cadastro antigo só com a Corrida continua como mulher',{todo:'corrigir umaSo() na próxima versão'},()=>{const s=A.clean({ela:{kg:'60'}});igual([s.kg._peso,s.kg._sx],['60','f'])});
+test('cadastro antigo sem o sexo: vale o plano que tinha peso, e o mais usado quando os dois tinham',()=>{
+  const sx=o=>{const s=A.clean(o);return[s.kg._peso,s.kg._sx,s.ela.sx]},cor={w:0,r:0,at:1};
+  igual(sx({ela:{kg:'60'}}),['60','f','f']);igual(sx({ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({kg:{_peso:'80'}}),['80','m','m']);
+  igual(sx({kg:{_peso:'80'},ela:{kg:'60'}}),['80','m','m']);igual(sx({kg:{_peso:'80'},ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({ela:{kg:'60',sx:'m'}}),['60','m','m']);igual(sx({}),[undefined,undefined,undefined])});
 test('descansos dos dois planos se juntam, um por dia',()=>{igual(A.clean({ds:{ele:[AGORA],ela:[AGORA+36e5,AGORA-DIA]}}).ds,{ele:[AGORA-DIA,AGORA],ela:[],no:{}})});
 test('cardápio de versões antigas',()=>{
   poe();igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d',[1,1,2]);igual(A.oldM(),[4,2,0,3]);A.put('trainsmart1d',[1,1,3,2]);igual(A.oldM(),[4,2,3,3]);A.put('trainsmart1d','x');igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d2',[1,2,3,4]);igual(A.oldM(),[1,2,3,4]);A.put('trainsmart1d2',[99,0,0,0]);igual(A.oldM(),[0,0,0,0]);

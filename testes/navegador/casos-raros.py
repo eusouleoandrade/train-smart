@@ -8,6 +8,8 @@ with app(8225,boneco=False) as (b,pg,ok,er):
     B={'log':[],'kg':ELE}
     # ---- músculo e cadência gravados por versões antigas
     for k,v in(('d',[1,2,3]),('d',[1,2,0,3]),('d','x'),('d2',[1,1,1,1])):g=pg(semente=False,init=guarda({'log':[],'kg':{**ELE,'_nome':'Alex'}},pl=True,**{k:v}));ok(f'abre com {k}={v}','Alex' in T())
+    # cadastro de quando Treino e Corrida eram separados: só com a Corrida e sem corridas, continua feminino
+    g=pg(semente=False,init=guarda({'log':[],'kg':{},'ela':{'kg':'60','alt':'165','id':'29','log':[]}},pl=True));H('ajustes');ok('cadastro antigo da Corrida continua feminino',g.locator('[data-sx="f"]').get_attribute('aria-pressed')=='true' and g.locator('#kg-p').input_value()=='60')
     # ---- sem visualViewport, e idioma já escolhido no cadastro
     g=pg(semente=False,init="Object.defineProperty(window,'visualViewport',{value:undefined});"+guarda({'log':[],'kg':{**ELE,'_lg':'en','_up':'lb','_ud':'mi'}},lg='en',up='lb',ud='mi',pl=True));ok('segue em inglês',T('#tabs').startswith('Home'))
     # etapas puladas em inglês: uma, e mais de uma

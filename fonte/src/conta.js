@@ -33,13 +33,14 @@ const abreN=()=>nuv?Promise.resolve(nuv):abrindo||(abrindo=(window.SIMULA?window
 const statusC=()=>!C?'':C.erro==='entrar'?'Entre de novo para continuar salvando na conta':C.erro==='versao'?'Atualize o app para continuar salvando na conta':C.erro==='tamanho'?'O histórico passou do tamanho que a conta aceita':rodando&&navigator.onLine!==false?'Salvando na conta':recusa?'O Google não confirmou este acesso. Tudo segue salvo neste aparelho, e o app tenta de novo em um minuto':pendente()?'Salvo neste aparelho. Vai para a conta quando houver internet':'Tudo salvo na conta';
 // ---------- estatísticas de uso (Google Analytics) ----------
 // Desligadas até a pessoa ligar. Só vão o nome da tela e a forma de entrar: nada de peso, treinos, nome ou e-mail
-const temMed=!!window.SIMULA||!!(FB?.measurementId&&!window.claude);let med=null,telaM='';
+const temMed=!!window.SIMULA||!!(FB?.measurementId&&!window.claude);let med=null,telaM='',medP=Promise.resolve();
 const mede=(n,p)=>{try{if(med&&get(LS+'an')===true)med.evento(n,p)}catch{}};
 const TELA={t:'treino',c:'corrida'}; // códigos enviados ao Analytics, iguais em qualquer idioma
 const medeTela=()=>{if(!med)return;const t=route()>=0?TELA.t:rotaC()?TELA.c:tab()||'inicio';if(t!==telaM){telaM=t;mede('screen_view',{firebase_screen:t,firebase_screen_class:'app'})}};
-const abreMed=async()=>{if(!temMed||window.SIMULA||get(LS+'an')!==true)return;try{if(!med)med=await(await import('./medida.js')).abre(FB);med?.liga(true);telaM='';medeTela()}catch{}};
+const abreMed=()=>medP=(async()=>{if(!temMed||window.SIMULA||get(LS+'an')!==true)return;try{if(!med)med=await(await import('./medida.js')).abre(FB);med?.liga(true);telaM='';medeTela()}catch{}})();
 addEventListener('hashchange',()=>setTimeout(medeTela,100));document.addEventListener('click',()=>setTimeout(medeTela,100));
-const poeMed=v=>{if(v===get(LS+'an'))return;put(LS+'an',v);if(v)abreMed();else med?.liga(false)};
+// devolve a promessa da biblioteca, para quem precisa medir algo logo depois de ligar
+const poeMed=v=>{if(v!==get(LS+'an')){put(LS+'an',v);if(v)abreMed();else med?.liga(false)}return medP};
 const medF=()=>`<div class="fld" style="margin-top:0"><span>Estatísticas de uso<small>Quais telas são abertas. Não inclui peso, treinos, nem quem você é</small></span><div class="seg" role="group" aria-label="Estatísticas de uso"><button data-an="0" aria-pressed="${get(LS+'an')!==true}">Não</button><button data-an="1" aria-pressed="${get(LS+'an')===true}">Sim</button></div></div>`;
 const medS=()=>temMed?`<section class="s"><h2>Ajude a melhorar o app</h2><div class="box">${medF()}</div></section>`:'';
 const ligaMed=(e,f=v=>{poeMed(v);avisa()})=>qa('[data-an]',e).forEach(b=>b.onclick=()=>{const v=b.dataset.an==='1';qa('[data-an]',e).forEach(x=>x.setAttribute('aria-pressed',x===b));f(v)});
@@ -112,7 +113,7 @@ const nomeQ=q=>{const d=get(LS+'cd'),g=(q.nome||'').trim();return g?g.length>20?
 // a estatística vem marcada, a pedido do Leo, mas nada é coletado antes do toque em Aceito e autorizo
 const autorizaV=(q,an=get(LS+'an')!==false,nome=nomeQ(q))=>{janela('Confira e autorize',`${q.google?'Dados da sua conta Google':'Sua conta'}: <b class="qe">${esc(q.email||'')}</b>`,'<label class="lc">Nome<input id="cno" placeholder="Seu nome" autocomplete="name" autocapitalize="words" maxlength="20"></label><p class="mut acp">Para salvar o histórico, a conta guarda dados de saúde: peso, altura, idade, sexo, treinos, corridas e dieta. Você pode excluir tudo quando quiser. Para maiores de 18 anos. <button class="tx" id="cpv">Aviso de privacidade</button></p>'+(temMed?medF():''),'<button id="jx">Cancelar</button><button class="go" id="ce" data-t="Aceito e autorizo">Aceito e autorizo</button>');
   $('cno').value=nome;$('cno').oninput=()=>{nome=$('cno').value;$('callm').textContent='';$('cno').removeAttribute('aria-invalid')};ligaPv(()=>autorizaV(q,an,nome));qa('[data-an]',$('callb')).forEach(b=>b.setAttribute('aria-pressed',(b.dataset.an==='1')===an));ligaMed($('callb'),v=>{an=v});
-  $('ce').onclick=()=>!nome.trim()?($('callm').textContent='Digite o seu nome.',$('cno').setAttribute('aria-invalid','')):tenta('Guardando',()=>{if(temMed)poeMed(an);mede('sign_up',{method:q.google?'google':'email'});return entrou({...q,aceite:Date.now(),nome:nome.trim()})});$('jx').onclick=()=>tenta('Cancelando',async()=>{await nuv.excluir(q.uid);fechaC();view()})};
+  $('ce').onclick=()=>!nome.trim()?($('callm').textContent='Digite o seu nome.',$('cno').setAttribute('aria-invalid','')):tenta('Guardando',()=>{if(temMed)poeMed(an).then(()=>mede('sign_up',{method:q.google?'google':'email'}));return entrou({...q,aceite:Date.now(),nome:nome.trim()})});$('jx').onclick=()=>tenta('Cancelando',async()=>{await nuv.excluir(q.uid);fechaC();view()})};
 // ---------- tela de entrada ----------
 // aparece antes do app para quem não entrou. Quem já entrou passa direto, mesmo sem internet: vale a conta guardada no aparelho
 // true tira o "Continuar sem conta"

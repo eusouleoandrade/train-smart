@@ -30,6 +30,7 @@ with app(8211,boneco=False) as (b,pg,ok,er):
     t('#cpv');t('#jx');espera('autorize');g.locator('#cno').fill(' ');t('#ce');ok('nome obrigatório',msg()=='Digite o seu nome.');falha(g,excluir='codigo-novo');t('#jx');erro('Não deu certo');falha(g);t('#jx')
     g.wait_for_function("document.querySelector('#call').hidden");ok('cancelar não deixa conta',g.evaluate("JSON.parse(localStorage.nv).eu===null&&!localStorage.trainsmart1c"))
     t('#pnova');criar('ana@example.com','Ana');pronto();ok('conta criada, estatística ligada',g.evaluate("localStorage.trainsmart1an==='true'&&JSON.stringify(window.MED[0])==='[\"liga\",true]'"))
+    CAD="JSON.stringify((window.MED||[]).filter(x=>x[0]==='sign_up'))";ok('estatística registra o cadastro, uma vez',g.evaluate(CAD)=='[["sign_up",{"method":"email"}]]',g.evaluate(CAD))
     t('[data-tab=dieta]');g.wait_for_timeout(200);ok('envia só o nome da tela',g.evaluate("JSON.stringify(MED.at(-1))")=='["screen_view",{"firebase_screen":"dieta","firebase_screen_class":"app"}]')
     ajustes();t('[data-an="1"]');t('[data-an="0"]');ok('estatística desligada',g.evaluate("JSON.stringify(MED.at(-1))")=='["liga",false]' and g.evaluate("localStorage.trainsmart1an")=='false');t('[data-an="1"]')
     t('#cpr');t('#jx');t('[data-tab=sobre]') if g.locator('[data-tab=sobre]').count() else g.evaluate("location.hash='sobre'");g.wait_for_timeout(300);ok('Sobre cita a conta','na sua conta, no Firebase' in g.locator('#app').inner_text() or 'na sua conta, no Firebase' in g.evaluate("document.body.textContent"))
@@ -49,4 +50,7 @@ with app(8211,boneco=False) as (b,pg,ok,er):
     # ---- excluir, com senha
     ajustes();t('#cex');t('#jok');ok('pede a senha',msg()=='Digite a senha.');g.locator('#cse').fill('senha1234');falha(g,confirma='auth/wrong-password');t('#jok');erro('incorretos');falha(g);g.evaluate("window.DEMORA={troca:400}");g.evaluate("dispatchEvent(new Event('online'))");t('#jok');espera('Conta excluída');t('#jx')
     ok('excluída, e a cópia fica',g.evaluate("!localStorage.trainsmart1c&&Object.keys(JSON.parse(localStorage.nv).docs).length===0") and g.evaluate(LS+".kg._nome")=='Ana')
+    # ---- cadastro nas estatísticas: com o Google, e só com autorização
+    g=pg(semente=False,antes=nuvem());g.locator('#porta .gg').click();espera('autorize');t('#ce');pronto();ok('registra o cadastro com o Google',g.evaluate(CAD)=='[["sign_up",{"method":"google"}]]',g.evaluate(CAD))
+    g=pg(semente=False,antes=nuvem());g.locator('#porta .gg').click();espera('autorize');t('[data-an="0"]');t('#ce');pronto();g.wait_for_timeout(300);ok('sem autorização, nada é enviado',not g.evaluate('window.MED'),g.evaluate(CAD))
     print('ERROS',er)
