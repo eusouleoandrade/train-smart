@@ -61,6 +61,12 @@ Com a tela bloqueada, o iPhone congela a página, mas deixa seguir um áudio que
 ## Endereço novo
 O navegador guarda o histórico por endereço. O app mudou de `eusouleoandrade.github.io/train-smart` para `trainsmart.com.br` em 30/12/2026, em Settings > Pages > Custom domain; com o Pages em GitHub Actions, um arquivo `CNAME` seria ignorado. O endereço antigo redireciona, mas quem já usava o app continua na cópia guardada pelo `sw.js`, com os dados, mas sem receber versões novas. Por isso `cartaE()`, em `src/conta.js`, avisa no endereço antigo assim que o novo responde, e oferece a conta ou o backup para levar o histórico. O endereço antigo continua autorizado no Firebase, na chave da API e no reCAPTCHA, para a pessoa poder entrar lá e levar o histórico. Testes: `conta-endereco-novo` e `sem-internet`.
 
+## Banner para a tela de início
+`cartaI()`, em `src/app.js`, mostra no Início um banner que sugere adicionar o app à tela de início. É o último na fila dos lembretes. No Android, o botão Instalar abre a janela do próprio navegador, que o app recebe em `beforeinstallprompt`; sem esse pedido, não há banner. No iPhone a Apple não oferece um pedido assim, e o botão Adicionar mostra os três passos (`passosI`). Lá o ícone guarda os dados separados do Safari, e por isso os passos avisam quem já tem histórico ou conta. Fechar no X vale por 7 dias; "Já adicionei", para sempre. A data fica em `trainsmart1in`, só no aparelho. Não aparece em quem abriu pelo ícone, no computador, no artefato, no endereço antigo nem dentro de outros apps do iPhone. Teste: `tela-de-inicio`.
+
+## Caminhada
+Em Trocar, qualquer corrida da planilha pode virar caminhada. A escolha fica em `S.ela.tr`, com a chave `meta-bloco-corrida` e o valor `c`, e o registro guarda `cam:1`. A caminhada planejada tem o tempo da corrida, entre 30 e 60 minutos, a 5,6 km/h. Ela cumpre a vez da corrida na planilha e entra no histórico, na semana e no mês, com o gasto da caminhada (`cKg`). Fica fora do que mede corrida: quilômetros do bloco, ritmo das leves, sugestão de ritmo leve, totais e meta. Use `corridas()` ou `andadas()` no lugar de `feitas()` quando a diferença importar. Teste: `caminhada`.
+
 ## Conta e sincronização
 - Código: `src/conta.js` (telas e junção dos dados) e `src/nuvem.mjs` (Firebase; `bash nuvem.sh` gera `nuvem.js`).
 - O login só aparece quando existe `src/firebase.json`, com o firebaseConfig do projeto. Sem ele, o app fica como na 1.3.0. No artefato publicado o login não aparece: lá os dados já ficam na conta em que a pessoa abriu o app.

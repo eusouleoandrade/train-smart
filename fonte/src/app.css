@@ -186,5 +186,10 @@ section.lem.s{padding-top:0;margin:0 0 14px}.lem .box{padding:16px 18px}.lem .pa
 .bc{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:9px 9px 9px 18px}.bc p{flex:1;font-weight:600;font-size:18px;text-align:left}.bc .go{flex:none;width:auto!important;min-width:138px;min-height:52px;padding-inline:14px}.bc+.bc{margin-top:6px}.ou{display:flex;align-items:center;gap:12px;font-size:15px}.ou::before,.ou::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 @media(max-height:640px){.pt{padding-block:4px}.pt .mrk{width:60px;margin-bottom:4px}.pt h1{font-size:42px}.pt h1+p,.pb .ou{display:none}.pt .ph{margin-top:10px}.bc p{font-size:16px}}
 
+/* banner e passos para adicionar à tela de início */
+.ban{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:24px;padding:12px 4px 12px 12px}.ban .mrk{flex:none;width:50px;height:50px;stroke:none}.ban div{flex:1}.ban h3{font-size:20px;line-height:1.1;text-wrap:balance}.ban p{font-size:15px;line-height:1.25;color:var(--mut);margin-top:3px}.ban .go{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--acc);color:#fff;font-size:16px}.ban .fx{flex:none;width:40px;min-height:44px;padding:0;background:none;color:var(--mut);margin-left:-10px}.ban svg:not(.mrk),.ips svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.ips{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}.ips li{display:flex;align-items:center;gap:14px;font-size:18px;line-height:1.25}.ips i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--pale);color:var(--txt)}.ips svg{width:26px}.ips small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+@media(max-width:374px){.ban{gap:9px;padding-left:10px}.ban p{display:none}.ban .mrk{width:42px;height:42px}.ban h3{font-size:18px}.ban .go{padding-inline:12px;font-size:15px}}
+
 /* o aviso do reCAPTCHA vai em texto, junto do cadastro, como o Google permite */
 .grecaptcha-badge{visibility:hidden}.acp a{color:inherit}
