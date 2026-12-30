@@ -58,6 +58,9 @@ O aviso do fim do descanso e da prancha é gerado pelo próprio app, sem arquivo
 
 Com a tela bloqueada, o iPhone congela a página, mas deixa seguir um áudio que já está tocando. Por isso, com `bl` ligada, `faixaBl()` toca, desde o toque que começa o descanso, um único áudio com o descanso inteiro em silêncio e o aviso no fim. O custo é parar a música da pessoa em cada descanso.
 
+## Endereço novo
+O navegador guarda o histórico por endereço. Quando o GitHub Pages passa a redirecionar para o domínio próprio, quem já usa o app continua na cópia guardada pelo `sw.js`, com os dados, mas sem receber versões novas. Por isso `cartaE()`, em `src/conta.js`, avisa no endereço antigo assim que o novo responde, e oferece a conta ou o backup para levar o histórico. A versão com o aviso precisa chegar aos aparelhos antes da troca. Testes: `conta-endereco-novo` e `sem-internet`.
+
 ## Conta e sincronização
 - Código: `src/conta.js` (telas e junção dos dados) e `src/nuvem.mjs` (Firebase; `bash nuvem.sh` gera `nuvem.js`).
 - O login só aparece quando existe `src/firebase.json`, com o firebaseConfig do projeto. Sem ele, o app fica como na 1.3.0. No artefato publicado o login não aparece: lá os dados já ficam na conta em que a pessoa abriu o app.

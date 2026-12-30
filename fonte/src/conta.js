@@ -160,6 +160,15 @@ const ligaC=()=>{if($('cen'))$('cen').onclick=()=>entraV();if($('csa'))$('csa').
 const convite=()=>temConta&&!C&&temD()&&Date.now()-(get(LS+'cn')||0)>30*DIA?'<section class="s lem" id="lemc"><div class="box cta"><h3>Guarde seu histórico na conta</h3><p>Ele aparece em qualquer aparelho e você não depende do backup.</p><div class="par"><button class="go" id="cen">Criar conta</button><button class="lk" id="cna">Agora não</button></div></div></section>':'';
 const ligaConv=re=>{if($('lemc')){$('cen').onclick=()=>entraV();$('cna').onclick=()=>{put(LS+'cn',Date.now());re()}}if($('cja'))$('cja').onclick=()=>emailV(false)};
 const jaTenho=()=>temConta&&!C&&!temD()?'<button class="lk" id="cja" style="width:100%;margin-top:8px">Já tenho conta</button>':'';
+// ---------- mudança de endereço ----------
+// O navegador guarda o histórico por endereço, e ele não passa sozinho para o novo. Quem já usa o app continua vendo a cópia guardada no
+// endereço antigo, mesmo depois do redirecionamento. O aviso aparece nela, sozinho, quando o endereço novo começa a responder
+const VELHO='eusouleoandrade.github.io',NOVO='https://trainsmart.com.br/';let novoNoAr=false;
+const cartaE=()=>{if(!novoNoAr)return'';const leva=!C&&temD(),abre=`<a class="vid ${leva?'lk':'go'}" id="mdl" href="${NOVO}" target="_blank" rel="noopener">Abrir o endereço novo</a>`;
+  return`<section class="s lem" id="lemd"><div class="box cta"><h3>O app mudou de endereço</h3><p>${C?'Seu histórico está na conta. Veja em Ajustes se aparece "Tudo salvo na conta", abra o endereço novo e entre com a mesma conta.':leva?'O histórico deste aparelho não passa sozinho. Crie uma conta aqui e entre com ela no endereço novo, ou faça um backup e restaure lá.':'Use o endereço novo a partir de agora.'} Depois, adicione o app novo à tela de início.</p>${leva?`<div class="par"><button class="go" id="mdc">Criar conta</button><button class="lk" id="mdb">Fazer backup</button></div>`:''}${abre}<p class="err" id="mde" role="alert" style="margin:0"></p></div></section>`};
+const ligaE=()=>{if($('mdc')){$('mdc').onclick=()=>entraV();$('mdb').onclick=async()=>{const e=await salvaB();if($('mde'))$('mde').textContent=e;if(!e&&$('mdb'))$('mdb').textContent='Backup feito'}}};
+const naInicio=()=>!location.hash&&$('call').hidden;
+const veNovo=()=>{if(location.hostname===VELHO)fetch(NOVO+'versao.json',{cache:'no-store'}).then(r=>{novoNoAr=r.ok;if(novoNoAr&&naInicio())view()}).catch(()=>{})};
 // com a conta em dia, o app não pede backup
 const contaOk=()=>!!C&&!C.erro&&Date.now()-(C.em||0)<7*DIA;
 const abreConta=()=>{C=temConta?get(LS+'c'):null;if(C)sincroniza().then(async()=>{if(C&&!C.ok&&nuv){const q=await nuv.quem().catch(()=>null);if(C&&q?.ok){C.ok=true;guardaC()}}})};

@@ -1,4 +1,5 @@
-# o site publicado, como está na raiz do repositório: abre sem internet, com o boneco e as fontes, e recebe a versão nova quando a conexão volta
+# o site publicado, como está na raiz do repositório: abre sem internet, com o boneco e as fontes, recebe a versão nova quando a conexão volta
+# e continua abrindo, com o histórico, quando o endereço passa a redirecionar para outro
 from playwright.sync_api import sync_playwright as P
 from apoio.app import ARGS
 import subprocess,time,shutil,os
@@ -20,5 +21,9 @@ try:
     f='/tmp/site/train-smart/index.html';s=open(f).read().replace('Seus treinos','Seus treinos NOVO');open(f,'w').write(s)
     sv=subprocess.Popen(['python3','-m','http.server','8150','-d','/tmp/site'],stdout=-3,stderr=-3);time.sleep(1);g.goto(U);g.wait_for_timeout(900);print('atualiza ao voltar:',g.locator('h2').first.inner_text())
     if 'NOVO' not in g.locator('h2').first.inner_text():er.append('a versão nova não chegou')
+    # o endereço passa a redirecionar, como faz o GitHub Pages com um domínio próprio: quem já usa continua no app guardado, com os dados
+    sv.kill();sv.wait();sv=subprocess.Popen(['python3','-c',"import http.server as h\nclass R(h.BaseHTTPRequestHandler):\n  def do_GET(s):s.send_response(301);s.send_header('Location','http://127.0.0.1:8151/');s.end_headers()\nh.ThreadingHTTPServer(('',8150),R).serve_forever()"],stdout=-3,stderr=-3);time.sleep(1)
+    n=g.evaluate('localStorage.trainsmart1');g.goto(U);g.wait_for_timeout(1500);g.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update()).catch(()=>{})");g.reload();g.wait_for_timeout(1500);print('depois do redirecionamento:',g.url,g.locator('.hero h1').inner_text())
+    if g.url!=U or g.evaluate('localStorage.trainsmart1')!=n:er.append('o redirecionamento tirou a pessoa do app guardado')
     print('ERROS',er)
 finally: sv.kill()
