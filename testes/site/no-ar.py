@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Espera o endereço do site entregar esta versão. Depois de publicar, o GitHub Pages ainda pode responder com a anterior por até 10 minutos."""
 import pathlib,sys,time,urllib.error,urllib.request
-RAIZ=pathlib.Path(__file__).resolve().parents[2];SITE='https://eusouleoandrade.github.io/train-smart/'
+RAIZ=pathlib.Path(__file__).resolve().parents[2];SITE='https://trainsmart.com.br/'
 LIMITE=12*60;INTERVALO=15;ARQUIVOS=('index.html','sw.js','assets/js/nuvem.js')
 def igual(n):
     try:

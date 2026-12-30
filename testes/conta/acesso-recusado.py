@@ -1,7 +1,7 @@
 # acesso recusado pelo App Check: mensagem, nova tentativa sem travar por 1 dia, estado em Ajustes
 from playwright.sync_api import sync_playwright as P
 import os,time,json,secrets,urllib.request as R
-A=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../fonte'));O='https://eusouleoandrade.github.io/train-smart';K=json.load(open(A+'/src/firebase.json'))['apiKey'];EM=f'teste-r-{secrets.token_hex(4)}@example.com';SE='T3ste-'+secrets.token_hex(8)
+A=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../fonte'));O='https://trainsmart.com.br';K=json.load(open(A+'/src/firebase.json'))['apiKey'];EM=f'teste-r-{secrets.token_hex(4)}@example.com';SE='T3ste-'+secrets.token_hex(8)
 def au(m,d):
     try:return json.loads(R.urlopen(R.Request('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+K,json.dumps(d).encode(),{'Content-Type':'application/json','Referer':O+'/'})).read())
     except Exception as e:return {}

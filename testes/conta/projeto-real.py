@@ -4,7 +4,7 @@
 # O token é secreto: vem só do ambiente, nunca é escrito na saída, e este teste não grava fotos nem o tráfego.
 from playwright.sync_api import sync_playwright as P
 import signal,subprocess,time,json,os,secrets,sys,urllib.request as R,urllib.error
-A=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../fonte'));cfg=json.load(open(A+'/src/firebase.json'));K=cfg['apiKey'];O='https://eusouleoandrade.github.io/train-smart';NOAR='NOAR' in os.environ # a chave só vale no endereço do site: sem NOAR=1, os arquivos daqui são servidos nesse endereço, dentro do navegador de teste
+A=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../fonte'));cfg=json.load(open(A+'/src/firebase.json'));K=cfg['apiKey'];O='https://trainsmart.com.br';NOAR='NOAR' in os.environ # a chave só vale no endereço do site: sem NOAR=1, os arquivos daqui são servidos nesse endereço, dentro do navegador de teste
 FS=f"https://firestore.googleapis.com/v1/projects/{cfg['projectId']}/databases/(default)/documents";AU='https://identitytoolkit.googleapis.com/v1/accounts:'
 AC='';vistos=[] # autorização do App Check, copiada do navegador: com a exigência ligada, o banco recusa quem chega sem ela
 def http(m,u,d=None,tok=None,ac=True):

@@ -24,7 +24,7 @@ s,n=re.subn(r'<link rel="icon" type="image/svg\+xml" href="data:[^>]*>','',s);as
 r('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',JS+'three.min.js')
 s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s)
 head='''<meta name="description" content="Treino com halteres, corrida, dieta e progresso em um app que funciona sem internet.">
-<meta property="og:title" content="TrainSmart"><meta property="og:description" content="Treino com halteres, corrida, dieta e progresso."><meta property="og:type" content="website"><meta property="og:url" content="https://eusouleoandrade.github.io/train-smart/"><meta property="og:image" content="https://eusouleoandrade.github.io/train-smart/ICONES/icon-512.png">
+<meta property="og:title" content="TrainSmart"><meta property="og:description" content="Treino com halteres, corrida, dieta e progresso."><meta property="og:type" content="website"><meta property="og:url" content="https://trainsmart.com.br/"><meta property="og:image" content="https://trainsmart.com.br/ICONES/icon-512.png">
 <link rel="icon" href="ICONES/favicon-32.png" sizes="32x32"><link rel="icon" href="ICONES/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ICONES/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainSmart"><meta name="theme-color" content="#d93f1d">
 '''.replace('ICONES/',ICONES)
 r('<meta name="viewport"',head+'<meta name="viewport"')

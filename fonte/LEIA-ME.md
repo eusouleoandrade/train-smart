@@ -59,7 +59,7 @@ O aviso do fim do descanso e da prancha é gerado pelo próprio app, sem arquivo
 Com a tela bloqueada, o iPhone congela a página, mas deixa seguir um áudio que já está tocando. Por isso, com `bl` ligada, `faixaBl()` toca, desde o toque que começa o descanso, um único áudio com o descanso inteiro em silêncio e o aviso no fim. O custo é parar a música da pessoa em cada descanso.
 
 ## Endereço novo
-O navegador guarda o histórico por endereço. Quando o GitHub Pages passa a redirecionar para o domínio próprio, quem já usa o app continua na cópia guardada pelo `sw.js`, com os dados, mas sem receber versões novas. Por isso `cartaE()`, em `src/conta.js`, avisa no endereço antigo assim que o novo responde, e oferece a conta ou o backup para levar o histórico. A versão com o aviso precisa chegar aos aparelhos antes da troca. Testes: `conta-endereco-novo` e `sem-internet`.
+O navegador guarda o histórico por endereço. O app mudou de `eusouleoandrade.github.io/train-smart` para `trainsmart.com.br` em 30/12/2026, em Settings > Pages > Custom domain; com o Pages em GitHub Actions, um arquivo `CNAME` seria ignorado. O endereço antigo redireciona, mas quem já usava o app continua na cópia guardada pelo `sw.js`, com os dados, mas sem receber versões novas. Por isso `cartaE()`, em `src/conta.js`, avisa no endereço antigo assim que o novo responde, e oferece a conta ou o backup para levar o histórico. O endereço antigo continua autorizado no Firebase, na chave da API e no reCAPTCHA, para a pessoa poder entrar lá e levar o histórico. Testes: `conta-endereco-novo` e `sem-internet`.
 
 ## Conta e sincronização
 - Código: `src/conta.js` (telas e junção dos dados) e `src/nuvem.mjs` (Firebase; `bash nuvem.sh` gera `nuvem.js`).
@@ -80,4 +80,4 @@ Projeto real: `src/firebase.json` aponta para `app-trainsmart`. Ele tem só o qu
 
 App Check: a chave de site do reCAPTCHA Enterprise fica em `"recaptcha"`, em `src/firebase.json`. Se o reCAPTCHA não responder, o login segue sem ele depois de 5 s.
 
-A chave da API só vale em `eusouleoandrade.github.io` e `app-trainsmart.firebaseapp.com`: em `localhost` o login é recusado. O `projeto-real.py` serve os arquivos daqui nesse endereço, dentro do navegador de teste; `NOAR=1` testa o que está publicado e `RECAPTCHA=bloqueado` ou `lento` simula falhas.
+A chave da API só vale em `trainsmart.com.br` (com ou sem www), em `eusouleoandrade.github.io`, o endereço antigo, e em `app-trainsmart.firebaseapp.com`: em `localhost` o login é recusado. O `projeto-real.py` serve os arquivos daqui nesse endereço, dentro do navegador de teste; `NOAR=1` testa o que está publicado e `RECAPTCHA=bloqueado` ou `lento` simula falhas.

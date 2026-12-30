@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://eusouleoandrade.github.io/train-smart/"><img src="docs/capa.png" alt="TrainSmart: treino com halteres, corrida, dieta e progresso, com três telas do app"></a>
+  <a href="https://trainsmart.com.br/"><img src="docs/capa.png" alt="TrainSmart: treino com halteres, corrida, dieta e progresso, com três telas do app"></a>
 </p>
 
 <h3 align="center">Treino com halteres, corrida, dieta e progresso em um app que cabe no bolso e funciona sem internet.</h3>
 
 <p align="center">
-  <a href="https://eusouleoandrade.github.io/train-smart/"><img src="docs/abrir-o-app.svg" height="48" alt="Abrir o app"></a>
+  <a href="https://trainsmart.com.br/"><img src="docs/abrir-o-app.svg" height="48" alt="Abrir o app"></a>
 </p>
 
 <p align="center">
@@ -88,8 +88,8 @@
 
 | | Passo a passo |
 | --- | --- |
-| **iPhone** | Abra [o app](https://eusouleoandrade.github.io/train-smart/) no Safari, toque em **Compartilhar** e em **Adicionar à Tela de Início** |
-| **Android** | Abra [o app](https://eusouleoandrade.github.io/train-smart/) no Chrome, toque no menu e em **Adicionar à tela inicial** ou **Instalar app** |
+| **iPhone** | Abra [o app](https://trainsmart.com.br/) no Safari, toque em **Compartilhar** e em **Adicionar à Tela de Início** |
+| **Android** | Abra [o app](https://trainsmart.com.br/) no Chrome, toque no menu e em **Adicionar à tela inicial** ou **Instalar app** |
 
 Abra uma vez com internet. Depois disso, o app funciona sem conexão.
 
