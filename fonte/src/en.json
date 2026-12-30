@@ -1336,6 +1336,12 @@
   "Lembrar depois": "Remind me later",
   "O último foi há {0} dias.": "The last one was {0} days ago.",
   "Você ainda não fez nenhum.": "You haven't made one yet.",
+  "Abrir o endereço novo": "Open the new address",
+  "O app mudou de endereço": "The app has a new address",
+  "Seu histórico está na conta. Veja em Ajustes se aparece \"Tudo salvo na conta\", abra o endereço novo e entre com a mesma conta.": "Your history is in your account. Check that Settings shows \"Everything is saved to your account\", open the new address and sign in with the same account.",
+  "O histórico deste aparelho não passa sozinho. Crie uma conta aqui e entre com ela no endereço novo, ou faça um backup e restaure lá.": "The history on this device doesn't move by itself. Create an account here and sign in with it at the new address, or make a backup and restore it there.",
+  "Use o endereço novo a partir de agora.": "Use the new address from now on.",
+  "{0} Depois, adicione o app novo à tela de início.": "{0} Then add the new app to your Home Screen.",
   "Hora do backup da semana": "Time for your weekly backup",
   "Fazer backup": "Back up",
   "Sua conta já guarda tudo. O arquivo é uma cópia extra, para o caso de apagar algo por engano.": "Your account already stores everything. The file is an extra copy, in case you delete something by mistake.",
@@ -1582,6 +1588,8 @@
   "Fechar": "Close"
  },
  "fora": [
+  "eusouleoandrade.github.io",
+  "versao.json",
   "G-i3jMIbDmo",
   "T0cMo0KJXvs",
   "3eDGGszO63c",
