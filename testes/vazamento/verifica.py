@@ -23,6 +23,7 @@ SEGREDOS={
  'segredo do Google':r'\bGOCSPX-[A-Za-z0-9_-]{20,}|\bya29\.[A-Za-z0-9_-]{20,}|\b1//0[A-Za-z0-9_-]{30,}',
  'chave de servidor do Firebase':r'\bAAAA[A-Za-z0-9_-]{7}:[A-Za-z0-9_-]{100,}',
  'token de sessão':r'\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}',
+ 'token de depuração do App Check':r'\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-4[0-9A-Fa-f]{3}-[89ABab][0-9A-Fa-f]{3}-[0-9A-Fa-f]{12}\b', # um UUID
  'chave do Google':r'\bAIza[A-Za-z0-9_-]{35}',
 }
 PESSOAIS={

@@ -73,7 +73,7 @@ Com a tela bloqueada, o iPhone congela a página, mas deixa seguir um áudio que
 
 Com o login, depois da tela de entrada (entrar, criar conta ou continuar sem conta) toca a cena que não apareceu na abertura: `passagem`, em `app.js`. Ela cobre a ida dos dados para a conta, por no máximo 5 s de espera, e não mexe na alternância da próxima abertura.
 
-Projeto real: `src/firebase.json` aponta para `app-trainsmart`. Ele tem só o que o Google define como público, porque vai dentro da página: o que protege os dados são as regras do Firestore, o App Check e a chave restrita ao endereço do site. `testes/conta/projeto-real.py` cria duas contas de teste, confere e apaga tudo no fim. Ele roda só à mão, nunca no pipeline. `python3 fonte/ferramentas/pagina-teste.py` gera uma página separada para testar o Google no iPhone.
+Projeto real: `src/firebase.json` aponta para `app-trainsmart`. Ele tem só o que o Google define como público, porque vai dentro da página: o que protege os dados são as regras do Firestore, o App Check e a chave restrita ao endereço do site. `testes/conta/projeto-real.py` cria duas contas de teste, confere e apaga tudo no fim. No pipeline, ele roda depois de cada publicação, com o segredo `APP_CHECK_DEBUG_TOKEN` (veja `testes/LEIA-ME.md`). `python3 fonte/ferramentas/pagina-teste.py` gera uma página separada para testar o Google no iPhone.
 
 App Check: a chave de site do reCAPTCHA Enterprise fica em `"recaptcha"`, em `src/firebase.json`. Se o reCAPTCHA não responder, o login segue sem ele depois de 5 s.
 

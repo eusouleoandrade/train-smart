@@ -6,6 +6,7 @@ from verifica import confere
 RUINS={
  'chave privada':'-----BEGIN '+'PRIVATE KEY-----','token do GitHub':'gh'+'p_'+'a1B2'*9,'token de API':'sk'+'-ant-'+'x9Y8'*8,'chave da AWS':'AK'+'IA'+'ABCD1234EFGH5678',
  'segredo do Google':'GOC'+'SPX-'+'a'*28,'token de sessão':'.'.join(('ey'+'J'+'a'*20,'ey'+'J'+'b'*20,'c'*20)),'chave do Google':'AI'+'za'+'Z'*35,
+ 'token de depuração do App Check':'-'.join(('0A1B2C3D','4E5F','4A6B','8C7D','0'*12)),
  'e-mail':'pessoa'+'@'+'provedor.com.br','telefone':'(11) 9'+'8765-4321','CPF':'123.456'+'.789-09','pasta de computador':'/Us'+'ers/fulano/projeto',
 }
 mot=lambda n,t,pub=(),part=():[m for _,m in confere(n,t.encode() if isinstance(t,str) else t,set(pub),part)]
