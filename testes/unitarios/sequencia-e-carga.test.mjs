@@ -27,7 +27,7 @@ test('resumo de cada etapa',()=>{
 test('sugestão de descanso: 2 dias seguidos, ou o dia seguinte a uma corrida longa ou forte',()=>{
   const d=k=>AGORA-k*DIA,c=(k,r)=>({p:'10',w:0,r,at:d(k)});
   poe();assert.equal(A.sugD(),'');poe({log:[{t:0,at:d(1)}]});assert.equal(A.sugD(),'');poe({log:[{t:0,at:d(2)},{t:1,at:d(1)}]});assert.match(A.sugD(),/2 dias seguidos/);poe({log:[{t:0,at:d(2)}]});assert.equal(A.sugD(),'');
-  poe({log:[{t:0,at:d(2)},{t:1,at:d(1)},{t:2,at:d(0)}]});assert.equal(A.sugD(),'');poe({ela:{log:[c(1,3)]}});assert.match(A.sugD(),/corrida longa/);poe({ela:{log:[c(1,1)]}});assert.match(A.sugD(),/treino forte de corrida/);poe({ela:{log:[c(1,0)]}});assert.equal(A.sugD(),'');
+  poe({log:[{t:0,at:d(2)},{t:1,at:d(1)},{t:2,at:d(0)}]});assert.equal(A.sugD(),'');poe({ela:{log:[c(1,3)]}});assert.match(A.sugD(),/corrida longa/);poe({ela:{log:[c(1,1)]}});assert.match(A.sugD(),/treino forte de corrida/);poe({ela:{log:[c(1,0)]}});assert.equal(A.sugD(),'');poe({ela:{log:[{...c(1,3),cam:1}]}});assert.equal(A.sugD(),'');poe({ela:{log:[{...c(1,1),cam:1}]}});assert.equal(A.sugD(),'');
   const dois={log:[{t:0,at:d(2)},{t:1,at:d(1)}]};poe({...dois,ds:{ele:[AGORA]}});assert.equal(A.sugD(),'');assert.equal(A.dsHoje(),AGORA);poe({...dois,ds:{no:{ele:AGORA}}});assert.equal(A.sugD(),'');poe({...dois,ds:{no:{ela:AGORA}}});assert.equal(A.sugD(),'')});
 test('nome: até 20 letras, com símbolos seguros na tela',()=>{
   poe({kg:{_nome:'  Maria Fernanda de Souza Lima '}});assert.equal(A.nomeP('ele'),'Maria Fernanda de So');poe();assert.equal(A.nomeP('ela'),'');assert.equal(A.esc('<b>"&\''),'&#60;b&#62;&#34;&#38;&#39;');assert.equal(A.min1('Leve'),'leve');assert.equal(A.min1(''),'')});

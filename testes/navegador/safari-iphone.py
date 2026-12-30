@@ -5,10 +5,10 @@ import json,re,subprocess,sys,time
 from playwright.sync_api import sync_playwright as P
 from apoio.dados import seed
 PORTA='8189'
-# N: sons tocados. PULO: adianta o relógio. A espera da abertura é esticada, porque o 3D demora a carregar com vários testes juntos
+# trainsmart1in: sem a tela de adicionar à tela de início, que tem o seu próprio teste. N: sons tocados. PULO: adianta o relógio. A espera da abertura é esticada, porque o 3D demora a carregar com vários testes juntos
 ESP="""window.N=0;const p0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this.src.length>20000)this.addEventListener('playing',()=>N++,{once:true});return p0.call(this)};
 window.PULO=0;const dn=Date.now.bind(Date);Date.now=()=>dn()+window.PULO;const st=setTimeout;window.setTimeout=(f,t,...a)=>st(f,t===1800?15000:t,...a);
-if(!sessionStorage.z){sessionStorage.z=1;%s}"""%seed("{t:0,at:n-3*D}","{p:'10',w:0,r:0,km:6,min:46,ef:0,at:n-5*D}")
+if(!sessionStorage.z){sessionStorage.z=1;localStorage.trainsmart1in='9e15';%s}"""%seed("{t:0,at:n-3*D}","{p:'10',w:0,r:0,km:6,min:46,ef:0,at:n-5*D}")
 # o que passa da largura; o quanto o rodapé cobre o cartão do topo; o que fica escondido mesmo rolando até o fim
 LADO="Math.max(document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('button')].filter(b=>b.offsetWidth).map(b=>b.scrollWidth-b.clientWidth))"
 COBRE="(()=>{const h=document.querySelector('.hero'),a=document.querySelector('.act');return h&&a?Math.round(h.getBoundingClientRect().bottom-a.getBoundingClientRect().top):0})()"

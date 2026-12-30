@@ -24,9 +24,9 @@ test('treino forte encolhe com o volume, sem sumir',()=>{
 test('todas as corridas da planilha, ao ar livre e na esteira, nas duas línguas e unidades',()=>{
   for(const LG of['pt','en'])for(const UD of['km','mi'])for(const es of[false,true])for(const vs of['','5','40'])for(const gd of METAS){
     poe({es,ela:{gd,vs,lv:'6:30'}},{LG,UD});
-    for(const w of BL)for(const r of[0,1,2,3])for(const alt of r===1?['','d','p']:['']){const x=A.sess(w,r,gd,alt),t=JSON.stringify(x);
+    for(const w of BL)for(const r of[0,1,2,3])for(const alt of r===1?['','d','p','c']:['','c']){const x=A.sess(w,r,gd,alt),t=JSON.stringify(x);
       assert.ok(x.km>0&&x.min>0&&x.how.length>=2,t);assert.doesNotMatch(t,/NaN|undefined|null|Infinity/);
-      if(es){assert.doesNotMatch(x.how.join(' '),LG==='en'?/ per (km|mi)/:/ por (km|mi)\b/);assert.equal(x.how.length,A.sess(w,r,gd,alt,false).how.length+2)}}}});
+      if(es){assert.doesNotMatch(x.how.join(' '),LG==='en'?/ per (km|mi)/:/ por (km|mi)\b/);assert.equal(x.how.length,A.sess(w,r,gd,alt,false).how.length+(x.cam?1:2))}}}});
 test('a prova é no bloco 12, com a distância e o tempo da meta',()=>{
   poe({ela:{gd:'10'}});const x=A.sess(11,3);assert.equal(x.km,10);assert.equal(x.min,60);assert.equal(x.t,'10 km em 1 hora');assert.match(x.how.join(' '),/6:00 por km/);assert.equal(A.sess(11,3,'5').t,'Prova de 5 km');assert.equal(A.sess(0,0,'99').km,A.sess(0,0,'10').km)});
 test('troca do treino forte só vale onde existe',()=>{
@@ -39,7 +39,7 @@ test('conselho para quem corre pouco',()=>{
 test('conselho sobre a meta',()=>{
   poe({ela:{gt:{10:'1:10:00'},lv:'6:00'}});assert.match(A.estM(),/Já está no nível/);poe({ela:{gt:{10:'40:00'}}});assert.match(A.estM(),/mais de 10%/);poe({ela:{gt:{10:'1:00:00'},lv:'7:40'}});assert.match(A.estM(),/12 blocos/)});
 test('nome guardado em português aparece na língua e na unidade da tela',()=>{
-  const N=[['Leve de 6 km','3.7 mi easy'],['Regenerativa de 5 km',''],['Longa de 12 km',''],['Progressivo de 4,5 km',''],['3,5 km direto, forte',''],['Tiros: 6 × 400 m','6 × 400 m'],['Ritmo: 2 × 2 km','1.2 mi'],['Ritmo de meta: 2 × 3 km','1.9 mi'],['5 km em ritmo forte','3.1 mi'],['7 km em ritmo de meta',''],['Prova de 10 km','10K'],['10 km em 1 hora','10K in 1 hour'],['21,1 km em 1h50','half marathon in 1h50']];
+  const N=[['Leve de 6 km','3.7 mi easy'],['Regenerativa de 5 km',''],['Longa de 12 km',''],['Caminhada de 4,5 km','2.8 mi walk'],['Progressivo de 4,5 km',''],['3,5 km direto, forte',''],['Tiros: 6 × 400 m','6 × 400 m'],['Ritmo: 2 × 2 km','1.2 mi'],['Ritmo de meta: 2 × 3 km','1.9 mi'],['5 km em ritmo forte','3.1 mi'],['7 km em ritmo de meta',''],['Prova de 10 km','10K'],['10 km em 1 hora','10K in 1 hour'],['21,1 km em 1h50','half marathon in 1h50']];
   poe();for(const[n]of N)assert.equal(A.nmT({nm:n}),n);assert.equal(A.nmT({w:0,r:0,p:'10'}),A.sess(0,0,'10').t);
   poe({},{LG:'en',UD:'mi'});for(const[n,e]of N){const t=A.nmT({nm:n});assert.ok(t.includes(e),`${n} virou ${t}`);assert.doesNotMatch(t,/undefined|NaN/)}assert.equal(A.nmT({nm:'Nome antigo'}),'Nome antigo');
   poe({},{UD:'mi'});assert.equal(A.nmT({nm:'Leve de 10 km'}),'Leve de 6,2 mi')});
@@ -50,3 +50,14 @@ test('dica do ritmo leve, pelas corridas leves mais recentes',()=>{
   poe();assert.equal(A.dica(),null);com(leve(0,35,0));assert.equal(A.dica(),null);com(leve(0,30,0),leve(1,30,1));assert.match(A.dica().t,/a 6:00 por km sem esforço/);assert.equal(A.dica().v,6);
   com(leve(0,35,0),leve(1,35,0));assert.equal(A.dica(),null);com(leve(0,40,0),leve(1,40,0));assert.match(A.dica().t,/Ajustar o leve/);assert.equal(A.dica().v,8);com(leve(0,35,2),leve(1,35,3));assert.match(A.dica().t,/pareceram pesadas/);
   com(leve(0,5,0,{km:1}),leve(1,30,0));assert.equal(A.dica(),null)});
+test('caminhada no lugar da corrida: o tempo dela, entre 30 e 60 minutos, sem mexer na planilha',()=>{
+  poe();const km=A.kmS(0),vs=A.dicaVS();poe({ela:{tr:{'10-0-3':'c','10-0-1':'c','10-0':'d'}}});
+  for(const w of BL)for(const r of[0,1,2,3]){const x=A.sess(w,r,'10','c');assert.equal(x.cam,1);assert.ok(x.min>=26&&x.min<=60,`${x.min}`);perto(x.km/x.min*60,5.6,1e-9)}
+  assert.equal(A.altC(0,'10',3),'c');assert.equal(A.altC(0),'c');assert.equal(A.altC(0,'10',0),'d');assert.match(A.sess(0,3).t,/^Caminhada de/);assert.match(A.sess(0,0).t,/^Leve/);assert.equal(A.kmS(0),km);assert.equal(A.dicaVS(),vs)});
+test('caminhada fica fora dos ritmos e dos quilômetros de corrida, mas cumpre a vez dela',()=>{
+  poe({ela:{lv:'7:00',log:[reg(0,0,{cam:1,min:55}),reg(1,0,{cam:1,min:55}),reg(0,1)]}});assert.equal(A.dica(),null);assert.equal(A.somaKm(A.feitoB(0)),5);assert.equal(A.corridas().length,1);assert.equal(A.andadas().length,2);igual(A.proxima(),{w:0,r:2});
+  const f=A.feitos()[0];assert.equal(f.cam,1);poe({ela:{log:[reg(0,0,{cam:1,km:5.6})]}});perto(A.feitos()[0].min,60)});
+test('caminhada: gasto menor que o da corrida, com inclinação, e tempo até 30 minutos por km',()=>{
+  poe({ela:{kg:'70'}});assert.ok(A.rk(5,0,0,1)<A.rk(5));assert.ok(A.rk(5,1,5,1)>A.rk(5,1,0,1));assert.equal(A.lerT('1:10',3,A.limR(1)),70);assert.equal(A.lerT('50:00',5,A.limR(1)),50);assert.ok(A.lerT('1:10',3)<2)});
+test('a troca por caminhada fica guardada por corrida, sem apagar as outras escolhas',()=>{
+  poe({ela:{tr:{'10-0':'d'}}});A.poeCam(A.S,0,3,1);igual(A.S.ela.tr,{'10-0':'d','10-0-3':'c'});A.poeCam(A.S,0,3,0);igual(A.S.ela.tr,{'10-0':'d'})});
