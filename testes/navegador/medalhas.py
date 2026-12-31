@@ -28,7 +28,7 @@ with app(8234) as (b,pg,ok,er):
     t('#palb');W(300);verso=quadro();ok('um toque mostra o verso',J("document.querySelector('#palb').getAttribute('aria-pressed')")=='true' and dif(frente,verso)>12,dif(frente,verso));g.screenshot(path='verso.png');t('#palb');W(200);ok('outro toque volta para a frente',dif(frente,quadro())<3)
     t('#dlm button:nth-child(2)');ok('a outra medalha','Volta completa'==T('#dt') and J("document.querySelector('#dlm button:nth-child(2)').getAttribute('aria-pressed')")=='true')
     t('#dz');g.wait_for_function('partilha.length',timeout=9000);p=J('partilha[0]');im=Image.open(BytesIO(bytes(p['b'])));im.save('imagem.png');ok('compartilha a imagem',p['n']=='trainsmart-volta-completa.png' and p['t']=='image/png' and im.size==(1080,1350),p['n'])
-    J('window.recusa=1');t('#dz');W(1500);ok('desistir avisa, e dá para tentar de novo','não foi compartilhada' in T('#de') and g.locator('#dz').is_enabled())
+    J('window.recusa=1');t('#dz');g.wait_for_function("document.querySelector('#de').textContent",timeout=9000);ok('desistir avisa, e dá para tentar de novo','não foi compartilhada' in T('#de') and g.locator('#dz').is_enabled())
     J("document.querySelector('#done').click()");ok('tocar fora não fecha a medalha',V('#done'));t('#dc');ok('fechar',not V('#done') and T('#abre' if C('#abre') else '#start')=='Abrir treino')
     # a festa comum continua igual, sem medalha
     t('[data-m1="0"]');W(300);ok('sem medalha nova, a festa de sempre',V('#done') and not V('#pal') and not V('#dz') and 'Treino concluído' in T('#dt'),T('#done'));J("document.querySelector('#done').click()");ok('tocar fora fecha',not V('#done'))
