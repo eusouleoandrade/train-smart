@@ -961,7 +961,6 @@
   "Mais rápido que o planejado: na leve e na longa, segure mais.": "Faster than planned: hold back more on easy and long runs.",
   "Mais lento que o planejado. Tudo bem, vale o esforço certo.": "Slower than planned. That's fine, the right effort is what counts.",
   "Dentro do planejado.": "As planned.",
-  "Ritmo médio: {0} por {1}{2}.{3}": "Average pace: {0} per {1}{2}.{3}",
   "Digite só os números: 4630 vira 46:30. O tempo é opcional, mas é ele que mostra a evolução.": "Type just the numbers: 4630 becomes 46:30. The time is optional, but it's what shows your progress.",
   "esta corrida": "this run",
   "Trocar o treino": "Swap the workout",
@@ -1563,7 +1562,25 @@
   "Dia {0}: {1}": "Day {0}: {1}",
   "e {0}": "and {0}",
   "Seu e-mail, o cadastro (nome, peso, altura, idade e sexo), treinos, corridas, descansos, cargas, anotações, escolhas da dieta, idioma e unidades.": "Your email, your details (name, weight, height, age and sex), workouts, runs, rest days, weights lifted, notes, diet choices, language and units.",
-  "Vale em todos os aparelhos com a sua conta. Trocar só muda a tela: o histórico continua igual.": "Applies on every device with your account. Switching only changes the display: your history stays the same."
+  "Vale em todos os aparelhos com a sua conta. Trocar só muda a tela: o histórico continua igual.": "Applies on every device with your account. Switching only changes the display: your history stays the same.",
+  "Corrida livre": "Free run",
+  "Livre": "Free",
+  "Corra quanto quiser, no seu ritmo, e cadastre no fim.": "Run as much as you like, at your own pace, and log it at the end.",
+  ". Se apagar, ela sai do histórico.": ". If you delete it, it leaves your history.",
+  "Meta do dia cumprida": "Daily goal met",
+  "{0} em corrida livre.{1} {2}": "{0} free run.{1} {2}",
+  "O Treino {0} continua como o próximo.": "Workout {0} is still next.",
+  "No lugar de “{0}”.": "In place of “{0}”.",
+  "Ritmo médio: {0} por {1}{2}.": "Average pace: {0} per {1}{2}.",
+  "Meta de hoje": "Today's goal",
+  "Salvar corrida livre": "Save free run",
+  "Onde você correu": "Where you ran",
+  "O tempo é opcional, mas é ele que mostra o seu ritmo.": "Time is optional, but it is what shows your pace.",
+  "Meta de hoje cumprida com {0}": "Today's goal met with {0}",
+  "Quando foi": "When",
+  "Ontem": "Yesterday",
+  "Meta de ontem": "Yesterday's goal",
+  "Hoje": "Today"
  },
  "palavras": {
   "altura": "height",
@@ -1754,6 +1771,7 @@
   "# km direto, forte",
   "# km em (.+)",
   "a half marathon",
-  "Schedule"
+  "Schedule",
+  "livre-{0}-{1}"
  ]
 }
