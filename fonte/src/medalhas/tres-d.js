@@ -1,0 +1,23 @@
+// ---------- medalhas: 3D ----------
+// Usa o mesmo Three.js do boneco, em uma tela própria criada na primeira medalha aberta. Sem ele, a medalha plana ocupa o lugar
+const faz3D=TH=>{const ren=new TH.WebGLRenderer({antialias:true,alpha:true}),cv=ren.domElement,sc=new TH.Scene,cam=new TH.PerspectiveCamera(28,1,.1,50),G=new TH.Group;ren.outputEncoding=TH.sRGBEncoding;ren.toneMapping=TH.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;cam.position.z=4.45;sc.add(G);
+  // estúdio: painéis de luz em volta, que aparecem refletidos no metal quando a medalha gira
+  const es=new TH.Scene;es.add(new TH.Mesh(new TH.SphereGeometry(10,24,16),new TH.MeshBasicMaterial({color:0x4a4f5a,side:TH.BackSide})));
+  for(const[x,y,z,w,h,f,c]of[[0,7,3,9,3,9,0xffffff],[-7,1,3,2.2,8,7,0xfff1dc],[7,2,2,1.6,8,6,0xdfeaff],[-2.5,4,8,9,3.5,5,0xffffff],[3,-3,8,7,1.6,2.2,0xfff0e0],[0,-7,2,9,2,1.6,0xffd9b0],[0,2,-8,8,3,5,0xffffff]]){const o=new TH.Mesh(new TH.PlaneGeometry(w,h),new TH.MeshBasicMaterial({color:new TH.Color(c).multiplyScalar(f),side:TH.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,0,0);es.add(o)}
+  const pm=new TH.PMREMGenerator(ren);sc.environment=pm.fromScene(es,.02).texture;const sol=new TH.DirectionalLight(0xffffff,1.1);sol.position.set(-2,3,4);sc.add(sol);
+  const N=1024,tx=(c,cor)=>{const t=new TH.CanvasTexture(c);t.anisotropy=8;if(cor)t.encoding=TH.sRGBEncoding;return t};
+  // a borda é um perfil redondo levado ao longo do contorno; o miolo de cada lado é uma chapa com o desenho
+  const anel=pts=>{const P=[[.835,.05],[.838,.1],[.856,.125],[.885,.13],[.905,.112],[.925,.112],[.95,.125],[.975,.112],[.992,.075],[1,.03]],Q=[...P,...P.map(([a,b])=>[a,-b]).reverse()],n=pts.length,v=[],ix=[],q=Q.length;
+    pts.forEach(([x,y])=>Q.forEach(([a,z])=>v.push(x*a,y*a,z)));for(let i=0;i<n;i++)for(let j=0;j<q-1;j++){const a=i*q+j,b=((i+1)%n)*q+j;ix.push(a,b,a+1,b,b+1,a+1)}
+    const g=new TH.BufferGeometry;g.setAttribute('position',new TH.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g};
+  const chapa=pts=>{const g=new TH.ShapeGeometry(new TH.Shape(pts.map(([x,y])=>new TH.Vector2(x*.86,y*.86)))),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/2.08+.5,p.getY(i)/2.08+.5);return g};
+  // três mapas saem do mesmo relevo: cor, metal e altura
+  const face=(cor,r,fundo,rug)=>{const mr=tela2(N),x=mr.getContext('2d'),al=tela2(N),y=al.getContext('2d');x.fillStyle=fundo;x.fillRect(0,0,N,N);x.drawImage(tinge(r,rug),0,0);y.fillStyle='#000';y.fillRect(0,0,N,N);const b=tinge(r,'#fff');y.globalAlpha=.16;for(let i=0;i<12;i++){const a=i*Math.PI/6,d=i%2?2:4;y.drawImage(b,d*Math.cos(a),d*Math.sin(a))}
+    return new TH.MeshPhysicalMaterial({map:tx(cor,1),metalnessMap:tx(mr),roughnessMap:tx(mr),metalness:1,roughness:1,bumpMap:tx(al),bumpScale:.022,clearcoat:.38,clearcoatRoughness:.06,envMapIntensity:1})};
+  let id='';const poe=(m,on)=>{const k=JSON.stringify([m.id,m.verso,on,m.letra]);if(id===k)return;id=k;G.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const q of['map','metalnessMap','bumpMap'])o.material[q]?.dispose();o.material.dispose()}});G.clear();
+    const M=on?MT[m.metal]:APAGADA,pts=borda(m.forma),{e,r}=camadas(on?m:{...m,cor:CINZA},N,92),b=verso(m,N),cor=tela2(N),x=cor.getContext('2d'),cb=tela2(N),y=cb.getContext('2d');x.drawImage(e,0,0);const g=x.createLinearGradient(0,0,0,N);g.addColorStop(0,M[0]);g.addColorStop(1,M[1]);x.drawImage(tinge(r,on?g:M[1]),0,0);y.fillStyle=M[1];y.fillRect(0,0,N,N);y.globalAlpha=.5;y.fillStyle=M[2];y.fillRect(0,0,N,N);y.globalAlpha=1;y.drawImage(tinge(b,M[0]),0,0);
+    const metal=new TH.MeshStandardMaterial({color:new TH.Color(M[1]).convertSRGBToLinear(),metalness:1,roughness:.2}),A=new TH.Mesh(anel(pts),metal),F=new TH.Mesh(chapa(pts),face(cor,r,'rgb(0,90,0)','rgb(0,58,255)')),B=new TH.Mesh(chapa(pts.map(([a,c])=>[-a,c]).reverse()),face(cb,b,'rgb(0,95,255)','rgb(0,46,255)'));F.position.z=.07;B.position.z=-.07;B.rotation.y=Math.PI;G.add(A,F,B)};
+  const mede=(w,h,pr)=>{ren.setPixelRatio(pr);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  return{cv,poe,mede,pinta:(ry,rx=0,k=1,rz=0)=>{G.rotation.set(rx,ry,rz);G.scale.setScalar(k);ren.render(sc,cam)}}};
+// sem o Three.js ou sem placa de vídeo: a medalha plana gira de um lado para o outro
+const faz2D=()=>{const cv=tela2(720),x=cv.getContext('2d');let L=[];return{cv,poe:(m,on)=>{L=[plana(m,720,on),plana(m,720,on,true)]},mede:()=>{},pinta:(ry,rx=0,k=1)=>{const c=Math.cos(ry),w=720*.86*k;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,720,720);x.translate(360,360);x.scale(Math.max(.02,Math.abs(c)),1);x.drawImage(L[c<0?1:0],-w/2,-w/2,w,w)}}};

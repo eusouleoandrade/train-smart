@@ -9,7 +9,7 @@ with app(8179) as (b,pg,ok,er):
     def ini(o,w=390):
         [c.close() for c in b.contexts]
         global g
-        x=b.new_context(viewport={'width':w,'height':760},reduced_motion='reduce').new_page();x.set_default_timeout(6000);x.on('pageerror',lambda e:er.append(str(e)));x.route('**/three.min.js',lambda r:r.fulfill(path='three.min.js',content_type='text/javascript'));x.add_init_script("if(!sessionStorage.z){sessionStorage.z=1;const n=Date.now(),D=864e5;localStorage.trainsmart1=JSON.stringify("+o+")}");x.goto('http://localhost:8179/index.html');x.wait_for_timeout(700);return x
+        x=b.new_context(viewport={'width':w,'height':760},reduced_motion='reduce').new_page();x.set_default_timeout(6000);x.on('pageerror',lambda e:er.append(str(e)));x.route('**/three.min.js',lambda r:r.fulfill(path='three.min.js',content_type='text/javascript'));x.add_init_script("if(!sessionStorage.z){sessionStorage.z=1;const n=Date.now(),D=864e5;localStorage.trainsmart1=JSON.stringify("+o+");localStorage.trainsmart1md='true'}");x.goto('http://localhost:8179/index.html');x.wait_for_timeout(700);return x
     B="kg:{_nome:'Alex',_peso:'88',_alt:'180',_id:'33',_meta:'80',_sx:'m',_w:[{at:n-8*D,kg:89}]}"
     g=ini("{log:[{t:0,at:n-9*D}],"+B+"}");ok('peso primeiro',C('#lemps')==1 and C('#lembk')==0);print(T('#lemps'));g.screenshot(path='l1.png',full_page=True);ok('nao abre teclado',g.evaluate("document.activeElement.id")!='kg-lp')
     g.locator('#lps').click();ok('erro',T('#lpe')!='');g.locator('#lpn').click();W();ok('adiou e mostra backup',C('#lemps')==0 and C('#lembk')==1);g.locator('#who-ela').click();W();ok('adiou nos dois',C('#lemps')==0)

@@ -14,6 +14,7 @@ git config core.hooksPath .githooks
 - `src/app.css`: aparência
 - `src/base.html`: estrutura da página
 - `src/conta.js` e `src/nuvem.mjs`: conta e sincronização
+- `src/medalhas/`: regras, desenho, 3D, telas e aparência das medalhas
 - `src/en.json`: a tradução para o inglês
 - `ferramentas/`: fotos e capa do README, logo e página de teste do login
 - `terceiros/`: o acorn, que lê o JavaScript na montagem e na cobertura
@@ -73,6 +74,18 @@ O botão Corrida livre, no Início dos dois planos, abre `livreV`: a pessoa corr
 - Na Corrida (`#livre-bloco-corrida`), ocupa a vez da corrida da planilha, com `p`, `w` e `r` dela. Também está em Trocar. Fica fora do ritmo das leves.
 - No Treino (`#livre`), é avulsa: vale como a meta do dia, e o próximo treino não muda. `p` leva `L` e a hora, para cada uma ser única na junção com a conta; `w` 0 e `r` 2 só evitam que uma versão antiga a descarte.
 - Use `avulsa(l)` para separar as duas. Teste: `corrida-livre`.
+
+## Medalhas
+- **Onde aparecem:** na festa ao concluir uma atividade, em Progresso > Conquistas (`#medalhas`) e, uma vez só, em um aviso no Início para quem já tinha histórico (chave `trainsmart1md`).
+- **Nada fica gravado:** `regras.js` calcula tudo pelo histórico, sempre que precisa. Por isso valem para o que já foi feito, seguem a conta e o backup, e somem se o registro for apagado. O histórico guarda os últimos 1.000 treinos e 400 corridas: o que passar disso deixa de contar.
+- **Sequência de dias:** o descanso marcado não conta como dia nem quebra a sequência. A semana completa pede 7 dias com atividade ou descanso marcado, com 5 de atividade ou mais. O mês completo pede 20 ou mais.
+- **Distâncias:** valem com 0,5% de folga, por causa do GPS. Repetir uma distância não é comemorado de novo.
+- **Recordes:** só depois de algumas atividades (5 corridas ou 10 dias), para o primeiro registro não virar recorde.
+- **Planilha:** o bloco conta com as três corridas principais. A regenerativa é opcional.
+- **Edição limitada:** 16 datas mundiais, uma medalha por ano em cada. As datas e as metas ficam em `DATAS`, e a arte e os nomes em `DL`, em `regras.js`. O Dia da Corrida é a primeira quarta de junho.
+- **Testes do navegador:** o relógio fica sempre em 25 de novembro de 2026 (`apoio/executa.py`), longe dessas datas, para o resultado não mudar conforme o dia.
+- **Medalha nova:** uma linha em `catalogo`, em `regras.js`, com a cena e a forma de `desenho.js`, a tradução em `en.json` e o teste.
+- **3D:** `tres-d.js` usa o mesmo Three.js do boneco. Sem ele, a medalha é um desenho plano que também gira.
 
 ## Conta e sincronização
 - Código: `src/conta.js` (telas e junção dos dados) e `src/nuvem.mjs` (Firebase; `bash nuvem.sh` gera `nuvem.js`).

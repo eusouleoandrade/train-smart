@@ -1,8 +1,8 @@
 # corrigir e apagar registros no Progresso: treino, corrida e descanso, com a conta refeita e cada campo inválido recusado
 from apoio.app import app
 from apoio.dados import guarda,ha,ELE,ELA
-import datetime
-dia=lambda d:(datetime.datetime.now()-datetime.timedelta(days=d)).strftime('%Y-%m-%d')
+import datetime,time
+dia=lambda d:(datetime.datetime.fromtimestamp(time.time())-datetime.timedelta(days=d)).strftime('%Y-%m-%d')
 A,B,C1,E1,F1,G1=ha(3),ha(4),ha(5),ha(6),ha(7),ha(8);R1,R2,R3=ha(2),ha(9),ha(10);D1=ha(1)
 LOG=[{'t':0,'at':G1,'pu':[0],'es':1,'m':60,'k':400,'c':{'q':'cam','km':3}},{'t':0,'at':F1,'pu':[0],'m':60,'k':400},{'t':1,'at':E1,'es':1,'c':{'q':'cam','km':3}},{'t':1,'at':C1,'es':1,'c':{'q':'cam','km':3,'min':30,'inc':2},'m':70,'k':500,'ex':{'su':{'r':[12,13,6],'kg':10}}},{'t':0,'at':B,'pu':[0,2],'m':60,'k':400,'d':55},{'t':0,'at':A,'d':50}]
 COR=[{'p':'10','w':0,'r':0,'km':6,'min':46,'es':1,'inc':1.5,'at':R3},{'p':'10','w':0,'r':1,'km':6,'es':1,'at':R2},{'p':'10','w':0,'r':3,'km':11.5,'min':91,'at':R1}]
