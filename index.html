@@ -191,7 +191,7 @@ section.lem.s{padding-top:0;margin:0 0 14px}.lem .box{padding:16px 18px}.lem .pa
 /* tela de entrada */
 #porta{position:fixed;inset:0;z-index:30;background:var(--acc);color:#fff;display:flex;flex-direction:column;overflow-y:auto;padding:24px 20px calc(16px + env(safe-area-inset-bottom))}[data-porta] body{overflow:hidden}
 .pt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:16px}.pt .mrk{width:min(112px,24vw);height:auto;margin-bottom:14px}.pt .mrk>rect{fill:none}.pt h1{font-size:clamp(46px,14vw,64px)}.pt p{font-size:18px;margin-top:6px}.pt .ph{margin-top:18px;background:var(--deep);border-radius:16px;padding:10px 16px;font-size:16px;font-weight:600;max-width:340px}
-.pb{display:grid;gap:10px;width:min(440px,100%);margin:auto auto 0}#porta .bc{background:var(--deep)}#porta .go{background:#1b1412;color:#fff}#porta .bc+.bc .go{background:#fff;color:#1b1412}#porta .gg{box-shadow:none}.pl{display:flex;justify-content:space-between}.pl button{background:none;color:#fff;padding:0 4px;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px}.pl :only-child{margin:auto}#porta :focus-visible{outline-color:#fff}
+.pb{display:grid;gap:10px;width:min(440px,100%);margin:auto auto 0}#porta .bc{background:var(--deep)}#porta .go{background:#1b1412;color:#fff}#porta .bc+.bc .go{background:#fff;color:#1b1412}#porta .gg{box-shadow:none}#porta .pl{display:flex;justify-content:space-between}#porta .pl button{background:none;color:#fff;padding:0 4px;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px}#porta .pl :only-child{margin:auto}#porta :focus-visible{outline-color:#fff}
 .bc{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:9px 9px 9px 18px}.bc p{flex:1;font-weight:600;font-size:18px;text-align:left}.bc .go{flex:none;width:auto!important;min-width:138px;min-height:52px;padding-inline:14px}.bc+.bc{margin-top:6px}.ou{display:flex;align-items:center;gap:12px;font-size:15px}.ou::before,.ou::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 @media(max-height:640px){.pt{padding-block:4px}.pt .mrk{width:60px;margin-bottom:4px}.pt h1{font-size:42px}.pt h1+p,.pb .ou{display:none}.pt .ph{margin-top:10px}.bc p{font-size:16px}}
 
@@ -1423,7 +1423,7 @@ const abreConta=()=>{C=temConta?get(LS+'c'):null;if(C)sincroniza().then(async()=
 
 // ---------- sobre ----------
 // a versão e a data entram na hora de publicar
-const VERSAO='1.6.6',VDATA='30 de dez. de 2026';
+const VERSAO='1.6.7',VDATA='30 de dez. de 2026';
 // o publica.py grava a data em português; em inglês, "28 de dez. de 2026" vira Dec 28, 2026
 const dataV=()=>{const m=LG==='en'&&/^(\d+) de ([a-z]{3})[a-z]*\.? de (\d+)$/.exec(VDATA);return m?`${{jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'}[m[2]]} ${m[1]}, ${m[3]}`:VDATA};
 const lkS=(u,t,p,i)=>`<a class="lks" href="${u}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg></i><span><b>${t}</b><small>${p}</small></span><svg class="sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9.500 7H17v7.500"/></svg></a>`;
