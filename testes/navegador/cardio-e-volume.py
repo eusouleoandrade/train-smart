@@ -16,7 +16,7 @@ try:
         if mode:g.add_init_script("localStorage.trainsmart1th='\"dark\"'")
         g.goto('http://localhost:8160/index.html');g.wait_for_timeout(900);return g
     g=pg(seed(log=A));T=lambda q:g.locator(q).first.inner_text().replace('\n',' ');W=lambda:g.wait_for_timeout(250);C=lambda q:g.locator(q).count();S=lambda:json.loads(g.evaluate('localStorage.trainsmart1'))
-    print('--- CARDIO');print(T('.hero .stats'));g.evaluate("location.hash='ver-2'");W();print('B corre por padrao:',T('[data-e="0"]'));g.locator('#start').click();W();print(T('h1'),T('.tit p'),'|',T('#cdr'))
+    print('--- CARDIO');print(T('.hero .stats'));g.locator('[data-t="1"]').click();W();print('B corre por padrao:',T('[data-e="0"]'));g.locator('#start').click();W();print(T('h1'),T('.tit p'),'|',T('#cdr'))
     g.locator('#kg-cdk').fill('4,5');print(T('#cdr'));g.locator('#kg-cdt').fill('3230');print(T('#cdr'));g.locator('#kg-cdt').press('Tab');print(T('.tit p'));g.locator('#kg-cdk').scroll_into_view_if_needed();g.screenshot(path='g1.png')
     g.locator('#kg-cdt').fill('500');g.locator('#nx').click();print('invalido fica:',T('h1'),'|',T('#cdr'));g.locator('#kg-cdt').fill('3230');g.locator('#swp').click();print(T('#swap'));g.locator('[data-k="cam"]').click();g.locator('#swu').click();W();print('caminhada guarda valores:',T('h1'),g.input_value('#kg-cdk'),T('#cdr'));g.locator('#kg-cdk').fill('3');g.locator('#nx').click();W();g.reload();g.wait_for_timeout(600)
     for i in range(3):(g.locator('#cx') if g.locator('#cx').count() else g.locator('#nx')).click();W()
