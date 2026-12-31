@@ -14,6 +14,8 @@ def http(m,u,d=None,tok=None):
     try:
         with R.urlopen(q) as r:return r.status,json.loads(r.read() or b'{}')
     except urllib.error.HTTPError as e:return e.code,{}
+# 8 quadros por segundo, como nos testes do navegador: sem placa de vídeo, o 3D de vários celulares ao mesmo tempo tomava o processador e os toques não respondiam
+QUADROS="window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),120);window.cancelAnimationFrame=clearTimeout"
 falhou=[];MDC=os.environ.get('MDC') # pasta do material-components-web@10, se unpkg.com estiver bloqueado
 def ok(n,c,x=''):
     print('ok ' if c else 'FALHOU',n,'' if c else x)
@@ -24,7 +26,7 @@ try:
   with P() as p:
     b=p.chromium.launch(args=['--disable-features=LocalNetworkAccessChecks,IsolateOrigins,site-per-process']);er=[] # sem estas opções, o iframe do emulador não carrega
     def cel(s=None,passa=True):
-        c=b.new_context(locale='pt-BR',viewport={'width':390,'height':760},has_touch=True,is_mobile=True,reduced_motion='reduce');g=c.new_page();g.set_default_timeout(8000);g.on('pageerror',lambda e:er.append(str(e)))
+        c=b.new_context(locale='pt-BR',viewport={'width':390,'height':760},has_touch=True,is_mobile=True,reduced_motion='reduce');c.add_init_script(QUADROS);g=c.new_page();g.set_default_timeout(20000);g.on('pageerror',lambda e:er.append(str(e)))
         c.route('**/three.min.js',lambda r:r.fulfill(path=A+'/../assets/js/three.min.js',content_type='text/javascript'));c.route('**/fonts.g*/**',lambda r:r.abort());c.route('https://unpkg.com/material-components-web@10/**',lambda r:r.fulfill(path=MDC+r.request.url.split('@10')[1],content_type='text/css' if r.request.url.endswith('css') else 'text/javascript')) if MDC else None
         if s:g.add_init_script(f"if(!localStorage.semeado){{localStorage.semeado=1;localStorage.trainsmart1md='true';localStorage.trainsmart1={json.dumps(s)}}}")
         g.goto('http://127.0.0.1:8191/index.html');g.wait_for_timeout(500);passa and sem(g);return g
