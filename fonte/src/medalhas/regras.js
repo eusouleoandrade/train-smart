@@ -9,13 +9,10 @@ const correu=()=>[...corridas().map(l=>({at:l.at,km:qk(l),min:+l.min||0})),...S.
 const quarta=a=>1+(3-new Date(Date.UTC(a,5,1)).getUTCDay()+7)%7,noD=(m,d,d2=d)=>a=>[Date.UTC(a,m,d)/864e5,Date.UTC(a,m,d2)/864e5];
 const DATAS={ano:{q:noD(0,1,31),k:'seg',de:7},val:{q:noD(1,14),k:'min',de:30},mul:{q:noD(2,8),k:'min',de:20},sau:{q:noD(3,7),k:'min',de:40},ter:{q:noD(3,22),k:'min',de:30},tra:{q:noD(4,1),k:'min',de:45},mov:{q:noD(4,10),k:'min',de:30},cor:{q:a=>noD(5,quarta(a))(a),k:'km',de:5},
   ami:{q:noD(6,30),k:'min',de:30},juv:{q:noD(7,12),k:'min',de:40},cur:{q:noD(8,29),k:'min',de:30},men:{q:noD(9,10),k:'min',de:20},hal:{q:noD(9,31),k:'min',de:31},gen:{q:noD(10,13),k:'um',de:1},nat:{q:noD(11,24,25),k:'min',de:25},vir:{q:noD(11,31),k:'um',de:1}};
-// pausa: para quem viaja ou adoece. S.ds.pa guarda o primeiro e o último dia de cada uma, e o primeiro dia com atividade encerra a pausa
-const pausas=()=>{const A=new Set([...S.log,...S.ela.log].map(l=>dn(l.at)));return Object.entries(S.ds.pa).map(([a,b])=>{a=+a;b=Math.min(+b,a+89);for(let n=a;n<=b;n++)if(A.has(n))return[a,n-1];return[a,b]}).filter(([a,b])=>b>=a)};
-const pausaH=()=>{const h=dn(Date.now());return pausas().find(([a,b])=>b>=h)};
 const conta=(vale=()=>true)=>{const F=feitos().filter(e=>vale(e.at)),A=F.filter(e=>e.q!=='d'),C1=correu().filter(e=>vale(e.at)),O={},hj=dn(Date.now()),[ano,mes]=daD(hj),p=(id,at,tem,de)=>{O[id]={at,tem:at.length?de:Math.min(tem,de),de}},um=e=>e?[e.at]:[];
   const D=new Map;for(const e of A){const n=dn(e.at),d=D.get(n)||{n,at:e.at,min:0,kc:0};d.min+=e.min;d.kc+=e.kc;D.set(n,d)}const L=[...D.values()],des=new Set(F.filter(e=>e.q==='d').map(e=>dn(e.at)));
-  // dias seguidos: o descanso marcado e a pausa não somam nem quebram
-  const P1=pausas(),emenda=(a,b)=>{for(let i=a+1;i<b;i++)if(!des.has(i)&&!P1.some(([x,y])=>i>=x&&i<=y))return false;return true},segue1=X=>{let q=0,a=null;return X.map(d=>{q=a!==null&&emenda(a,d.n)?q+1:1;a=d.n;return{...d,q}})},Q=segue1(L),u=Q.at(-1),agora=u&&emenda(u.n,hj)?u.q:0;
+  // dias seguidos: o descanso marcado não soma nem quebra, como pausar os anéis no app Fitness
+  const emenda=(a,b)=>{for(let i=a+1;i<b;i++)if(!des.has(i))return false;return true},segue1=X=>{let q=0,a=null;return X.map(d=>{q=a!==null&&emenda(a,d.n)?q+1:1;a=d.n;return{...d,q}})},Q=segue1(L),u=Q.at(-1),agora=u&&emenda(u.n,hj)?u.q:0;
   for(const n of SEQS)p('seq'+n,Q.filter(d=>d.q===n).map(d=>d.at),agora,n);
   for(const n of TOTS)p('tot'+n,um(A[n-1]),A.length,n);
   // semana e mês perfeitos: todos os dias com atividade ou descanso marcado
@@ -51,7 +48,7 @@ const catalogo=(O=conta())=>{const L=[],MB=['bronze','prata','ouro'];
   const dist=o=>`${kmT(Math.round(o.tem*10)/10)} de ${kmT(o.de)}`,vezes=(o,b)=>o.v?b(o.v):'?';
   for(const id of Object.keys(O).filter(k=>k.startsWith('des-')).sort((a,b)=>b.slice(4)-a.slice(4))){const k=+id.slice(4),d=new Date(Math.floor(k/12),k%12,15),mm=d.toLocaleDateString(LOC(),{month:'long'}),ab=d.toLocaleDateString(LOC(),{month:'short'}).replace('.','').toUpperCase();
     m(id,'des',45,'sol','ouro',[(k%12*30+200)%360,72],'louros',[[ab,46,-9,70],[String(d.getFullYear()),25,25]],`Desafio de ${mm}`,`Registre atividade em 12 dias de ${mm}.`,`12 dias com atividade em ${mm}`)}
-  SEQS.forEach((n,i)=>m('seq'+n,'con',30+i*9,'flor',['bronze','bronze','prata','prata','ouro','ouro','grafite'][i],[[28,85],[14,88],[2,82],[340,78],[318,70],[285,68],[262,75]][i],'chama',[[String(n),n>99?66:80,15],['DIAS',23,58]],`${n} dias seguidos`,`Registre atividade em ${n} dias seguidos. O descanso marcado e a pausa não quebram a sequência.`,`${n} dias seguidos com atividade`));
+  SEQS.forEach((n,i)=>m('seq'+n,'con',30+i*9,'flor',['bronze','bronze','prata','prata','ouro','ouro','grafite'][i],[[28,85],[14,88],[2,82],[340,78],[318,70],[285,68],[262,75]][i],'chama',[[String(n),n>99?66:80,15],['DIAS',23,58]],`${n} dias seguidos`,`Registre atividade em ${n} dias seguidos. O descanso marcado não quebra a sequência.`,`${n} dias seguidos com atividade`));
   m('sem','con',40,'hexa','prata',[330,72],'semana',[['7',76,12],['DIAS',22,56]],'Semana perfeita','De segunda a domingo, todos os dias com atividade ou descanso marcado. São pelo menos 5 dias de atividade.','Uma semana inteira, de segunda a domingo');
   m('mesp','con',85,'hexa','ouro',[268,68],'semana',[['MÊS',56,12],['PERFEITO',20,52]],'Mês perfeito','Todos os dias do mês com atividade ou descanso marcado. São pelo menos 20 dias de atividade.','Um mês inteiro sem falhar');
   TOTS.forEach((n,i)=>m('tot'+n,'con',28+i*10,'octo',['bronze','bronze','prata','prata','ouro','grafite'][i],[[172,65],[188,75],[202,80],[218,78],[236,70],[4,80]][i],'halter',[[String(n),70,13],['ATIVIDADES',20,52]],`${n} atividades`,`Complete ${n} treinos, corridas ou caminhadas.`,`${n} atividades concluídas`));

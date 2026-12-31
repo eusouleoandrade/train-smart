@@ -9,7 +9,7 @@ def treino(dias,t=0,**x):return {'t':t,'at':ha(dias),'d':50,**x}
 def corrida(w,r,dias,km=6,min=46,**x):return {'p':'10','w':w,'r':r,'km':km,'min':min,'at':ha(dias),'nm':f'Leve de {km} km',**x}
 # guarda o que a página manda compartilhar, no lugar da janela do celular
 PARTILHA="window.partilha=[];navigator.canShare=()=>true;navigator.share=async d=>{if(window.recusa)throw new Error('AbortError');partilha.push({n:d.files[0].name,t:d.files[0].type,b:[...new Uint8Array(await d.files[0].arrayBuffer())]})};"
-with app(8233) as (b,pg,ok,er):
+with app(8234) as (b,pg,ok,er):
     J=lambda x:g.evaluate(x);T=lambda q='#app':g.locator(q).first.inner_text();W=lambda n=200:g.wait_for_timeout(n);C=lambda q:g.locator(q).count();V=lambda q:g.locator(q).first.is_visible()
     def t(q):g.locator(q).first.tap();W(150)
     def abre(log=(),cor=(),ds=(),md=True,modo='ele',lg='pt',ud='km',init='',**k):
@@ -34,6 +34,9 @@ with app(8233) as (b,pg,ok,er):
     t('[data-m1="0"]');W(300);ok('sem medalha nova, a festa de sempre',V('#done') and not V('#pal') and not V('#dz') and 'Treino concluído' in T('#dt'),T('#done'));J("document.querySelector('#done').click()");ok('tocar fora fecha',not V('#done'))
     # ---- corrida registrada pela tela: 10 km de uma vez valem três medalhas
     g=abre(modo='ela');ok('sem histórico, sem aviso',not C('#lemm'));t('#abre');t('[data-aba=reg]');g.locator('#kg-km').fill('10,2');g.locator('#kg-tp').fill('70:00');t('#salva');W(700);ok('10 km é a principal',T('#dt')=='10 km' and C('#dlm button')==3,T('#done'));ok('a festa da corrida','Corrida salva' in T('#palt') and '10 km em uma corrida só' in T('#dp'));g.screenshot(path='corrida.png');g.keyboard.press('Escape');ok('Escape fecha',not V('#done'))
+    # a corrida livre também: avulsa, no Treino, e no lugar da planilha, na Corrida
+    for modo in('ele','ela'):
+        g=abre(modo=modo);t('#livre');g.locator('#kg-km').fill('5');t('#salva');W(500);ok(f'corrida livre dá medalha ({modo})',T('#dt')=='5 km' and C('#dlm button')==2 and 'Meta do dia cumprida' in T('#palt') and 'em corrida livre' in T('#dx'),T('#done'));t('#dc')
     # marcar direto na lista: a festa só aparece quando há medalha
     g=abre(cor=[corrida(0,0,1)],modo='ela');t('[data-r="1"]');W(500);ok('marcar outra corrida não comemora',not V('#done'));g=abre(modo='ela');t('[data-r="0"]');W(500);ok('a primeira, sim',V('#done.med') and 'Corrida registrada' in T('#palt') and not V('#dx') and not V('#ds'),T('#done'))
     # ---- quem já usava o app: o aviso no Início e as medalhas do que já foi feito
@@ -47,14 +50,6 @@ with app(8233) as (b,pg,ok,er):
     g=abre([treino(1)],md=False);ok('aviso de uma só','1 medalha' in T('#lemm'));t('#mdn');ok('fechar o aviso',not C('#lemm'));g=abre(ds=[ha(1)],md=False);ok('só descanso ainda não tem medalha',not C('#lemm'))
     # duas metas da planilha e a edição limitada do dia mundial da corrida, 3 de junho de 2026
     dias=lambda a,m,d:(time.time()-datetime.datetime(a,m,d,12).timestamp())/86400;jun=dias(2026,6,3);g=abre([treino(dias(2025,11,13))]+[treino(dias(2026,1,d)) for d in range(2,9)],cor=[{**corrida(0,r,200+r),'p':p} for p in('5','10') for r in(0,1,3)]+[corrida(1,2,jun,5.2)]);J("location.hash='medalhas'");W(400);ok('edição limitada e o primeiro bloco',C('[data-md="cor-2026"]:not(.falta)')==1 and C('[data-md=bl1]:not(.falta)')==C('[data-md="ano-2026"]:not(.falta)')==C('[data-md="gen-2025"]:not(.falta)')==1,T())
-    # pausa: escolher o tempo, ver no Início, retomar com confirmação. Quem já treinou hoje pausa a partir de amanhã
-    PA=lambda:J("JSON.parse(localStorage.trainsmart1).ds.pa||{}");HJ=J("Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)")
-    g=abre([treino(2),treino(1)]);J("location.hash='medalhas'");W(400);ok('convida a pausar','adoeceu' in T('.mdq'));t('#mpa');ok('começa em 1 semana',J("document.querySelector('[data-pn=\"7\"]').getAttribute('aria-pressed')")=='true' and T('#jok').startswith('Pausar até'));t('#jx');ok('cancelar não pausa',PA()=={});t('#mpa');t('[data-pn="14"]');W(500);g.screenshot(path='pausa.png');t('#jok');W(300);ok('pausou por duas semanas',PA()=={str(HJ):HJ+13} and 'Sequência pausada' in T('.mdq'),PA());g.screenshot(path='pausada.png')
-    J("location.hash=''");W(300);ok('o Início avisa','Sequência pausada até' in T());J("location.hash='medalhas'");W(300);t('#mpa');ok('retomar pede confirmação','Retomar a sequência' in T('#callh'));t('#jok');W(300);ok('retomou',PA()=={} and 'adoeceu' in T('.mdq'))
-    J(f"(()=>{{const s=JSON.parse(localStorage.trainsmart1);s.ds.pa={{{HJ-1}:{HJ+5}}};s.log.pop();localStorage.trainsmart1=JSON.stringify(s)}})()");g.reload();W(700);t('#mpa');t('#jok');W(300);ok('os dias que já passaram continuam pausados',PA()=={str(HJ-1):HJ-1},PA())
-    J(f"(()=>{{const s=JSON.parse(localStorage.trainsmart1);s.ds.pa={{{HJ-1}:{HJ+5}}};localStorage.trainsmart1=JSON.stringify(s)}})()");g.reload();W(700)
-    J("location.hash=''");W(300);t('[data-m1="2"]');W(400);t('#dc') if V('#done') else None;J("location.hash='medalhas'");W(300);ok('treinar encerra a pausa','adoeceu' in T('.mdq'))
-    g=abre([treino(0)]);J("location.hash='medalhas'");W(400);t('#mpa');t('[data-pn="3"]');t('#jok');W(300);ok('a partir de amanhã',PA()=={str(HJ+1):HJ+3},PA())
     # ---- com animação: entra girando, gira com o dedo e para em uma das faces
     for tres in(True,False):
         g=abre([treino(4-i,i) for i in range(4)],anima=True,w=320,h=568,init='' if tres else "addEventListener('load',()=>{const z=setInterval(()=>{if(window.THREE){THREE.PMREMGenerator=null;clearInterval(z)}},5)});");g.wait_for_function("!document.querySelector('#abertura')?.isConnected",timeout=25000);J("document.querySelector('[data-m1=\"4\"]').click()");W(600);g.screenshot(path=f'confete-{tres}.png');ok('confete por cima',J("(()=>{const c=document.querySelector('#conf');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)})()"));ok('cabe na tela pequena',cabe())

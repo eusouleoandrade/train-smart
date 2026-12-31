@@ -49,11 +49,6 @@ test('edição limitada: cada data vale só no dia, com a sua meta',()=>{
 test('edição limitada: as conquistadas, da mais nova para a mais antiga, e depois as próximas, na ordem do calendário',()=>{
   poe({log:[{t:0,at:em(2025,4,22),d:40},{t:0,at:em(2026,3,8),d:40},{t:0,at:AGORA,d:9}]});const L=A.catalogo().filter(m=>m.g==='lim');igual(L.map(m=>m.id.slice(0,3)),['mul','ter','sau','ter','tra','mov','cor','ami','juv','cur','men','hal','gen','nat','vir','ano','val','mul']);igual(L.filter(m=>m.on).map(m=>m.id),['mul-2026','ter-2025']);
   assert.equal(L[2].pt,'7 abr 2026');assert.equal(L.find(m=>m.id==='nat-2026').r,'Faça 25 minutos de atividade em 24 dez ou 25 dez.');hora(em(2026,4,22,20));A.S.log.push({t:0,at:em(2026,4,22),d:12});assert.equal(A.catalogo().find(m=>m.id==='ter-2026').pt,'12 de 30');hora(AGORA)});
-test('pausa: guarda a sequência, não soma dias e termina na primeira atividade',()=>{
-  const h=A.dn(AGORA);poe({log:[9,8,1,0].map(n=>T(n)),ds:{pa:{[h-7]:h-1}}});igual(quanto('seq5'),[4,5]);igual(A.pausas(),[[h-7,h-2]]); // a de ontem encerrou
-  poe({log:[9,8,0].map(n=>T(n)),ds:{pa:{[h-7]:h-3}}});igual(quanto('seq3'),[1,3]);assert.equal(A.pausaH(),undefined); // dois dias sem nada depois da pausa
-  poe({log:[T(3)],ds:{pa:{[h-2]:h+400}}});igual(A.pausaH(),[h-2,h+87]);igual(quanto('seq3'),[1,3]); // no máximo 90 dias
-  poe({log:[T(0)],ds:{pa:{[h]:h+5}}});igual(A.pausas(),[]);igual(A.daD(h),[2026,2,18]);assert.equal(A.dataN(h).getDate(),18)});
 test('o que o último registro trouxe, do maior peso para o menor',()=>{
   poe({log:[4,3,2,1].map(n=>T(n)),ds:{ele:[dia(6)],ela:[]}});A.guardaM();A.S.log.push(T(0));igual(A.novasM().map(m=>m.id),['seq5']);A.guardaM();igual(A.novasM(),[]);
   poe({ela:{log:[C(1,5)]}});A.guardaM();A.S.ela.log.push(C(0,5));igual(A.novasM(),[]); // 5 km de novo não comemora

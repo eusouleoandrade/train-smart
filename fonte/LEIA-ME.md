@@ -68,10 +68,17 @@ O navegador guarda o histórico por endereço. O app mudou de `eusouleoandrade.g
 ## Caminhada
 Em Trocar, qualquer corrida da planilha pode virar caminhada. A escolha fica em `S.ela.tr`, com a chave `meta-bloco-corrida` e o valor `c`, e o registro guarda `cam:1`. A caminhada planejada tem o tempo da corrida, entre 30 e 60 minutos, a 5,6 km/h. Ela cumpre a vez da corrida na planilha e entra no histórico, na semana e no mês, com o gasto da caminhada (`cKg`). Fica fora do que mede corrida: quilômetros do bloco, ritmo das leves, sugestão de ritmo leve, totais e meta. Use `corridas()` ou `andadas()` no lugar de `feitas()` quando a diferença importar. Teste: `caminhada`.
 
+## Corrida livre
+O botão Corrida livre, no Início dos dois planos, abre `livreV`: a pessoa corre sem etapas e só cadastra no fim. O registro guarda `liv:1` em `S.ela.log` e conta como corrida nos quilômetros, na semana, no mês e no histórico.
+- O topo mostra distância, ritmo e gasto enquanto a pessoa digita. Hoje ou Ontem só aparece ao criar; outros dias, pelo histórico.
+- Na Corrida (`#livre-bloco-corrida`), ocupa a vez da corrida da planilha, com `p`, `w` e `r` dela. Também está em Trocar. Fica fora do ritmo das leves.
+- No Treino (`#livre`), é avulsa: vale como a meta do dia, e o próximo treino não muda. `p` leva `L` e a hora, para cada uma ser única na junção com a conta; `w` 0 e `r` 2 só evitam que uma versão antiga a descarte.
+- Use `avulsa(l)` para separar as duas. Teste: `corrida-livre`.
+
 ## Medalhas
 - **Onde aparecem:** na festa ao concluir uma atividade, em Progresso > Conquistas (`#medalhas`) e, uma vez só, em um aviso no Início para quem já tinha histórico (chave `trainsmart1md`).
 - **Nada fica gravado:** `regras.js` calcula tudo pelo histórico, sempre que precisa. Por isso valem para o que já foi feito, seguem a conta e o backup, e somem se o registro for apagado. O histórico guarda os últimos 1.000 treinos e 400 corridas: o que passar disso deixa de contar.
-- **Sequência de dias:** o descanso marcado não conta como dia nem quebra a sequência. A pausa (Conquistas > Constância > Pausar) faz o mesmo por 3 a 90 dias, para viagem ou doença: fica em `S.ds.pa`, com o primeiro e o último dia, e a primeira atividade encerra. A semana completa pede 7 dias com atividade ou descanso marcado, com 5 de atividade ou mais. O mês completo pede 20 ou mais. A pausa não vale para esses dois.
+- **Sequência de dias:** o descanso marcado não conta como dia nem quebra a sequência. A semana completa pede 7 dias com atividade ou descanso marcado, com 5 de atividade ou mais. O mês completo pede 20 ou mais.
 - **Distâncias:** valem com 0,5% de folga, por causa do GPS. Repetir uma distância não é comemorado de novo.
 - **Recordes:** só depois de algumas atividades (5 corridas ou 10 dias), para o primeiro registro não virar recorde.
 - **Planilha:** o bloco conta com as três corridas principais. A regenerativa é opcional.
