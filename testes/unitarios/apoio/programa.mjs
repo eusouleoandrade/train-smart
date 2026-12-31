@@ -30,7 +30,7 @@ const locais=(n,out=new Set)=>{if(ehFuncao(n))n.params.forEach(p=>nomesDe(p).for
 const deFora=n=>{const u=usa(n);for(const x of locais(n))u.delete(x);return u};
 const nomesDe=(p,out=[])=>{if(p.type==='Identifier')out.push(p.name);else if(p.type==='AssignmentPattern')nomesDe(p.left,out);else if(p.type==='Property')nomesDe(p.value,out);else if(p.type==='RestElement')nomesDe(p.argument,out);else for(const f of filhos(p))nomesDe(f,out);return out};
 
-const TELA=new Set(['$','qa','on','app','document','window','root','navigator','history','location','scrollTo','innerWidth','innerHeight','addEventListener','requestAnimationFrame','matchMedia','THREE','Audio','AudioContext','URL','Blob','MediaMetadata','setTimeout','clearTimeout','fetch','caches','getComputedStyle','MutationObserver','ac','au']);
+const TELA=new Set(['$','qa','on','app','document','window','root','navigator','history','location','scrollTo','innerWidth','innerHeight','addEventListener','requestAnimationFrame','matchMedia','THREE','Audio','AudioContext','URL','Blob','MediaMetadata','setTimeout','clearTimeout','fetch','caches','getComputedStyle','MutationObserver','Path2D','ac','au']);
 export const analisa=js=>{
   const ast=acorn.parse(js,{ecmaVersion:'latest',sourceType:'script',allowAwaitOutsideFunction:true});
   // cada declaração do nível de cima, com o que ela define e o que ela usa

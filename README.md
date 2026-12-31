@@ -58,6 +58,7 @@
       <ul>
         <li>Resumo da semana e calendário de constância</li>
         <li>Projeção de peso, cargas e ritmo das corridas</li>
+        <li>Medalhas para conquistar e compartilhar</li>
         <li>Histórico que você pode corrigir ou apagar</li>
       </ul>
     </td>

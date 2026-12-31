@@ -35,7 +35,7 @@ with app(8218) as (b,pg,ok,er):
     cheio={'v':2,'t':0,'s':0,'st':ha(.02),'ok':{'0':1,'1':1,'2':1,'3':1},'pl':{'4':1},'ticks':{'1':3},'cd':{'min':25}}
     abre(u=cheio);t('#start');ok('do Início para o resumo','Resumo do treino' in T('h1') and '25:00' in T('#app') and 'Pulado' in T('#app') and 'minutos' in T('.stats'))
     t('#menu');ok('menu mostra o pulado','Pulado' in T('#callb'));t('#jx');t('[data-s="1"]');ok('volta à etapa',U()['s']==1)
-    abre(h='ver-1',u=cheio);ok('tudo marcado','Tudo marcado' in T('.ptop'));t('#start');t('[data-pu="0"]');ok('cardio passa a pulado',U()['pl']=={'0':1,'4':1});t('#fin');g.wait_for_timeout(200);ok('festa cita os pulados','Pulou cardio e abdômen, que não entram' in T('#dp') and S()['log'][0]['pu']==[0,4] and 'c' not in S()['log'][0])
+    abre(h='ver-1',u=cheio);ok('tudo marcado','Tudo marcado' in T('.ptop'));t('#start');t('[data-pu="0"]');ok('cardio passa a pulado',U()['pl']=={'0':1,'4':1});t('#fin');g.wait_for_timeout(200);ok('festa cita os pulados','Pulou cardio e abdômen, que não entram' in T('#done') and S()['log'][0]['pu']==[0,4] and 'c' not in S()['log'][0])
     abre(u={**cheio,'st':ha(1),'pl':{},'ok':{'0':1},'cd':{'km':3}});t('#start');ok('segue nas etapas em aberto',U()['s']==1);g.evaluate("location.hash=''");g.wait_for_timeout(200)
     abre(h='treino-1',u={**cheio,'s':5,'pl':{},'ok':{'0':1},'cd':{'km':3},'st':ha(1)});t('#fin');ok('pergunta o que falta','Falta dizer' in T('#rse') and 'escada' in T('#rse') and 'abdômen' in T('#rse'));ok('só distância, sem tempo','3 km' in T('#app') and 'min em média' in T('.stats'))
     for i in range(5):t(f'[data-pu="{i}"]')

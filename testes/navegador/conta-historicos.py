@@ -3,7 +3,7 @@ from apoio.app import app
 from apoio.conta import nuvem,falha
 import json
 D="const D=864e5,n=Date.now();";PL="localStorage.trainsmart1pl='true';"
-def perfil(nome,logs,cor='[]'):return "if(!localStorage.trainsmart1){%slocalStorage.trainsmart1=JSON.stringify({log:[%s],kg:{_nome:%s,_peso:'80',_alt:'170',_id:'30',_meta:'75',_fq:3,_sx:'m'},ela:{log:%s}})}"%(D,','.join(f'{{t:{t},at:n-{d}*D}}' for d,t in logs),json.dumps(nome),cor)
+def perfil(nome,logs,cor='[]'):return "if(!localStorage.trainsmart1){%slocalStorage.trainsmart1=JSON.stringify({log:[%s],kg:{_nome:%s,_peso:'80',_alt:'170',_id:'30',_meta:'75',_fq:3,_sx:'m'},ela:{log:%s}});localStorage.trainsmart1md='true'}"%(D,','.join(f'{{t:{t},at:n-{d}*D}}' for d,t in logs),json.dumps(nome),cor)
 def contas(**x):return "if(!localStorage.nv)localStorage.nv=JSON.stringify({contas:{%s},docs:{%s},eu:null});"%(','.join(f"'{m}@example.com':{{uid:'{m}',email:'{m}@example.com'}}" for m in x),','.join(f"{m}:{{v:{v if isinstance(v,int) else 1},rev:1,dados:{json.dumps(v) if isinstance(v,str) else 'null'}}}" for m,v in x.items() if v))
 doc=lambda logs,nome='Bia':json.dumps({'log':[{'t':t,'at':1700000000000+d*86400000} for d,t in logs],'kg':{'_nome':nome,'_peso':'62'}})
 with app(8212,boneco=False) as (b,pg,ok,er):

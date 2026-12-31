@@ -14,7 +14,7 @@ try:
     for a in('dieta','progresso','ajustes',''): g.locator(f'[data-tab="{a}"]').click();W();print(' ela',a or 'treino',V(),T('h1'),end=';')
     g.reload();g.wait_for_timeout(700);print('\nrecarregou',V());g.locator('#pre').click();W();print('pelo convite:',T('.wzt'),g.locator('#wzs').count());g.screenshot(path='w3.png');g.locator('#wzn').click();g.locator('#wzn').click();g.locator('#calln').click();W();print('cancelou',V(),T('.cta p'))
     g.locator('#abre').click();W();print('ao abrir corrida pede:',V(),T('#wzs'));g.screenshot(path='w4.png');g.locator('#calln').click();W();print('cancelar fica',g.evaluate('location.hash')=='' );g.locator('#abre').click();g.locator('#wzs').click();W();print('sem preencher ->',T('h1'));g.evaluate("location.hash=''");W();g.locator('#abre').click();W();print('pede de novo:',V());g.mouse.click(195,6);W();print('toque fora',V())
-    g.locator('.mk[data-r][aria-pressed=false]').first.click();W();print('marcar nao trava:',V(),T('#hist li'))
+    g.locator('.mk[data-r][aria-pressed=false]').first.click();W();print('marcar nao trava:',V(),T('#hist li'));g.locator('#dc').click()
     g.locator('#who-ele').click();g.locator('#start').click();W();print('ver treino livre:',V(),T('h1'));g.locator('#start').click();W();print('comecar pede:',V(),T('#callh'))
     for v in('Ana D\'Ávila <b>','180','96',None,'33','84'):v and g.locator('#kg-wz').fill(v);g.locator('#wzn').click()
     g.locator('[data-v="5"]').click();g.locator('#wzn').click();g.locator('#wzn').click();print(T('#wzf'));g.locator('#wzf').click();W();print('->',T('h1'),g.evaluate('location.hash'));g.evaluate("location.hash='ver-1'");W();g.locator('#start').click();W();print('completo nao pede:',V(),T('h1'))

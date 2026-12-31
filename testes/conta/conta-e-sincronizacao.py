@@ -26,7 +26,7 @@ try:
     def cel(s=None,passa=True):
         c=b.new_context(locale='pt-BR',viewport={'width':390,'height':760},has_touch=True,is_mobile=True,reduced_motion='reduce');g=c.new_page();g.set_default_timeout(8000);g.on('pageerror',lambda e:er.append(str(e)))
         c.route('**/three.min.js',lambda r:r.fulfill(path=A+'/../assets/js/three.min.js',content_type='text/javascript'));c.route('**/fonts.g*/**',lambda r:r.abort());c.route('https://unpkg.com/material-components-web@10/**',lambda r:r.fulfill(path=MDC+r.request.url.split('@10')[1],content_type='text/css' if r.request.url.endswith('css') else 'text/javascript')) if MDC else None
-        if s:g.add_init_script(f"if(!localStorage.semeado){{localStorage.semeado=1;localStorage.trainsmart1={json.dumps(s)}}}")
+        if s:g.add_init_script(f"if(!localStorage.semeado){{localStorage.semeado=1;localStorage.trainsmart1md='true';localStorage.trainsmart1={json.dumps(s)}}}")
         g.goto('http://127.0.0.1:8191/index.html');g.wait_for_timeout(500);passa and sem(g);return g
     def sem(g):
         if g.locator('#porta').is_visible():g.locator('#psem').click();g.wait_for_timeout(150)
