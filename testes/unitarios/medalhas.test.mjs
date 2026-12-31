@@ -40,12 +40,20 @@ test('recordes do dia: depois de 10 dias de atividade',()=>{
 test('planilha completa: vale para quem já terminou, com 3 ou 4 corridas por bloco',()=>{
   const P=(p,n,rs)=>Array.from({length:n},(_,w)=>rs.map(r=>({p,w,r,km:5,at:dia(200-w*4-r)}))).flat();poe({ela:{log:P('10',12,[0,1,3])}});igual(['bl1','bl6','bl12'].map(vezes),[1,1,1]);assert.equal(A.conta().bl12.at[0],dia(200-47));
   poe({ela:{log:P('10',12,[0,1,2])}});igual(quanto('bl1'),[0,1]);poe({ela:{log:[...P('10',6,[0,1,2,3]),...P('5',3,[0,1,3])]}});igual([vezes('bl1'),vezes('bl6')],[2,1]);igual(quanto('bl12'),[6,12])});
-test('edição limitada: ano novo, Dia da Terra e Dia da Corrida',()=>{
+test('edição limitada: cada data vale só no dia, com a sua meta',()=>{
   igual([2025,2026,2027].map(A.quarta),[4,3,2]);
   const jan=[28,29,30,31].map(d=>em(2025,12,d)).concat([1,2,3,4,5,6].map(d=>em(2026,1,d)));poe({log:jan.map(at=>({t:0,at,d:30}))});assert.equal(vezes('ano-2026'),null);igual(quanto('ano-2027'),[0,7]); // dezembro não conta
-  poe({log:[...jan,em(2026,1,7)].map(at=>({t:0,at,d:30}))});assert.equal(vezes('ano-2026'),1);
-  poe({log:[{t:0,at:em(2025,4,22),d:31}],ela:{log:[{p:'livre',w:0,r:0,km:5,at:em(2025,6,4)}]}});igual([vezes('ter-2025'),vezes('cor-2025'),vezes('ter-2026')],[1,1,0]);
-  poe({ela:{log:[{p:'livre',w:0,r:0,km:4,at:em(2026,6,3)}]}});hora(em(2026,6,3,20));igual(quanto('cor-2026'),[4,5]);assert.equal(vezes('ter-2027'),0);hora(AGORA)});
+  poe({log:[...jan,em(2026,1,7)].map(at=>({t:0,at,d:30}))});assert.equal(vezes('ano-2026'),1);assert.equal(vezes('vir-2025'),1);
+  poe({log:[{t:0,at:em(2025,4,22),d:31},{t:0,at:em(2025,4,7),d:39},{t:0,at:em(2025,12,25),d:26}],ela:{log:[{p:'livre',w:0,r:0,km:5,at:em(2025,6,4)}]}});igual(['ter-2025','cor-2025','nat-2025','sau-2025','ter-2026'].map(vezes),[1,1,1,null,0]);
+  poe({ela:{log:[{p:'livre',w:0,r:0,km:4,at:em(2026,6,3)}]}});hora(em(2026,6,3,20));igual(quanto('cor-2026'),[4,5]);assert.equal(vezes('ter-2027'),0);assert.equal(A.catalogo().find(m=>m.id==='cor-2026').pt,'4 km de 5 km');hora(AGORA)});
+test('edição limitada: as próximas na ordem do calendário, e depois as conquistadas, da mais nova para a mais antiga',()=>{
+  poe({log:[{t:0,at:em(2025,4,22),d:40},{t:0,at:em(2026,3,8),d:40},{t:0,at:AGORA,d:9}]});const L=A.catalogo().filter(m=>m.g==='lim');igual(L.map(m=>m.id.slice(0,3)),['sau','ter','tra','mov','cor','ami','juv','cur','men','hal','gen','nat','vir','ano','val','mul','mul','ter']);igual(L.filter(m=>m.on).map(m=>m.id),['mul-2026','ter-2025']);
+  assert.equal(L[0].pt,'7 abr 2026');assert.equal(L.find(m=>m.id==='nat-2026').r,'Faça 25 minutos de atividade em 24 dez ou 25 dez.');hora(em(2026,4,22,20));A.S.log.push({t:0,at:em(2026,4,22),d:12});assert.equal(A.catalogo().find(m=>m.id==='ter-2026').pt,'12 de 30');hora(AGORA)});
+test('pausa: guarda a sequência, não soma dias e termina na primeira atividade',()=>{
+  const h=A.dn(AGORA);poe({log:[9,8,1,0].map(n=>T(n)),ds:{pa:{[h-7]:h-1}}});igual(quanto('seq5'),[4,5]);igual(A.pausas(),[[h-7,h-2]]); // a de ontem encerrou
+  poe({log:[9,8,0].map(n=>T(n)),ds:{pa:{[h-7]:h-3}}});igual(quanto('seq3'),[1,3]);assert.equal(A.pausaH(),undefined); // dois dias sem nada depois da pausa
+  poe({log:[T(3)],ds:{pa:{[h-2]:h+400}}});igual(A.pausaH(),[h-2,h+87]);igual(quanto('seq3'),[1,3]); // no máximo 90 dias
+  poe({log:[T(0)],ds:{pa:{[h]:h+5}}});igual(A.pausas(),[]);igual(A.daD(h),[2026,2,18]);assert.equal(A.dataN(h).getDate(),18)});
 test('o que o último registro trouxe, do maior peso para o menor',()=>{
   poe({log:[4,3,2,1].map(n=>T(n)),ds:{ele:[dia(6)],ela:[]}});A.guardaM();A.S.log.push(T(0));igual(A.novasM().map(m=>m.id),['seq5']);A.guardaM();igual(A.novasM(),[]);
   poe({ela:{log:[C(1,5)]}});A.guardaM();A.S.ela.log.push(C(0,5));igual(A.novasM(),[]); // 5 km de novo não comemora
@@ -58,11 +66,12 @@ test('textos do verso cabem em linhas curtas, com a data ou o que falta',()=>{
 test('em inglês e em milhas',()=>{poe({ela:{log:[C(0,5.1)]}},{LG:'en',UD:'mi'});const L=A.catalogo(),m=L.find(q=>q.id==='km5');igual([m.n,m.f],['5K','3.1 mi in a single run']);assert.equal(L.find(q=>q.id==='km10').pt,'3.2 mi of 6.2 mi');assert.equal(A.dataM(AGORA),'Mar 18, 2026')});
 test('listas: quantas, as mais recentes e a ordem dos meses e dos anos',()=>{
   poe({log:Array.from({length:14},(_,i)=>({t:0,at:em(2026,2,i+1),d:30})).concat({t:0,at:em(2025,4,22),d:40})});const L=A.catalogo(),r=A.recentes(L);assert.equal(A.contaM(L),r.length);assert.ok(r.every((m,i)=>!i||r[i-1].at>=m.at));
-  igual(L.filter(m=>m.g==='des').map(m=>m.id),['des-24314','des-24313']);igual(L.filter(m=>m.id.startsWith('ter')).map(m=>[m.id,m.on]),[['ter-2026',false],['ter-2025',true]]);
+  igual(L.filter(m=>m.g==='des').map(m=>m.id),['des-24314','des-24313']);
   poe({log:[T(0)],ela:{log:[C(0,5)]}});igual(A.recentes(A.catalogo()).map(m=>m.id),['km5','pri-r','pri-t'])}); // no mesmo instante, a de maior peso primeiro
 test('desenho: toda forma cabe no círculo de raio 1 e encosta nele',()=>{
   for(const f of Object.keys(A.FO)){const r=A.borda(f).map(([x,y])=>Math.hypot(x,y)),m=Math.max(...r);assert.ok(Math.abs(m-1)<1e-9&&Math.min(...r)>.6,f)}assert.equal(A.borda('roda',8).length,8);
-  igual([A.leque(3,0,0,1).split('Z').length,A.estrela(0,0,1).split('L').length],[4,10]);assert.equal(A.tom(10,20,30),'hsl(10 20% 30%)')});
+  igual([A.leque(3,0,0,1).split('Z').length,A.estrela(0,0,1).split('L').length],[4,10]);assert.equal(A.tom(10,20,30),'hsl(10 20% 30%)');
+  assert.equal(A.bola(0,0,2),'M-2 0A2 2 0 0 1 2 0A2 2 0 0 1 -2 0Z');assert.equal(A.traco(0,0,10,0,4),'M0.0 2.0A2 2 0 0 1 0.0 -2.0L10.0 -2.0A2 2 0 0 1 10.0 2.0Z');assert.ok(A.coracao(0,0,1).startsWith('M0.0 44.0C'));igual(A.gira(4,1,x=>Math.round(x)),[1,0,-1,0])});
 test('desenho: o metal fecha a volta na mesma cor, e a que falta não tem cor',()=>{
   const q=[],x={createConicGradient:()=>({addColorStop:(...a)=>q.push(a)})};A.polido(x,['a','b','c','d'],0);igual([q[0],q.at(-1)],[[0,'b'],[1,'b']]);
   const m={on:true,cor:[1,2]};igual(A.matizM(m),[1,2]);igual(A.matizM({...m,on:false}),[220,7])});

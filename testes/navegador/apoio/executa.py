@@ -3,6 +3,10 @@ import sys,os
 from playwright.sync_api import Locator,Playwright,BrowserType
 if os.environ.get('MOTOR')=='webkit': # o motor do Safari no lugar do Chromium, com o mesmo teste
     l0=BrowserType.launch;Playwright.chromium=property(lambda s:s.webkit);BrowserType.launch=lambda s,**k:l0(s,**{a:v for a,v in k.items() if a!='args'})
+# todos os testes rodam em 25 de novembro de 2026, na hora de agora: sem isto, uma medalha de edição limitada mudaria a festa em algumas datas do ano
+import time,datetime
+RELOGIO=time.time;ATRASO=(datetime.date(2026,11,25)-datetime.date.today()).days*86400;time.time=lambda:RELOGIO()+ATRASO
+DIA="(()=>{const D=Date,k=%d;window.Date=class Date extends D{constructor(...a){a.length?super(...a):super(D.now()+k)}static now(){return D.now()+k}}})()"%(ATRASO*1000)
 J="e=>{const p=e.closest('[data-p]');if(p&&p.hidden)document.querySelector(`[data-aba=\"${p.dataset.p}\"]`)?.click()}"
 # as fontes do Google são baixadas uma vez e guardadas para todos os testes: menos espera, e a rede não causa falha falsa
 import hashlib,pathlib
@@ -21,7 +25,7 @@ def fonte(r):
 def nctx(b,**k):
     for c in b.contexts:c.close()
     k.setdefault('locale','pt-BR') # sem isto, o navegador de teste abre em inglês, e o app também
-    c=nc(b,**k)
+    c=nc(b,**k);c.add_init_script(DIA)
     # com "reduzir movimento", 8 quadros por segundo bastam: o 3D sem placa de vídeo tomava quase todo o processador
     if k.get('reduced_motion')=='reduce':c.add_init_script("window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),120);window.cancelAnimationFrame=clearTimeout")
     c.route(__import__('re').compile(r'^https://fonts\.(googleapis|gstatic)\.com/'),fonte);return c

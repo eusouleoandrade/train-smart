@@ -17,7 +17,7 @@ test('cadastro antigo sem o sexo: vale o plano que tinha peso, e o mais usado qu
   const sx=o=>{const s=A.clean(o);return[s.kg._peso,s.kg._sx,s.ela.sx]},cor={w:0,r:0,at:1};
   igual(sx({ela:{kg:'60'}}),['60','f','f']);igual(sx({ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({kg:{_peso:'80'}}),['80','m','m']);
   igual(sx({kg:{_peso:'80'},ela:{kg:'60'}}),['80','m','m']);igual(sx({kg:{_peso:'80'},ela:{kg:'60',log:[cor]}}),['60','f','f']);igual(sx({ela:{kg:'60',sx:'m'}}),['60','m','m']);igual(sx({}),[undefined,undefined,undefined])});
-test('descansos dos dois planos se juntam, um por dia',()=>{igual(A.clean({ds:{ele:[AGORA],ela:[AGORA+36e5,AGORA-DIA]}}).ds,{ele:[AGORA-DIA,AGORA],ela:[],no:{}})});
+test('descansos dos dois planos se juntam, um por dia',()=>{igual(A.clean({ds:{ele:[AGORA],ela:[AGORA+36e5,AGORA-DIA]}}).ds,{ele:[AGORA-DIA,AGORA],ela:[],no:{},pa:{}})});
 test('cardápio de versões antigas',()=>{
   poe();igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d',[1,1,2]);igual(A.oldM(),[4,2,0,3]);A.put('trainsmart1d',[1,1,3,2]);igual(A.oldM(),[4,2,3,3]);A.put('trainsmart1d','x');igual(A.oldM(),[0,0,0,0]);A.put('trainsmart1d2',[1,2,3,4]);igual(A.oldM(),[1,2,3,4]);A.put('trainsmart1d2',[99,0,0,0]);igual(A.oldM(),[0,0,0,0]);
   assert.ok(A.okM([0,0,0,0]));assert.ok(!A.okM([0,0,0]));assert.ok(!A.okM('x'))});
