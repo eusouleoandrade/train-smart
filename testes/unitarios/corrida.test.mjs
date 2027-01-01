@@ -62,13 +62,16 @@ test('caminhada: gasto menor que o da corrida, com inclinação, e tempo até 30
 test('a troca por caminhada fica guardada por corrida, sem apagar as outras escolhas',()=>{
   poe({ela:{tr:{'10-0':'d'}}});A.poeCam(A.S,0,3,1);igual(A.S.ela.tr,{'10-0':'d','10-0-3':'c'});A.poeCam(A.S,0,3,0);igual(A.S.ela.tr,{'10-0':'d'})});
 test('corrida livre na planilha: cumpre a vez, soma quilômetros e fica fora do ritmo das leves',()=>{
-  poe();const x=A.sess(0,0,'10','v'),o=A.sess(0,0);assert.equal(x.liv,1);assert.equal(x.t,'Corrida livre');assert.equal(x.km,o.km);assert.equal(A.noLugar(0,0),`No lugar de “${o.t}”.`);
+  poe();const x=A.sess(0,0,'10','v'),o=A.sess(0,0);assert.equal(x.liv,1);assert.equal(x.t,'Atividade livre');assert.equal(x.km,o.km);assert.equal(A.noLugar(0,0),`No lugar de “${o.t}”.`);
   poe({ela:{lv:'7:00',log:[reg(0,0,{liv:1,min:25}),reg(1,0,{liv:1,min:25})]}});assert.equal(A.dica(),null);assert.equal(A.somaKm(A.feitoB(0)),5);assert.equal(A.corridas().length,2);igual(A.proxima(),{w:0,r:1});assert.equal(A.avulsas().length,0)});
 test('corrida livre avulsa: entra no que foi feito, sem ocupar a planilha nem a sequência dos treinos',()=>{
   const l=n=>({p:'L'+(AGORA+n),w:0,r:2,km:5,min:27,at:AGORA+n,nm:'Corrida livre',liv:1});poe({log:[{t:0,at:AGORA-DIA}],ela:{log:[l(0),l(1)]}});
   assert.equal(A.avulsas().length,2);assert.equal(A.next(),1);igual(A.proxima(),{w:0,r:0});igual(A.feitos().map(e=>[e.q,e.km]),[['t',0],['r',5],['r',5]]);assert.equal(A.comE().length,3);
   assert.equal(new Set(A.S.ela.log.map(x=>A.itemK('ela.log',x))).size,2); // a junção com a conta não confunde uma com a outra
   assert.equal(A.nmT(l(0)),'Corrida livre');poe({},{LG:'en'});assert.equal(A.nmT(l(0)),'Free run')});
+test('caminhada livre: cumpre a meta sem entrar nos números de corrida',()=>{
+  const l={p:'L'+AGORA,w:0,r:2,km:4,min:48,at:AGORA,nm:'Caminhada livre',liv:1,cam:1};poe({ela:{log:[l,reg(0,0,{liv:1,cam:1,min:60})]}});assert.equal(A.nmT(l),'Caminhada livre');assert.equal(A.corridas().length,0);assert.equal(A.andadas().length,2);assert.equal(A.avulsas().length,1);igual(A.proxima(),{w:0,r:1});
+  const O=A.conta();assert.equal(O['pri-c'].at.length,1);assert.equal(O['pri-r'].at.length,0);assert.equal(O.km5.tem,0);assert.equal(O.seq3.tem,1);poe({},{LG:'en'});assert.equal(A.nmT(l),'Free walk')});
 test('corrida livre: o nome da opção e a limpeza do registro',()=>{
   poe();assert.equal(A.altDe({liv:1}),'v');assert.equal(A.altDe({cam:1}),'c');assert.equal(A.altDe({}),undefined);assert.equal(A.altDe(),undefined);igual(Object.keys(A.semV({a:1,b:undefined})),['a']);
   assert.equal(A.tempoR({km:5}),'');assert.equal(A.tempoR({km:5,min:27}),' Em 27:00, a 5:24 por km.');assert.equal(A.tempoR({km:3,min:20,es:1}),' Em 20:00, a 9 km/h.');
