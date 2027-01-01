@@ -15,6 +15,8 @@ AQUI=pathlib.Path(__file__).resolve().parent;RAIZ=AQUI.parents[1];SAIDA=AQUI/'sa
 # segundos de cada um, medidos no pipeline: os demorados saem na frente, e as partes ficam com tempos parecidos
 TESTES={'treino-etapas':204,'treino-abas':181,'cardio-e-volume':180,'som-do-descanso':176,'treino-detalhes':168,'abdomen-repeticoes-e-carga':161,'descanso-da-serie':161,'cardio-campos':146,'esteira':144,'cardio-campos-ingles':130,'confirmacoes':126,'configuracao-convite':125,'configuracao-guiada':123,'texto-neutro':105,'backup-e-zerar':98,'fluxo-treinos-rua':98,'fluxo-treinos-esteira':93,'animacoes':90,'ingles-e-unidades':83,'sem-internet':82,'corrida-registro':79,'lembretes':65,'nome':62,'descanso-do-dia':60,'computador':60,'som-situacoes':43,'casos-raros':43,'ajustes-e-pesagem':42,'sem-boneco':39,'progresso-situacoes':39,'progresso':39,'safari-iphone':30,'conta-historicos':29,'fluxo-corrida-esteira':25,'fluxo-corrida-rua':23,'conta-avisos':21,'treino-navegacao':20,'ajustes-campos':20,'ingles-corridas':17,'backup-e-lembretes':17,'esteira-no-meio':17,'artefato':15,'conta-telas':14,'conta-endereco-novo':14,'tela-de-inicio':25,'caminhada':45,'atividade-livre':50,'historico':9,'sobre':7,'configuracao-teclado':6,'dieta-agua':6,'campos-de-tempo':5,'dieta-jantar':4,'medalhas':90,'medalhas-conquistas':140}
 SAFARI={'safari-iphone','computador'}
+# segundos que um teste pode levar. Serve só para encerrar um teste travado: a máquina do pipeline às vezes leva o dobro do tempo, e o limite precisa caber nisso e nos 15 minutos do job
+LIMITE=600
 def reparte(nomes,n):
     partes=[[] for _ in range(n)]
     for t in sorted(nomes,key=lambda t:-TESTES[t]):min(partes,key=lambda p:sum(map(TESTES.get,p))).append(t)
@@ -23,8 +25,8 @@ def um(t,base,env):
     i=time.time();d=SAIDA/t;shutil.rmtree(d,ignore_errors=True);d.mkdir(parents=True)
     w=pathlib.Path(tempfile.mkdtemp(prefix=t+'-',dir=base));shutil.copy(base/'index.html',w);shutil.copy(RAIZ/'assets/js/three.min.js',w)
     try:
-        r=subprocess.run([sys.executable,'-m','apoio.executa',str(AQUI/f'{t}.py')],cwd=w,env={**env,'TESTE':t},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=300);o,c=r.stdout,r.returncode
-    except subprocess.TimeoutExpired as e:o,c=(e.stdout or b'').decode(errors='replace') if isinstance(e.stdout,bytes) else e.stdout or '','passou de 300 s'
+        r=subprocess.run([sys.executable,'-m','apoio.executa',str(AQUI/f'{t}.py')],cwd=w,env={**env,'TESTE':t},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=LIMITE);o,c=r.stdout,r.returncode
+    except subprocess.TimeoutExpired as e:o,c=(e.stdout or b'').decode(errors='replace') if isinstance(e.stdout,bytes) else e.stdout or '',f'passou de {LIMITE} s'
     (d/'saida.txt').write_text(o)
     for f in w.glob('*.png'):shutil.copy(f,d)
     shutil.rmtree(w,ignore_errors=True);bom=c==0 and 'FALHOU' not in o and re.search(r'^ERROS \[\]$',o,re.M);s=round(time.time()-i)
